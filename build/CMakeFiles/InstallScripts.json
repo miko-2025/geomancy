@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/data/data/com.termux/files/home/projects/geomancy/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

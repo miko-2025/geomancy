@@ -1,0 +1,2 @@
+/data/data/com.termux/files/usr/opt/emscripten/emar qc libharfbuzz.a CMakeFiles/harfbuzz.dir/src/harfbuzz.cc.o
+/data/data/com.termux/files/usr/opt/emscripten/emranlib libharfbuzz.a

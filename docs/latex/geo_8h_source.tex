@@ -1,0 +1,186 @@
+\doxysection{geo.\+h}
+\hypertarget{geo_8h_source}{}\label{geo_8h_source}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ GEOMANCY\_GEO\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ GEOMANCY\_GEO\_H}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <math.h>}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{keyword}{typedef}\ \textcolor{keywordtype}{void}\ *\ unknown\_type;}
+\DoxyCodeLine{00006\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *\ unknown\_readonly\_type;}
+\DoxyCodeLine{00007\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *\ unknown\_const\_type;}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00010\ \ \ \ \ GEO\_DATA\_NULL\ =\ 0,}
+\DoxyCodeLine{00011\ \ \ \ \ GEO\_DATA\_ADJACENT}
+\DoxyCodeLine{00012\ \};}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{float}\ scrw;}
+\DoxyCodeLine{00015\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{float}\ scrh;}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structgeorect}{georect}}\ \{}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{float}\ x;}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{float}\ y;}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{float}\ w;}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordtype}{float}\ h;}
+\DoxyCodeLine{00022\ \};}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structgeodata}{geodata}}\ \{}
+\DoxyCodeLine{00025\ \ \ \ \ int64\_t\ id;}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structgeorect}{georect}}\ *rect;}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \ \ \ \ unknown\_type\ value;}
+\DoxyCodeLine{00029\ \ \ \ \ unknown\_readonly\_type\ value\_const;}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ value\_size;}
+\DoxyCodeLine{00031\ \};}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structgeogets}{geogets}}\ \{}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structgeodata}{geodata}}\ *current;}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structgeodata}{geodata}}\ *last;}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structgeodata}{geodata}}\ mem\_gdata;}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structgeorect}{georect}}\ mem\_grect;}
+\DoxyCodeLine{00038\ \ \ \ \ unknown\_type\ host;}
+\DoxyCodeLine{00039\ \};}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structgeodatabase}{geodatabase}}\ \{}
+\DoxyCodeLine{00042\ \ \ \ \ unknown\_type\ *data;}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ memsize;}
+\DoxyCodeLine{00045\ \};}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structgeoctx}{geoctx}}\ \{}
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structgeorect}{georect}}\ *center;}
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structgeodata}{geodata}}\ *data;}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structgeodatabase}{geodatabase}}\ *database;}
+\DoxyCodeLine{00051\ \ \ \ \ unknown\_type\ media;}
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keywordtype}{float}\ zoom;}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \ \ \ \ SDL\_Window\ *window;}
+\DoxyCodeLine{00055\ \ \ \ \ SDL\_Renderer\ *renderer;}
+\DoxyCodeLine{00056\ \ \ \ \ SDL\_Mutex\ *media\_mutex;}
+\DoxyCodeLine{00057\ \};}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structgeotile}{geotile}}\ \{}
+\DoxyCodeLine{00060\ \ \ \ \ uint32\_t\ image;}
+\DoxyCodeLine{00061\ \ \ \ \ uint32\_t\ color;}
+\DoxyCodeLine{00062\ \ \ \ \ uint32\_t\ type;}
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ data\_size;}
+\DoxyCodeLine{00064\ \ \ \ \ unknown\_type\ data;}
+\DoxyCodeLine{00065\ \};}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{void}\ geo\_draw\_point(\textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeoctx}{geoctx}}\ *\ restrict\ context,}
+\DoxyCodeLine{00068\ \ \ \ \ \textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeodata}{geodata}}\ *\ restrict\ data,}
+\DoxyCodeLine{00069\ \ \ \ \ unknown\_type\ restrict\ user}
+\DoxyCodeLine{00070\ );}
+\DoxyCodeLine{00071\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{void}\ geo\_draw\_map(\textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeoctx}{geoctx}}\ *\ restrict\ \doxymbox{\hyperlink{structgeoctx}{geoctx}});}
+\DoxyCodeLine{00072\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ geoctx\_transform\_rect(}
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeoctx}{geoctx}}\ *\ restrict\ ctx,}
+\DoxyCodeLine{00074\ \ \ \ \ \textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeorect}{georect}}\ *\ restrict\ rect}
+\DoxyCodeLine{00075\ )\{}
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\ zoom\ =\ ctx-\/>zoom;}
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structgeorect}{georect}}\ *\ restrict\ center\ =\ ctx-\/>center;}
+\DoxyCodeLine{00078\ \ \ \ \ rect-\/>x\ =\ (rect-\/>x\ -\/\ center-\/>x)\ *\ zoom;}
+\DoxyCodeLine{00079\ \ \ \ \ rect-\/>y\ =\ (rect-\/>y\ -\/\ center-\/>y)\ *\ zoom;}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ \ \ \ \ rect-\/>w\ *=\ zoom;}
+\DoxyCodeLine{00082\ \ \ \ \ rect-\/>h\ *=\ zoom;}
+\DoxyCodeLine{00083\ \}}
+\DoxyCodeLine{00084\ \textcolor{keywordtype}{void}\ geo\_map\_tile();}
+\DoxyCodeLine{00085\ \textcolor{keywordtype}{void}\ geo\_zoom\_rect();}
+\DoxyCodeLine{00086\ \textcolor{keywordtype}{void}\ geo\_translate\_rect(}
+\DoxyCodeLine{00087\ \ \ \ \ \textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeorect}{georect}}\ *dest,}
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeorect}{georect}}\ *rect,}
+\DoxyCodeLine{00089\ \ \ \ \ \textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeorect}{georect}}\ *center}
+\DoxyCodeLine{00090\ );}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ geoctx\_transform\_rect(}
+\DoxyCodeLine{00093\ \ \ \ \ \textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeoctx}{geoctx}}\ *\ restrict\ ctx,}
+\DoxyCodeLine{00094\ \ \ \ \ \textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeorect}{georect}}\ *\ restrict\ rect}
+\DoxyCodeLine{00095\ );}
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00097\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ SDL\_FRect\ geo\_rect\_to\_frect(\textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeorect}{georect}}\ *\ restrict\ rect);}
+\DoxyCodeLine{00098\ \textcolor{keywordtype}{void}\ geo\_draw\_point(\textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeoctx}{geoctx}}\ *\ restrict\ context,}
+\DoxyCodeLine{00099\ \ \ \ \ \textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeodata}{geodata}}\ *\ restrict\ data,}
+\DoxyCodeLine{00100\ \ \ \ \ unknown\_type\ restrict\ user}
+\DoxyCodeLine{00101\ );}
+\DoxyCodeLine{00102\ \textcolor{keywordtype}{void}\ geo\_draw\_map(\textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeoctx}{geoctx}}\ *\ restrict\ \doxymbox{\hyperlink{structgeoctx}{geoctx}});}
+\DoxyCodeLine{00103\ \textcolor{keywordtype}{int}\ geo\_add\_tile(\textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeoctx}{geoctx}}\ *\ restrict,}
+\DoxyCodeLine{00104\ \ \ \ \ \textcolor{keywordtype}{float}\ x,}
+\DoxyCodeLine{00105\ \ \ \ \ \textcolor{keywordtype}{float}\ y,}
+\DoxyCodeLine{00106\ \ \ \ \ \textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeotile}{geotile}}\ *,}
+\DoxyCodeLine{00107\ \ \ \ \ unknown\_type\ restrict,}
+\DoxyCodeLine{00108\ \ \ \ \ \textcolor{keywordtype}{size\_t}}
+\DoxyCodeLine{00109\ );}
+\DoxyCodeLine{00110\ \textcolor{keywordtype}{int}\ geo\_add\_tile\_simple(\textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeoctx}{geoctx}}\ *\ restrict\ context,}
+\DoxyCodeLine{00111\ \ \ \ \ \textcolor{keywordtype}{float}\ x,}
+\DoxyCodeLine{00112\ \ \ \ \ \textcolor{keywordtype}{float}\ y,}
+\DoxyCodeLine{00113\ \ \ \ \ uint32\_t\ image,}
+\DoxyCodeLine{00114\ \ \ \ \ uint32\_t\ color,}
+\DoxyCodeLine{00115\ \ \ \ \ uint32\_t\ type,}
+\DoxyCodeLine{00116\ \ \ \ \ unknown\_type\ restrict\ value,}
+\DoxyCodeLine{00117\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ value\_size}
+\DoxyCodeLine{00118\ );}
+\DoxyCodeLine{00119\ \textcolor{keywordtype}{int}\ geo\_remove\_tile(\textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeoctx}{geoctx}}\ *\ restrict\ \doxymbox{\hyperlink{structgeoctx}{geoctx}},}
+\DoxyCodeLine{00120\ \ \ \ \ int64\_t\ \textcolor{keywordtype}{id}}
+\DoxyCodeLine{00121\ );}
+\DoxyCodeLine{00122\ }
+\DoxyCodeLine{00123\ \textcolor{comment}{/*\ Unpacking:\ Extract\ 0-\/255\ value\ from\ a\ uint32\_t\ */}}
+\DoxyCodeLine{00124\ \textcolor{preprocessor}{\#define\ GET\_R(rgba)\ (((rgba)\ >>\ 24)\ \&\ 0xFF)}}
+\DoxyCodeLine{00125\ \textcolor{preprocessor}{\#define\ GET\_G(rgba)\ (((rgba)\ >>\ 16)\ \&\ 0xFF)}}
+\DoxyCodeLine{00126\ \textcolor{preprocessor}{\#define\ GET\_B(rgba)\ (((rgba)\ >>\ 8)\ \ \&\ 0xFF)}}
+\DoxyCodeLine{00127\ \textcolor{preprocessor}{\#define\ GET\_A(rgba)\ (\ (rgba)\ \ \ \ \ \ \ \ \&\ 0xFF)}}
+\DoxyCodeLine{00128\ }
+\DoxyCodeLine{00129\ \textcolor{comment}{/*\ Packing:\ Create\ a\ uint32\_t\ from\ four\ 0-\/255\ values\ */}}
+\DoxyCodeLine{00130\ \textcolor{preprocessor}{\#define\ PACK\_RGBA(r,\ g,\ b,\ a)\ \(\backslash\)}}
+\DoxyCodeLine{00131\ \textcolor{preprocessor}{\ \ \ \ (((uint32\_t)(r)\ <<\ 24)\ |\ ((uint32\_t)(g)\ <<\ 16)\ |\ ((uint32\_t)(b)\ <<\ 8)\ |\ (uint32\_t)(a))}}
+\DoxyCodeLine{00132\ }
+\DoxyCodeLine{00133\ \textcolor{comment}{/*\ Updating:\ Replace\ a\ single\ channel\ while\ keeping\ others\ intact\ */}}
+\DoxyCodeLine{00134\ \textcolor{preprocessor}{\#define\ SET\_R(rgba,\ r)\ (((rgba)\ \&\ 0x00FFFFFF)\ |\ ((uint32\_t)(r)\ <<\ 24))}}
+\DoxyCodeLine{00135\ \textcolor{preprocessor}{\#define\ SET\_G(rgba,\ g)\ (((rgba)\ \&\ 0xFF00FFFF)\ |\ ((uint32\_t)(g)\ <<\ 16))}}
+\DoxyCodeLine{00136\ \textcolor{preprocessor}{\#define\ SET\_B(rgba,\ b)\ (((rgba)\ \&\ 0xFFFF00FF)\ |\ ((uint32\_t)(b)\ <<\ 8))}}
+\DoxyCodeLine{00137\ \textcolor{preprocessor}{\#define\ SET\_A(rgba,\ a)\ (((rgba)\ \&\ 0xFFFFFF00)\ |\ ((uint32\_t)(a)))}}
+\DoxyCodeLine{00138\ }
+\DoxyCodeLine{00139\ \textcolor{keywordtype}{void}\ geo\_tile\_set\_image(\textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeotile}{geotile}}\ *\ restrict,\ uint32\_t);}
+\DoxyCodeLine{00140\ \textcolor{keywordtype}{void}\ geo\_tile\_set\_color(\textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeotile}{geotile}}\ *\ restrict,\ uint32\_t);}
+\DoxyCodeLine{00141\ \textcolor{keywordtype}{void}\ geo\_tile\_set\_type(\textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeotile}{geotile}}\ *\ restrict,\ uint32\_t);}
+\DoxyCodeLine{00142\ \textcolor{keywordtype}{void}\ geo\_tile\_set\_data(\textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeotile}{geotile}}\ *\ restrict,}
+\DoxyCodeLine{00143\ \ \ \ \ unknown\_type\ restrict,\ \textcolor{keywordtype}{size\_t}}
+\DoxyCodeLine{00144\ );}
+\DoxyCodeLine{00145\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structgeogets}{geogets}}\ *geo\_get\_tiles(\textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeoctx}{geoctx}}\ *\ restrict);}
+\DoxyCodeLine{00146\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structgeodata}{geodata}}\ *geo\_get\_tiles\_next(\textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeogets}{geogets}}\ *\ restrict);}
+\DoxyCodeLine{00147\ \textcolor{keywordtype}{void}\ geo\_get\_tiles\_set\_image(\textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeogets}{geogets}}\ *\ restrict,\ uint32\_t);}
+\DoxyCodeLine{00148\ \textcolor{keywordtype}{void}\ geo\_get\_tiles\_set\_color(\textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeogets}{geogets}}\ *\ restrict,\ uint32\_t);}
+\DoxyCodeLine{00149\ \textcolor{keywordtype}{void}\ geo\_get\_tiles\_set\_type(\textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeogets}{geogets}}\ *\ restrict,\ uint32\_t);}
+\DoxyCodeLine{00150\ \textcolor{keywordtype}{void}\ geo\_get\_tiles\_set\_data(\textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeogets}{geogets}}\ *\ restrict,}
+\DoxyCodeLine{00151\ \ \ \ \ unknown\_type\ restrict,\ \textcolor{keywordtype}{size\_t}}
+\DoxyCodeLine{00152\ );}
+\DoxyCodeLine{00153\ }
+\DoxyCodeLine{00154\ uint32\_t\ geo\_tile\_get\_image(\textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeotile}{geotile}}\ *\ restrict);}
+\DoxyCodeLine{00155\ uint32\_t\ geo\_tile\_get\_color(\textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeotile}{geotile}}\ *\ restrict);}
+\DoxyCodeLine{00156\ uint32\_t\ geo\_tile\_get\_type(\textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeotile}{geotile}}\ *\ restrict);}
+\DoxyCodeLine{00157\ unknown\_type\ geo\_tile\_get\_data(\textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeotile}{geotile}}\ *\ restrict);}
+\DoxyCodeLine{00158\ \textcolor{keywordtype}{size\_t}\ geo\_tile\_get\_data\_size(\textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeotile}{geotile}}\ *\ restrict);}
+\DoxyCodeLine{00159\ }
+\DoxyCodeLine{00160\ int64\_t\ geo\_get\_tiles\_get\_id(\textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeogets}{geogets}}\ *\ restrict);}
+\DoxyCodeLine{00161\ \textcolor{keywordtype}{char}\ *geo\_get\_tiles\_getstr\_id(\textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeogets}{geogets}}\ *\ restrict);}
+\DoxyCodeLine{00162\ \textcolor{keywordtype}{float}\ geo\_get\_tiles\_get\_x(\textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeogets}{geogets}}\ *\ restrict);}
+\DoxyCodeLine{00163\ \textcolor{keywordtype}{float}\ geo\_get\_tiles\_get\_y(\textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeogets}{geogets}}\ *\ restrict);}
+\DoxyCodeLine{00164\ \textcolor{keywordtype}{float}\ geo\_get\_tiles\_get\_width(\textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeogets}{geogets}}\ *\ restrict);}
+\DoxyCodeLine{00165\ \textcolor{keywordtype}{float}\ geo\_get\_tiles\_get\_height(\textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeogets}{geogets}}\ *\ restrict);}
+\DoxyCodeLine{00166\ uint32\_t\ geo\_get\_tiles\_get\_image(\textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeogets}{geogets}}\ *\ restrict);}
+\DoxyCodeLine{00167\ uint32\_t\ geo\_get\_tiles\_get\_color(\textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeogets}{geogets}}\ *\ restrict);}
+\DoxyCodeLine{00168\ uint32\_t\ geo\_get\_tiles\_get\_type(\textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeogets}{geogets}}\ *\ restrict);}
+\DoxyCodeLine{00169\ unknown\_type\ geo\_get\_tiles\_get\_data(\textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeogets}{geogets}}\ *\ restrict);}
+\DoxyCodeLine{00170\ \textcolor{keywordtype}{size\_t}\ geo\_get\_tiles\_get\_data\_size(\textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeogets}{geogets}}\ *\ restrict);}
+\DoxyCodeLine{00171\ }
+\DoxyCodeLine{00172\ \textcolor{keywordtype}{int}\ geo\_delete\_tile(\textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeoctx}{geoctx}}\ *\ restrict,\ int32\_t);}
+\DoxyCodeLine{00173\ \textcolor{keywordtype}{int}\ geo\_strdelete\_tile(\textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeoctx}{geoctx}}\ *\ restrict,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\ restrict);}
+\DoxyCodeLine{00174\ \textcolor{keywordtype}{int}\ geo\_get\_tiles\_delete(\textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeoctx}{geoctx}}\ *\ restrict,\ \textcolor{keyword}{struct}\ \doxymbox{\hyperlink{structgeogets}{geogets}}\ *\ restrict);}
+\DoxyCodeLine{00175\ }
+\DoxyCodeLine{00176\ \textcolor{comment}{//void\ geo\_get\_tiles\_update(struct\ geogets\ *\ restrict\ gg);}}
+\DoxyCodeLine{00177\ }
+\DoxyCodeLine{00178\ }
+\DoxyCodeLine{00179\ \textcolor{comment}{//void\ geo\_get\_tiles\_update(struct\ geogets\ *\ restrict\ gg);}}
+\DoxyCodeLine{00180\ }
+\DoxyCodeLine{00181\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

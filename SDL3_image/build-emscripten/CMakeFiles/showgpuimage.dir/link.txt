@@ -1,0 +1,1 @@
+/data/data/com.termux/files/usr/opt/emscripten/emcc -pthread -lpthread -matomics -mbulk-memory -g -pthread @CMakeFiles/showgpuimage.dir/objects1.rsp -o showgpuimage.js @CMakeFiles/showgpuimage.dir/linkLibs.rsp

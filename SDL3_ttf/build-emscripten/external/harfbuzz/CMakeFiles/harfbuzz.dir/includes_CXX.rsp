@@ -1,0 +1,1 @@
+-I/data/data/com.termux/files/home/projects/geomancy/SDL3_ttf/external/harfbuzz/src -I"/data/data/com.termux/files/home/projects/geomancy/SDL3_ttf/build-emscripten/external/harfbuzz/src" -I"/data/data/com.termux/files/home/projects/geomancy/SDL3_ttf/build-emscripten/external/freetype/include" -I/data/data/com.termux/files/home/projects/geomancy/SDL3_ttf/external/freetype/include

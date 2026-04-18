@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/data/data/com.termux/files/home/projects/geomancy/SDL3_image/build-emscripten/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

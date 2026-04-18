@@ -1,0 +1,24 @@
+external/plutovg/CMakeFiles/plutovg.dir/source/plutovg-ft-raster.c.o: \
+  /data/data/com.termux/files/home/projects/geomancy/SDL3_ttf/external/plutovg/source/plutovg-ft-raster.c \
+  /data/data/com.termux/files/home/projects/geomancy/SDL3_ttf/external/plutovg/source/plutovg-ft-raster.h \
+  /data/data/com.termux/files/home/projects/geomancy/SDL3_ttf/external/plutovg/source/plutovg-ft-types.h \
+  /data/data/com.termux/files/home/projects/geomancy/SDL3_ttf/external/plutovg/source/plutovg-ft-math.h \
+  /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/include/setjmp.h \
+  /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/include/features.h \
+  /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/include/bits/setjmp.h \
+  /data/data/com.termux/files/usr/opt/emscripten-llvm/lib/clang/23/include/stddef.h \
+  /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/include/stddef.h \
+  /data/data/com.termux/files/usr/opt/emscripten-llvm/lib/clang/23/include/__stddef_header_macro.h \
+  /data/data/com.termux/files/usr/opt/emscripten-llvm/lib/clang/23/include/__stddef_ptrdiff_t.h \
+  /data/data/com.termux/files/usr/opt/emscripten-llvm/lib/clang/23/include/__stddef_size_t.h \
+  /data/data/com.termux/files/usr/opt/emscripten-llvm/lib/clang/23/include/__stddef_wchar_t.h \
+  /data/data/com.termux/files/usr/opt/emscripten-llvm/lib/clang/23/include/__stddef_null.h \
+  /data/data/com.termux/files/usr/opt/emscripten-llvm/lib/clang/23/include/__stddef_max_align_t.h \
+  /data/data/com.termux/files/usr/opt/emscripten-llvm/lib/clang/23/include/__stddef_offsetof.h \
+  /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/include/compat/stdlib.h \
+  /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/include/stdlib.h \
+  /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/include/bits/alltypes.h \
+  /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/include/alloca.h \
+  /data/data/com.termux/files/usr/opt/emscripten-llvm/lib/clang/23/include/limits.h \
+  /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/include/limits.h \
+  /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/include/bits/limits.h

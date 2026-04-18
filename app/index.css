@@ -1,0 +1,154 @@
+body {
+	padding: 0px;
+	margin: 0px;
+	background-color: #252530;
+}
+
+html, body {
+	overscroll-behavior-y: none;
+}
+
+
+* {
+	box-sizing: border-box;
+	user-select: none;
+	touch-action: none;
+}
+
+.geomancy {
+	position: relative;
+	width: 100%;
+	height: 80vh;
+	border-bottom: 2px solid #040426;
+	overflow: scroll;
+}
+
+.geomancy, .geomancy * {
+	touch-action: auto;
+}
+
+.pad {
+	width: 5000vmax;
+	height: 5000vmax;
+}
+
+#canvas {
+	position: fixed;
+	top: 0px;
+	left: 0px;
+
+	pointer-events: none;
+	width: 100%;
+	height: 90vh;
+}
+
+.control {
+	position: absolute;
+	width: 100%;
+	bottom: 0px;
+}
+
+.control .main {
+	position: relative;
+	width: 100%;
+	height: 10vh;
+	/*background-color: gray;*/
+	background: linear-gradient(
+		to bottom, 
+		rgba(255,255,255,0.3) 0%, 
+		rgba(255,255,255,0.1) 50%, 
+		rgba(0,0,0,0.1) 51%, 
+		rgba(0,0,0,0.0) 100%
+	), #4a687A;
+	/*#4a90e2;*/
+}
+
+.control .main button.center {
+	position: absolute;
+	display: inline-block;
+	width: 12vh;
+	height: 12vh;
+	left: 50%;
+	transform: translate(-50%, -25%);
+	border-radius: 50%;
+
+	background: 
+		radial-gradient(circle at 30% 30%, white 0%, transparent 40%),
+		conic-gradient(
+			var(--conic-color, cyan),
+			var(--conic-color2, lightBlue),
+			var(--conic-color, cyan)
+		)
+	;
+	box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.control .main button:active {
+	transform: translate(-50%, -25%) rotate(10deg) scale(0.98);
+}
+
+.control .signal {
+	border-radius: 50%;
+	width: 2em;
+	height: 2em;
+	/*border: 1px solid black;*/
+	border-radius: 50%;
+	background: 
+		radial-gradient(circle at 30% 30%, white 0%, transparent 40%),
+		conic-gradient(
+			var(--conic-color, green),
+			var(--conic-color2, blue),
+			var(--conic-color, green)
+		)
+	;
+	border: 1px solid var(--conic-color2, blue);
+	box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.control .main .signal.off {
+	filter: brightness(0.2);
+}
+
+.control .main .signal {
+	display: inline-block;
+	margin: 0.2em;
+	margin-left: 0.5em;
+	transform: translateY(-50%);
+}
+
+.control .right {
+	position: absolute;
+	right: 0px;
+	top: 0px;
+}
+
+.control .signal.memory {
+	--conic-color: orange;
+	--conic-color2: yellow;
+}
+
+.control .signal.store {
+	--conic-color: teal;
+	--conic-color2: green;
+}
+
+.control .signal.error {
+	--conic-color: red;
+	--conic-color2: darkRed;
+}
+
+.moonsole {
+	position: fixed;
+	left: 0px;
+	top: 0px;
+	pointer-events: none;
+	text-shadow:
+		0px 0px 1px white,
+		0px 0px 1px white,
+		0px 0px 1px white,
+		0px 0px 1px white,
+		0px 0px 1px white,
+		0px 0px 1px white
+	;
+	opacity: 0.2;
+}

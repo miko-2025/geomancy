@@ -1,0 +1,3 @@
+/data/data/com.termux/files/home/projects/geomancy/build/CMakeFiles/geomancy.dir
+/data/data/com.termux/files/home/projects/geomancy/build/CMakeFiles/edit_cache.dir
+/data/data/com.termux/files/home/projects/geomancy/build/CMakeFiles/rebuild_cache.dir

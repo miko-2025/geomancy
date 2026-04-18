@@ -1,0 +1,1 @@
+/data/data/com.termux/files/usr/opt/emscripten/em++ -g @CMakeFiles/camera2png.dir/objects1.rsp -o camera2png.js @CMakeFiles/camera2png.dir/linkLibs.rsp

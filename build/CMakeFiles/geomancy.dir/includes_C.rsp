@@ -1,0 +1,1 @@
+-I/data/data/com.termux/files/home/projects/geomancy/SDL3_image/include -I/data/data/com.termux/files/home/projects/geomancy/SDL3_ttf/include -I/data/data/com.termux/files/home/projects/geomancy/SDL/include -I/data/data/com.termux/files/home/projects/geomancy/sqlite_build -I/data/data/com.termux/files/home/projects/geomancy
