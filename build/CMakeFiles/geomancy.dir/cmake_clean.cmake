@@ -11,6 +11,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/geomancy.dir/geo/sdl.c.o.d"
   "CMakeFiles/geomancy.dir/geo/sqlite3.c.o"
   "CMakeFiles/geomancy.dir/geo/sqlite3.c.o.d"
+  "CMakeFiles/geomancy.dir/geo/tinyspline.c.o"
+  "CMakeFiles/geomancy.dir/geo/tinyspline.c.o.d"
   "CMakeFiles/geomancy.dir/geomancy.c.o"
   "CMakeFiles/geomancy.dir/geomancy.c.o.d"
   "geomancy.js"

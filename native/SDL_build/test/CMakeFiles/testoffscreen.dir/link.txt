@@ -1,0 +1,1 @@
+/usr/bin/cc -O2 -g -DNDEBUG -Wl,--dependency-file=CMakeFiles/testoffscreen.dir/link.d CMakeFiles/testoffscreen.dir/testoffscreen.c.o -o testoffscreen  -Wl,-rpath,/home/miko/projects/wabbit/client/geomancy/native/SDL_build ../libSDL3_test.a ../libSDL3.so.0.5.0

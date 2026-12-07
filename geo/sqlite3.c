@@ -61,6 +61,12 @@ int geo_sqlite3_save(struct geoctx * restrict context,
 	return code;
 }
 
+int geo_sqlite3_nuke(struct geoctx * restrict context){
+	struct geo_sqlite3 *gsqlite = (struct geo_sqlite3 *)context->database->data;
+	printf("Nuking: %s\n", gsqlite->filepath);
+	return geo_sqlite3_purge(gsqlite->filepath);
+};
+
 int table_count_callback(void *data,
 	int argc, char **argv, char **azColName) {
     if (argc > 0 && argv[0]) {
@@ -404,11 +410,18 @@ int geo_sqlite3_prepare(struct geoctx * restrict context){
 
 	SQL_PREPARE(connection,
 		"UPDATE points"
-		" SET x = ?, y = ?, r = ?, b = ?, z = ?"
+		" SET x = ?, y = ?, r = ?, b = ?"
 		" WHERE id = ?"
 	, stmt);
 
 	gsqlite->statements[GEO_STMT_UPDATE_POINTS] = stmt;
+	
+	SQL_PREPARE(connection,
+		"UPDATE points"
+		" SET value = ?, z = ?"
+		" WHERE id = ?"
+	, stmt);
+	gsqlite->statements[GEO_STMT_UPDATE_POINTS_VALUE];
 
 	SQL_PREPARE(connection,
 		"DELETE FROM points WHERE id = ?"
@@ -596,6 +609,31 @@ int geo_sqlite3_add_point(struct geoctx * restrict context,
 	sqlite3_bind_double(stmt, 4, (double) point->rect->x + point->rect->w);
 	sqlite3_bind_double(stmt, 5, (double) point->rect->y + point->rect->h);
 	sqlite3_bind_int64(stmt, 6, point->rect->z);
+	int code = sqlite3_step(stmt);
+
+	sqlite3_reset(stmt);
+
+	return code;
+}
+
+int geo_sqlite3_update_point(struct geoctx * restrict context,
+	struct geodata * restrict point
+){
+	struct geo_sqlite3 *gsqlite =
+		(struct geo_sqlite3 *) context->database->data
+	;
+
+	sqlite3_stmt *stmt = gsqlite->statements[GEO_STMT_UPDATE_POINTS];
+	sqlite3_reset(stmt);
+
+	//printf("%i\n", point->rect->z);
+
+	//sqlite3_bind_blob(stmt, 1, point->value, point->value_size, SQLITE_STATIC);
+	sqlite3_bind_double(stmt, 1, (double) point->rect->x);
+	sqlite3_bind_double(stmt, 2, (double) point->rect->y);
+	sqlite3_bind_double(stmt, 3, (double) point->rect->x + point->rect->w);
+	sqlite3_bind_double(stmt, 4, (double) point->rect->y + point->rect->h);
+	sqlite3_bind_int64(stmt, 5, point->id);
 	int code = sqlite3_step(stmt);
 
 	sqlite3_reset(stmt);

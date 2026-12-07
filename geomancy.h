@@ -12,4 +12,6 @@
 #include <geo/sqlite3.h>
 #include <geo/fs.h>
 #include <geo/sdl.h>
+
+float *fastcoord_get(int64_t id);
 #endif

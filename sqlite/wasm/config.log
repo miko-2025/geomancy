@@ -1,0 +1,194 @@
+Invoked as: ../configure --disable-tcl "CFLAGS=-O3 -DSQLITE_THREADSAFE=1 -DSQLITE_ENABLE_RTREE=1 -pthread -matomics -mbulk-memory" "LDFLAGS=-s WASM=1"
+Tclsh: /data/data/com.termux/files/usr/bin/tclsh
+Failed: /data/data/com.termux/files/usr/opt/emscripten/emcc -c -O3 -DSQLITE_THREADSAFE=1 -pthread -matomics -mbulk-memory conftest__.c -o conftest__.o
+conftest__.c:3:15: error: '_x' declared as an array with a negative size
+    3 | static int _x[sizeof(off_t) == 4 ? 1 : -1] = { 1 };
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+child process exited abnormally
+============
+The failed code was:
+#include <sys/types.h>
+int main(void) {
+static int _x[sizeof(off_t) == 4 ? 1 : -1] = { 1 };
+return 0;
+}
+============
+Failed: /data/data/com.termux/files/usr/opt/emscripten/emcc -s WASM=1 -O3 -DSQLITE_THREADSAFE=1 -pthread -matomics -mbulk-memory conftest__.c -o conftest__
+wasm-ld: error: /data/data/com.termux/files/usr/tmp/emscripten_temp_1pak9vnq/conftest__.o: undefined symbol: isnan
+emcc: error: '/data/data/com.termux/files/usr/opt/emscripten-llvm/bin/wasm-ld -o conftest__.wasm /data/data/com.termux/files/usr/tmp/tmpopz_2bu5libemscripten_js_symbols.so --import-memory --shared-memory --strip-debug --export=_emscripten_stack_alloc --export=_emscripten_thread_free_data --export=_emscripten_thread_crashed --export=__funcs_on_exit --export=__wasm_call_ctors --export=_emscripten_tls_init --export=_emscripten_thread_init --export=emscripten_stack_get_current --export=_emscripten_stack_restore --export=emscripten_stack_set_limits --export=_emscripten_thread_exit --export-if-defined=__start_em_asm --export-if-defined=__stop_em_asm --export-if-defined=__start_em_lib_deps --export-if-defined=__stop_em_lib_deps --export-if-defined=__start_em_js --export-if-defined=__stop_em_js --export-if-defined=main --export-if-defined=__main_argc_argv --export-if-defined=fflush --export-table -z stack-size=65536 --no-growable-memory --initial-memory=16777216 --no-entry --no-stack-first --table-base=1 --global-base=1024 /data/data/com.termux/files/usr/tmp/emscripten_temp_1pak9vnq/conftest__.o -L/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/lib/wasm32-emscripten -L/data/data/com.termux/files/usr/opt/emscripten/src/lib /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/lib/wasm32-emscripten/crtbegin.o -lGL-mt-getprocaddr -lal -lhtml5 -lstubs -lc-mt -ldlmalloc-mt -lcompiler_rt-mt -lc++-mt-noexcept -lc++abi-mt-noexcept -lsockets-mt -mllvm -combiner-global-alias-analysis=false -mllvm -enable-emscripten-sjlj -mllvm -disable-lsr' failed (returned 1)
+child process exited abnormally
+============
+The failed code was:
+extern void isnan(void);
+int main(void) {
+isnan();
+return 0;
+}
+============
+Failed: /data/data/com.termux/files/usr/opt/emscripten/emcc -s WASM=1 -O3 -DSQLITE_THREADSAFE=1 -pthread -matomics -mbulk-memory conftest__.c -o conftest__
+wasm-ld: error: /data/data/com.termux/files/usr/tmp/emscripten_temp_zuhmttjz/conftest__.o: undefined symbol: localtime_s
+emcc: error: '/data/data/com.termux/files/usr/opt/emscripten-llvm/bin/wasm-ld -o conftest__.wasm /data/data/com.termux/files/usr/tmp/tmppg1xeap2libemscripten_js_symbols.so --import-memory --shared-memory --strip-debug --export=_emscripten_stack_alloc --export=_emscripten_thread_free_data --export=_emscripten_thread_crashed --export=__funcs_on_exit --export=__wasm_call_ctors --export=_emscripten_tls_init --export=_emscripten_thread_init --export=emscripten_stack_get_current --export=_emscripten_stack_restore --export=emscripten_stack_set_limits --export=_emscripten_thread_exit --export-if-defined=__start_em_asm --export-if-defined=__stop_em_asm --export-if-defined=__start_em_lib_deps --export-if-defined=__stop_em_lib_deps --export-if-defined=__start_em_js --export-if-defined=__stop_em_js --export-if-defined=main --export-if-defined=__main_argc_argv --export-if-defined=fflush --export-table -z stack-size=65536 --no-growable-memory --initial-memory=16777216 --no-entry --no-stack-first --table-base=1 --global-base=1024 /data/data/com.termux/files/usr/tmp/emscripten_temp_zuhmttjz/conftest__.o -L/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/lib/wasm32-emscripten -L/data/data/com.termux/files/usr/opt/emscripten/src/lib /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/lib/wasm32-emscripten/crtbegin.o -lGL-mt-getprocaddr -lal -lhtml5 -lstubs -lc-mt -ldlmalloc-mt -lcompiler_rt-mt -lc++-mt-noexcept -lc++abi-mt-noexcept -lsockets-mt -mllvm -combiner-global-alias-analysis=false -mllvm -enable-emscripten-sjlj -mllvm -disable-lsr' failed (returned 1)
+child process exited abnormally
+============
+The failed code was:
+extern void localtime_s(void);
+int main(void) {
+localtime_s();
+return 0;
+}
+============
+Failed: /data/data/com.termux/files/usr/opt/emscripten/emcc -s WASM=1 -O3 -DSQLITE_THREADSAFE=1 -pthread -matomics -mbulk-memory conftest__.c -o conftest__
+wasm-ld: error: /data/data/com.termux/files/usr/tmp/emscripten_temp_c89q_tou/conftest__.o: undefined symbol: pread64
+emcc: error: '/data/data/com.termux/files/usr/opt/emscripten-llvm/bin/wasm-ld -o conftest__.wasm /data/data/com.termux/files/usr/tmp/tmpvgjtirkflibemscripten_js_symbols.so --import-memory --shared-memory --strip-debug --export=_emscripten_stack_alloc --export=_emscripten_thread_free_data --export=_emscripten_thread_crashed --export=__funcs_on_exit --export=__wasm_call_ctors --export=_emscripten_tls_init --export=_emscripten_thread_init --export=emscripten_stack_get_current --export=_emscripten_stack_restore --export=emscripten_stack_set_limits --export=_emscripten_thread_exit --export-if-defined=__start_em_asm --export-if-defined=__stop_em_asm --export-if-defined=__start_em_lib_deps --export-if-defined=__stop_em_lib_deps --export-if-defined=__start_em_js --export-if-defined=__stop_em_js --export-if-defined=main --export-if-defined=__main_argc_argv --export-if-defined=fflush --export-table -z stack-size=65536 --no-growable-memory --initial-memory=16777216 --no-entry --no-stack-first --table-base=1 --global-base=1024 /data/data/com.termux/files/usr/tmp/emscripten_temp_c89q_tou/conftest__.o -L/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/lib/wasm32-emscripten -L/data/data/com.termux/files/usr/opt/emscripten/src/lib /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/lib/wasm32-emscripten/crtbegin.o -lGL-mt-getprocaddr -lal -lhtml5 -lstubs -lc-mt -ldlmalloc-mt -lcompiler_rt-mt -lc++-mt-noexcept -lc++abi-mt-noexcept -lsockets-mt -mllvm -combiner-global-alias-analysis=false -mllvm -enable-emscripten-sjlj -mllvm -disable-lsr' failed (returned 1)
+child process exited abnormally
+============
+The failed code was:
+extern void pread64(void);
+int main(void) {
+pread64();
+return 0;
+}
+============
+Failed: /data/data/com.termux/files/usr/opt/emscripten/emcc -s WASM=1 -O3 -DSQLITE_THREADSAFE=1 -pthread -matomics -mbulk-memory conftest__.c -o conftest__
+wasm-ld: error: /data/data/com.termux/files/usr/tmp/emscripten_temp_1p2t10dn/conftest__.o: undefined symbol: pwrite64
+emcc: error: '/data/data/com.termux/files/usr/opt/emscripten-llvm/bin/wasm-ld -o conftest__.wasm /data/data/com.termux/files/usr/tmp/tmp8o28rplylibemscripten_js_symbols.so --import-memory --shared-memory --strip-debug --export=_emscripten_stack_alloc --export=_emscripten_thread_free_data --export=_emscripten_thread_crashed --export=__funcs_on_exit --export=__wasm_call_ctors --export=_emscripten_tls_init --export=_emscripten_thread_init --export=emscripten_stack_get_current --export=_emscripten_stack_restore --export=emscripten_stack_set_limits --export=_emscripten_thread_exit --export-if-defined=__start_em_asm --export-if-defined=__stop_em_asm --export-if-defined=__start_em_lib_deps --export-if-defined=__stop_em_lib_deps --export-if-defined=__start_em_js --export-if-defined=__stop_em_js --export-if-defined=main --export-if-defined=__main_argc_argv --export-if-defined=fflush --export-table -z stack-size=65536 --no-growable-memory --initial-memory=16777216 --no-entry --no-stack-first --table-base=1 --global-base=1024 /data/data/com.termux/files/usr/tmp/emscripten_temp_1p2t10dn/conftest__.o -L/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/lib/wasm32-emscripten -L/data/data/com.termux/files/usr/opt/emscripten/src/lib /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/lib/wasm32-emscripten/crtbegin.o -lGL-mt-getprocaddr -lal -lhtml5 -lstubs -lc-mt -ldlmalloc-mt -lcompiler_rt-mt -lc++-mt-noexcept -lc++abi-mt-noexcept -lsockets-mt -mllvm -combiner-global-alias-analysis=false -mllvm -enable-emscripten-sjlj -mllvm -disable-lsr' failed (returned 1)
+child process exited abnormally
+============
+The failed code was:
+extern void pwrite64(void);
+int main(void) {
+pwrite64();
+return 0;
+}
+============
+Failed: /data/data/com.termux/files/usr/opt/emscripten/emcc -c -O3 -DSQLITE_THREADSAFE=1 -pthread -matomics -mbulk-memory conftest__.c -o conftest__.o
+conftest__.c:1:10: fatal error: 'zlib.h' file not found
+    1 | #include <zlib.h>
+      |          ^~~~~~~~
+1 error generated.
+child process exited abnormally
+============
+The failed code was:
+#include <zlib.h>
+int main(void) {
+
+return 0;
+}
+============
+Failed: /data/data/com.termux/files/usr/opt/emscripten/emcc -c -fsanitize=bounds-strict -O3 -DSQLITE_THREADSAFE=1 -pthread -matomics -mbulk-memory conftest__.c -o conftest__.o
+clang: error: unsupported argument 'bounds-strict' to option '-fsanitize='
+child process exited abnormally
+============
+The failed code was:
+int main(void) {
+
+return 0;
+}
+============
+Failed: /data/data/com.termux/files/usr/opt/emscripten/emcc -s WASM=1 -rpath /usr/local/lib -O3 -DSQLITE_THREADSAFE=1 -pthread -matomics -mbulk-memory conftest__.c -o conftest__
+emcc: error: /usr/local/lib: No such file or directory ("/usr/local/lib" was expected to be an input file, based on the commandline arguments provided)
+child process exited abnormally
+============
+The failed code was:
+int main(void) {
+
+return 0;
+}
+============
+Failed: /data/data/com.termux/files/usr/opt/emscripten/emcc -s WASM=1 -O3 -DSQLITE_THREADSAFE=1 -pthread -matomics -mbulk-memory conftest__.c -o conftest__
+wasm-ld: error: /data/data/com.termux/files/usr/tmp/emscripten_temp_fj67yfml/conftest__.o: undefined symbol: tgetent
+emcc: error: '/data/data/com.termux/files/usr/opt/emscripten-llvm/bin/wasm-ld -o conftest__.wasm /data/data/com.termux/files/usr/tmp/tmpdo5c1ctolibemscripten_js_symbols.so --import-memory --shared-memory --strip-debug --export=_emscripten_stack_alloc --export=_emscripten_thread_free_data --export=_emscripten_thread_crashed --export=__funcs_on_exit --export=__wasm_call_ctors --export=_emscripten_tls_init --export=_emscripten_thread_init --export=emscripten_stack_get_current --export=_emscripten_stack_restore --export=emscripten_stack_set_limits --export=_emscripten_thread_exit --export-if-defined=__start_em_asm --export-if-defined=__stop_em_asm --export-if-defined=__start_em_lib_deps --export-if-defined=__stop_em_lib_deps --export-if-defined=__start_em_js --export-if-defined=__stop_em_js --export-if-defined=main --export-if-defined=__main_argc_argv --export-if-defined=fflush --export-table -z stack-size=65536 --no-growable-memory --initial-memory=16777216 --no-entry --no-stack-first --table-base=1 --global-base=1024 /data/data/com.termux/files/usr/tmp/emscripten_temp_fj67yfml/conftest__.o -L/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/lib/wasm32-emscripten -L/data/data/com.termux/files/usr/opt/emscripten/src/lib /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/lib/wasm32-emscripten/crtbegin.o -lGL-mt-getprocaddr -lal -lhtml5 -lstubs -lc-mt -ldlmalloc-mt -lcompiler_rt-mt -lc++-mt-noexcept -lc++abi-mt-noexcept -lsockets-mt -mllvm -combiner-global-alias-analysis=false -mllvm -enable-emscripten-sjlj -mllvm -disable-lsr' failed (returned 1)
+child process exited abnormally
+============
+The failed code was:
+extern void tgetent(void);
+int main(void) {
+tgetent();
+return 0;
+}
+============
+Failed: /data/data/com.termux/files/usr/opt/emscripten/emcc -s WASM=1 -O3 -DSQLITE_THREADSAFE=1 -pthread -matomics -mbulk-memory conftest__.c -o conftest__ -lreadline
+wasm-ld: error: unable to find library -lreadline
+emcc: error: '/data/data/com.termux/files/usr/opt/emscripten-llvm/bin/wasm-ld -o conftest__.wasm /data/data/com.termux/files/usr/tmp/tmp3gy36ijjlibemscripten_js_symbols.so --import-memory --shared-memory --strip-debug --export=_emscripten_stack_alloc --export=_emscripten_thread_free_data --export=_emscripten_thread_crashed --export=__funcs_on_exit --export=__wasm_call_ctors --export=_emscripten_tls_init --export=_emscripten_thread_init --export=emscripten_stack_get_current --export=_emscripten_stack_restore --export=emscripten_stack_set_limits --export=_emscripten_thread_exit --export-if-defined=__start_em_asm --export-if-defined=__stop_em_asm --export-if-defined=__start_em_lib_deps --export-if-defined=__stop_em_lib_deps --export-if-defined=__start_em_js --export-if-defined=__stop_em_js --export-if-defined=main --export-if-defined=__main_argc_argv --export-if-defined=fflush --export-table -z stack-size=65536 --no-growable-memory --initial-memory=16777216 --no-entry --no-stack-first --table-base=1 --global-base=1024 /data/data/com.termux/files/usr/tmp/emscripten_temp_f1fc5mxc/conftest__.o -lreadline -L/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/lib/wasm32-emscripten -L/data/data/com.termux/files/usr/opt/emscripten/src/lib /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/lib/wasm32-emscripten/crtbegin.o -lGL-mt-getprocaddr -lal -lhtml5 -lstubs -lc-mt -ldlmalloc-mt -lcompiler_rt-mt -lc++-mt-noexcept -lc++abi-mt-noexcept -lsockets-mt -mllvm -combiner-global-alias-analysis=false -mllvm -enable-emscripten-sjlj -mllvm -disable-lsr' failed (returned 1)
+child process exited abnormally
+============
+The failed code was:
+extern void tgetent(void);
+int main(void) {
+tgetent();
+return 0;
+}
+============
+Failed: /data/data/com.termux/files/usr/opt/emscripten/emcc -s WASM=1 -O3 -DSQLITE_THREADSAFE=1 -pthread -matomics -mbulk-memory conftest__.c -o conftest__ -lncurses
+wasm-ld: error: unable to find library -lncurses
+emcc: error: '/data/data/com.termux/files/usr/opt/emscripten-llvm/bin/wasm-ld -o conftest__.wasm /data/data/com.termux/files/usr/tmp/tmp5ii0olfulibemscripten_js_symbols.so --import-memory --shared-memory --strip-debug --export=_emscripten_stack_alloc --export=_emscripten_thread_free_data --export=_emscripten_thread_crashed --export=__funcs_on_exit --export=__wasm_call_ctors --export=_emscripten_tls_init --export=_emscripten_thread_init --export=emscripten_stack_get_current --export=_emscripten_stack_restore --export=emscripten_stack_set_limits --export=_emscripten_thread_exit --export-if-defined=__start_em_asm --export-if-defined=__stop_em_asm --export-if-defined=__start_em_lib_deps --export-if-defined=__stop_em_lib_deps --export-if-defined=__start_em_js --export-if-defined=__stop_em_js --export-if-defined=main --export-if-defined=__main_argc_argv --export-if-defined=fflush --export-table -z stack-size=65536 --no-growable-memory --initial-memory=16777216 --no-entry --no-stack-first --table-base=1 --global-base=1024 /data/data/com.termux/files/usr/tmp/emscripten_temp_63ncw1li/conftest__.o -lncurses -L/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/lib/wasm32-emscripten -L/data/data/com.termux/files/usr/opt/emscripten/src/lib /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/lib/wasm32-emscripten/crtbegin.o -lGL-mt-getprocaddr -lal -lhtml5 -lstubs -lc-mt -ldlmalloc-mt -lcompiler_rt-mt -lc++-mt-noexcept -lc++abi-mt-noexcept -lsockets-mt -mllvm -combiner-global-alias-analysis=false -mllvm -enable-emscripten-sjlj -mllvm -disable-lsr' failed (returned 1)
+child process exited abnormally
+============
+The failed code was:
+extern void tgetent(void);
+int main(void) {
+tgetent();
+return 0;
+}
+============
+Failed: /data/data/com.termux/files/usr/opt/emscripten/emcc -s WASM=1 -O3 -DSQLITE_THREADSAFE=1 -pthread -matomics -mbulk-memory conftest__.c -o conftest__ -lcurses
+wasm-ld: error: unable to find library -lcurses
+emcc: error: '/data/data/com.termux/files/usr/opt/emscripten-llvm/bin/wasm-ld -o conftest__.wasm /data/data/com.termux/files/usr/tmp/tmpyox_kupdlibemscripten_js_symbols.so --import-memory --shared-memory --strip-debug --export=_emscripten_stack_alloc --export=_emscripten_thread_free_data --export=_emscripten_thread_crashed --export=__funcs_on_exit --export=__wasm_call_ctors --export=_emscripten_tls_init --export=_emscripten_thread_init --export=emscripten_stack_get_current --export=_emscripten_stack_restore --export=emscripten_stack_set_limits --export=_emscripten_thread_exit --export-if-defined=__start_em_asm --export-if-defined=__stop_em_asm --export-if-defined=__start_em_lib_deps --export-if-defined=__stop_em_lib_deps --export-if-defined=__start_em_js --export-if-defined=__stop_em_js --export-if-defined=main --export-if-defined=__main_argc_argv --export-if-defined=fflush --export-table -z stack-size=65536 --no-growable-memory --initial-memory=16777216 --no-entry --no-stack-first --table-base=1 --global-base=1024 /data/data/com.termux/files/usr/tmp/emscripten_temp_xctfqa5q/conftest__.o -lcurses -L/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/lib/wasm32-emscripten -L/data/data/com.termux/files/usr/opt/emscripten/src/lib /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/lib/wasm32-emscripten/crtbegin.o -lGL-mt-getprocaddr -lal -lhtml5 -lstubs -lc-mt -ldlmalloc-mt -lcompiler_rt-mt -lc++-mt-noexcept -lc++abi-mt-noexcept -lsockets-mt -mllvm -combiner-global-alias-analysis=false -mllvm -enable-emscripten-sjlj -mllvm -disable-lsr' failed (returned 1)
+child process exited abnormally
+============
+The failed code was:
+extern void tgetent(void);
+int main(void) {
+tgetent();
+return 0;
+}
+============
+Failed: /data/data/com.termux/files/usr/opt/emscripten/emcc -s WASM=1 -O3 -DSQLITE_THREADSAFE=1 -pthread -matomics -mbulk-memory conftest__.c -o conftest__ -ltermcap
+wasm-ld: error: unable to find library -ltermcap
+emcc: error: '/data/data/com.termux/files/usr/opt/emscripten-llvm/bin/wasm-ld -o conftest__.wasm /data/data/com.termux/files/usr/tmp/tmpbf5ti5vslibemscripten_js_symbols.so --import-memory --shared-memory --strip-debug --export=_emscripten_stack_alloc --export=_emscripten_thread_free_data --export=_emscripten_thread_crashed --export=__funcs_on_exit --export=__wasm_call_ctors --export=_emscripten_tls_init --export=_emscripten_thread_init --export=emscripten_stack_get_current --export=_emscripten_stack_restore --export=emscripten_stack_set_limits --export=_emscripten_thread_exit --export-if-defined=__start_em_asm --export-if-defined=__stop_em_asm --export-if-defined=__start_em_lib_deps --export-if-defined=__stop_em_lib_deps --export-if-defined=__start_em_js --export-if-defined=__stop_em_js --export-if-defined=main --export-if-defined=__main_argc_argv --export-if-defined=fflush --export-table -z stack-size=65536 --no-growable-memory --initial-memory=16777216 --no-entry --no-stack-first --table-base=1 --global-base=1024 /data/data/com.termux/files/usr/tmp/emscripten_temp_ebc72cc_/conftest__.o -ltermcap -L/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/lib/wasm32-emscripten -L/data/data/com.termux/files/usr/opt/emscripten/src/lib /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/lib/wasm32-emscripten/crtbegin.o -lGL-mt-getprocaddr -lal -lhtml5 -lstubs -lc-mt -ldlmalloc-mt -lcompiler_rt-mt -lc++-mt-noexcept -lc++abi-mt-noexcept -lsockets-mt -mllvm -combiner-global-alias-analysis=false -mllvm -enable-emscripten-sjlj -mllvm -disable-lsr' failed (returned 1)
+child process exited abnormally
+============
+The failed code was:
+extern void tgetent(void);
+int main(void) {
+tgetent();
+return 0;
+}
+============
+Failed: /data/data/com.termux/files/usr/opt/emscripten/emcc -s WASM=1 -O3 -DSQLITE_THREADSAFE=1 -pthread -matomics -mbulk-memory conftest__.c -o conftest__
+wasm-ld: error: /data/data/com.termux/files/usr/tmp/emscripten_temp_3xngnmq3/conftest__.o: undefined symbol: readline
+emcc: error: '/data/data/com.termux/files/usr/opt/emscripten-llvm/bin/wasm-ld -o conftest__.wasm /data/data/com.termux/files/usr/tmp/tmpxo9certplibemscripten_js_symbols.so --import-memory --shared-memory --strip-debug --export=_emscripten_stack_alloc --export=_emscripten_thread_free_data --export=_emscripten_thread_crashed --export=__funcs_on_exit --export=__wasm_call_ctors --export=_emscripten_tls_init --export=_emscripten_thread_init --export=emscripten_stack_get_current --export=_emscripten_stack_restore --export=emscripten_stack_set_limits --export=_emscripten_thread_exit --export-if-defined=__start_em_asm --export-if-defined=__stop_em_asm --export-if-defined=__start_em_lib_deps --export-if-defined=__stop_em_lib_deps --export-if-defined=__start_em_js --export-if-defined=__stop_em_js --export-if-defined=main --export-if-defined=__main_argc_argv --export-if-defined=fflush --export-table -z stack-size=65536 --no-growable-memory --initial-memory=16777216 --no-entry --no-stack-first --table-base=1 --global-base=1024 /data/data/com.termux/files/usr/tmp/emscripten_temp_3xngnmq3/conftest__.o -L/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/lib/wasm32-emscripten -L/data/data/com.termux/files/usr/opt/emscripten/src/lib /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/lib/wasm32-emscripten/crtbegin.o -lGL-mt-getprocaddr -lal -lhtml5 -lstubs -lc-mt -ldlmalloc-mt -lcompiler_rt-mt -lc++-mt-noexcept -lc++abi-mt-noexcept -lsockets-mt -mllvm -combiner-global-alias-analysis=false -mllvm -enable-emscripten-sjlj -mllvm -disable-lsr' failed (returned 1)
+child process exited abnormally
+============
+The failed code was:
+extern void readline(void);
+int main(void) {
+readline();
+return 0;
+}
+============
+Failed: /data/data/com.termux/files/usr/opt/emscripten/emcc -s WASM=1 -O3 -DSQLITE_THREADSAFE=1 -pthread -matomics -mbulk-memory conftest__.c -o conftest__ -lreadline
+wasm-ld: error: unable to find library -lreadline
+emcc: error: '/data/data/com.termux/files/usr/opt/emscripten-llvm/bin/wasm-ld -o conftest__.wasm /data/data/com.termux/files/usr/tmp/tmpbisurs8klibemscripten_js_symbols.so --import-memory --shared-memory --strip-debug --export=_emscripten_stack_alloc --export=_emscripten_thread_free_data --export=_emscripten_thread_crashed --export=__funcs_on_exit --export=__wasm_call_ctors --export=_emscripten_tls_init --export=_emscripten_thread_init --export=emscripten_stack_get_current --export=_emscripten_stack_restore --export=emscripten_stack_set_limits --export=_emscripten_thread_exit --export-if-defined=__start_em_asm --export-if-defined=__stop_em_asm --export-if-defined=__start_em_lib_deps --export-if-defined=__stop_em_lib_deps --export-if-defined=__start_em_js --export-if-defined=__stop_em_js --export-if-defined=main --export-if-defined=__main_argc_argv --export-if-defined=fflush --export-table -z stack-size=65536 --no-growable-memory --initial-memory=16777216 --no-entry --no-stack-first --table-base=1 --global-base=1024 /data/data/com.termux/files/usr/tmp/emscripten_temp_c5xuvf9j/conftest__.o -lreadline -L/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/lib/wasm32-emscripten -L/data/data/com.termux/files/usr/opt/emscripten/src/lib /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/lib/wasm32-emscripten/crtbegin.o -lGL-mt-getprocaddr -lal -lhtml5 -lstubs -lc-mt -ldlmalloc-mt -lcompiler_rt-mt -lc++-mt-noexcept -lc++abi-mt-noexcept -lsockets-mt -mllvm -combiner-global-alias-analysis=false -mllvm -enable-emscripten-sjlj -mllvm -disable-lsr' failed (returned 1)
+child process exited abnormally
+============
+The failed code was:
+extern void readline(void);
+int main(void) {
+readline();
+return 0;
+}
+============
+Failed: /data/data/com.termux/files/usr/opt/emscripten/emcc -s WASM=1 -O3 -DSQLITE_THREADSAFE=1 -pthread -matomics -mbulk-memory conftest__.c -o conftest__ -ledit
+wasm-ld: error: unable to find library -ledit
+emcc: error: '/data/data/com.termux/files/usr/opt/emscripten-llvm/bin/wasm-ld -o conftest__.wasm /data/data/com.termux/files/usr/tmp/tmp15t95bualibemscripten_js_symbols.so --import-memory --shared-memory --strip-debug --export=_emscripten_stack_alloc --export=_emscripten_thread_free_data --export=_emscripten_thread_crashed --export=__funcs_on_exit --export=__wasm_call_ctors --export=_emscripten_tls_init --export=_emscripten_thread_init --export=emscripten_stack_get_current --export=_emscripten_stack_restore --export=emscripten_stack_set_limits --export=_emscripten_thread_exit --export-if-defined=__start_em_asm --export-if-defined=__stop_em_asm --export-if-defined=__start_em_lib_deps --export-if-defined=__stop_em_lib_deps --export-if-defined=__start_em_js --export-if-defined=__stop_em_js --export-if-defined=main --export-if-defined=__main_argc_argv --export-if-defined=fflush --export-table -z stack-size=65536 --no-growable-memory --initial-memory=16777216 --no-entry --no-stack-first --table-base=1 --global-base=1024 /data/data/com.termux/files/usr/tmp/emscripten_temp_iq5h31n3/conftest__.o -ledit -L/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/lib/wasm32-emscripten -L/data/data/com.termux/files/usr/opt/emscripten/src/lib /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/lib/wasm32-emscripten/crtbegin.o -lGL-mt-getprocaddr -lal -lhtml5 -lstubs -lc-mt -ldlmalloc-mt -lcompiler_rt-mt -lc++-mt-noexcept -lc++abi-mt-noexcept -lsockets-mt -mllvm -combiner-global-alias-analysis=false -mllvm -enable-emscripten-sjlj -mllvm -disable-lsr' failed (returned 1)
+child process exited abnormally
+============
+The failed code was:
+extern void readline(void);
+int main(void) {
+readline();
+return 0;
+}
+============

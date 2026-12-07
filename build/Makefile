@@ -45,30 +45,30 @@ cmake_force:
 # Set environment variables for the build.
 
 # The shell in which to execute make rules.
-SHELL = /data/data/com.termux/files/usr/bin/sh
+SHELL = /bin/sh
 
 # The CMake executable.
-CMAKE_COMMAND = /data/data/com.termux/files/usr/bin/cmake
+CMAKE_COMMAND = /usr/bin/cmake
 
 # The command to remove a file.
-RM = /data/data/com.termux/files/usr/bin/cmake -E rm -f
+RM = /usr/bin/cmake -E rm -f
 
 # Escaping for special characters.
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /data/data/com.termux/files/home/projects/geomancy
+CMAKE_SOURCE_DIR = /home/miko/projects/emidna/geomancy
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /data/data/com.termux/files/home/projects/geomancy/build
+CMAKE_BINARY_DIR = /home/miko/projects/emidna/geomancy/build
 
 #=============================================================================
 # Targets provided globally by CMake.
 
 # Special rule for the target edit_cache
 edit_cache:
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "No interactive CMake dialog available..."
-	/data/data/com.termux/files/usr/bin/cmake -E echo No\ interactive\ CMake\ dialog\ available.
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Running CMake cache editor..."
+	/usr/bin/ccmake -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR)
 .PHONY : edit_cache
 
 # Special rule for the target edit_cache
@@ -78,7 +78,7 @@ edit_cache/fast: edit_cache
 # Special rule for the target rebuild_cache
 rebuild_cache:
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Running CMake to regenerate build system..."
-	/data/data/com.termux/files/usr/bin/cmake --regenerate-during-build -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR)
+	/usr/bin/cmake --regenerate-during-build -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR)
 .PHONY : rebuild_cache
 
 # Special rule for the target rebuild_cache
@@ -87,9 +87,9 @@ rebuild_cache/fast: rebuild_cache
 
 # The main all target
 all: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /data/data/com.termux/files/home/projects/geomancy/build/CMakeFiles /data/data/com.termux/files/home/projects/geomancy/build//CMakeFiles/progress.marks
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/miko/projects/emidna/geomancy/build/CMakeFiles /home/miko/projects/emidna/geomancy/build//CMakeFiles/progress.marks
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 all
-	$(CMAKE_COMMAND) -E cmake_progress_start /data/data/com.termux/files/home/projects/geomancy/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/miko/projects/emidna/geomancy/build/CMakeFiles 0
 .PHONY : all
 
 # The main clean target
@@ -273,6 +273,30 @@ geo/sqlite3.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/geomancy.dir/build.make CMakeFiles/geomancy.dir/geo/sqlite3.c.s
 .PHONY : geo/sqlite3.c.s
 
+geo/tinyspline.o: geo/tinyspline.c.o
+.PHONY : geo/tinyspline.o
+
+# target to build an object file
+geo/tinyspline.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/geomancy.dir/build.make CMakeFiles/geomancy.dir/geo/tinyspline.c.o
+.PHONY : geo/tinyspline.c.o
+
+geo/tinyspline.i: geo/tinyspline.c.i
+.PHONY : geo/tinyspline.i
+
+# target to preprocess a source file
+geo/tinyspline.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/geomancy.dir/build.make CMakeFiles/geomancy.dir/geo/tinyspline.c.i
+.PHONY : geo/tinyspline.c.i
+
+geo/tinyspline.s: geo/tinyspline.c.s
+.PHONY : geo/tinyspline.s
+
+# target to generate assembly for a file
+geo/tinyspline.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/geomancy.dir/build.make CMakeFiles/geomancy.dir/geo/tinyspline.c.s
+.PHONY : geo/tinyspline.c.s
+
 geomancy.o: geomancy.c.o
 .PHONY : geomancy.o
 
@@ -324,6 +348,9 @@ help:
 	@echo "... geo/sqlite3.o"
 	@echo "... geo/sqlite3.i"
 	@echo "... geo/sqlite3.s"
+	@echo "... geo/tinyspline.o"
+	@echo "... geo/tinyspline.i"
+	@echo "... geo/tinyspline.s"
 	@echo "... geomancy.o"
 	@echo "... geomancy.i"
 	@echo "... geomancy.s"

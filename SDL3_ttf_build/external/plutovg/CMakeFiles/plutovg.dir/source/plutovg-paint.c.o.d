@@ -1,0 +1,36 @@
+external/plutovg/CMakeFiles/plutovg.dir/source/plutovg-paint.c.o: \
+  /data/data/com.termux/files/home/projects/geomancy/SDL3_ttf/external/plutovg/source/plutovg-paint.c \
+  /data/data/com.termux/files/home/projects/geomancy/SDL3_ttf/external/plutovg/source/plutovg-private.h \
+  /data/data/com.termux/files/home/projects/geomancy/SDL3_ttf/external/plutovg/include/plutovg.h \
+  /data/data/com.termux/files/usr/opt/emscripten-llvm/lib/clang/23/include/stdbool.h \
+  /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/include/stdbool.h \
+  /data/data/com.termux/files/usr/opt/emscripten-llvm/lib/clang/23/include/stdatomic.h \
+  /data/data/com.termux/files/usr/opt/emscripten-llvm/lib/clang/23/include/stddef.h \
+  /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/include/stddef.h \
+  /data/data/com.termux/files/usr/opt/emscripten-llvm/lib/clang/23/include/__stddef_header_macro.h \
+  /data/data/com.termux/files/usr/opt/emscripten-llvm/lib/clang/23/include/__stddef_ptrdiff_t.h \
+  /data/data/com.termux/files/usr/opt/emscripten-llvm/lib/clang/23/include/__stddef_size_t.h \
+  /data/data/com.termux/files/usr/opt/emscripten-llvm/lib/clang/23/include/__stddef_wchar_t.h \
+  /data/data/com.termux/files/usr/opt/emscripten-llvm/lib/clang/23/include/__stddef_null.h \
+  /data/data/com.termux/files/usr/opt/emscripten-llvm/lib/clang/23/include/__stddef_max_align_t.h \
+  /data/data/com.termux/files/usr/opt/emscripten-llvm/lib/clang/23/include/__stddef_offsetof.h \
+  /data/data/com.termux/files/usr/opt/emscripten-llvm/lib/clang/23/include/stdint.h \
+  /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/include/stdint.h \
+  /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/include/bits/alltypes.h \
+  /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/include/bits/stdint.h \
+  /data/data/com.termux/files/home/projects/geomancy/SDL3_ttf/external/plutovg/source/plutovg-utils.h \
+  /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/include/compat/stdlib.h \
+  /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/include/stdlib.h \
+  /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/include/features.h \
+  /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/include/alloca.h \
+  /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/include/compat/string.h \
+  /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/include/string.h \
+  /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/include/strings.h \
+  /data/data/com.termux/files/usr/opt/emscripten-llvm/lib/clang/23/include/float.h \
+  /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/include/float.h \
+  /data/data/com.termux/files/usr/opt/emscripten-llvm/lib/clang/23/include/__float_header_macro.h \
+  /data/data/com.termux/files/usr/opt/emscripten-llvm/lib/clang/23/include/__float_float.h \
+  /data/data/com.termux/files/usr/opt/emscripten-llvm/lib/clang/23/include/__float_infinity_nan.h \
+  /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/include/compat/math.h \
+  /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/include/math.h \
+  /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/include/ctype.h

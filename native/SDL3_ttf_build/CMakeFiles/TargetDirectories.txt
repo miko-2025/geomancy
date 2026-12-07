@@ -1,0 +1,15 @@
+/home/miko/projects/wabbit/client/geomancy/native/SDL3_ttf_build/CMakeFiles/SDL3_ttf-shared.dir
+/home/miko/projects/wabbit/client/geomancy/native/SDL3_ttf_build/CMakeFiles/glfont.dir
+/home/miko/projects/wabbit/client/geomancy/native/SDL3_ttf_build/CMakeFiles/showfont.dir
+/home/miko/projects/wabbit/client/geomancy/native/SDL3_ttf_build/CMakeFiles/showfps.dir
+/home/miko/projects/wabbit/client/geomancy/native/SDL3_ttf_build/CMakeFiles/testapp.dir
+/home/miko/projects/wabbit/client/geomancy/native/SDL3_ttf_build/CMakeFiles/testgputext.dir
+/home/miko/projects/wabbit/client/geomancy/native/SDL3_ttf_build/CMakeFiles/testgltext.dir
+/home/miko/projects/wabbit/client/geomancy/native/SDL3_ttf_build/CMakeFiles/package.dir
+/home/miko/projects/wabbit/client/geomancy/native/SDL3_ttf_build/CMakeFiles/package_source.dir
+/home/miko/projects/wabbit/client/geomancy/native/SDL3_ttf_build/CMakeFiles/edit_cache.dir
+/home/miko/projects/wabbit/client/geomancy/native/SDL3_ttf_build/CMakeFiles/rebuild_cache.dir
+/home/miko/projects/wabbit/client/geomancy/native/SDL3_ttf_build/CMakeFiles/list_install_components.dir
+/home/miko/projects/wabbit/client/geomancy/native/SDL3_ttf_build/CMakeFiles/install.dir
+/home/miko/projects/wabbit/client/geomancy/native/SDL3_ttf_build/CMakeFiles/install/local.dir
+/home/miko/projects/wabbit/client/geomancy/native/SDL3_ttf_build/CMakeFiles/install/strip.dir

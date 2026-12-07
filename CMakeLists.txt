@@ -10,6 +10,7 @@ add_executable(geomancy
 	geo/js.c
 	geo/sdl.c
 	geo/array.c
+	geo/tinyspline.c
 )
 
 # 2. Include Directories (-I)
@@ -18,6 +19,7 @@ target_include_directories(geomancy PRIVATE
 	${CMAKE_CURRENT_SOURCE_DIR}/SDL3_ttf/include
 	${CMAKE_CURRENT_SOURCE_DIR}/SDL/include
 	${CMAKE_CURRENT_SOURCE_DIR}/sqlite_build
+	${CMAKE_CURRENT_SOURCE_DIR}/rote
 	${CMAKE_CURRENT_SOURCE_DIR}/
 )
 
@@ -30,6 +32,7 @@ target_compile_definitions(geomancy PRIVATE
 # Note: Ensure these paths are correct relative to your build folder
 target_link_libraries(geomancy PRIVATE
 	${CMAKE_CURRENT_SOURCE_DIR}/libSDL3_image.a
+	${CMAKE_CURRENT_SOURCE_DIR}/rote/libtinyspline.a
 	${CMAKE_CURRENT_SOURCE_DIR}/libSDL3_ttf.a
 	${CMAKE_CURRENT_SOURCE_DIR}/libSDL3.a
 	${CMAKE_CURRENT_SOURCE_DIR}/sqlite_build/sqlite3.o
@@ -63,7 +66,7 @@ target_link_options(geomancy PRIVATE
 	"-sASSERTIONS=1"
 	"-sSTACK_SIZE=1MB"
 	"-sSTACK_OVERFLOW_CHECK=1"
-	"-sEXPORTED_RUNTIME_METHODS=['HEAP32','HEAPF32','HEAPU8','HEAPU32','UTF8ToString', 'FS']"
+	"-sEXPORTED_RUNTIME_METHODS=['HEAP32','HEAPF32','HEAPU8','HEAPU32','HEAPF64','UTF8ToString', 'FS']"
 	"-sALLOW_MEMORY_GROWTH=0"
 	"-sINITIAL_MEMORY=536870912"
 	"-sMAXIMUM_MEMORY=536870912"

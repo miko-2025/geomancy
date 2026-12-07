@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/miko/projects/wabbit/client/geomancy/native/SDL3_ttf_build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

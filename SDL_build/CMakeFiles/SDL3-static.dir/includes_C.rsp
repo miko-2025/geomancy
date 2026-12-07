@@ -1,0 +1,1 @@
+-I"/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/include-config-release/build_config" -I"/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/include-revision" -I/data/data/com.termux/files/home/projects/geomancy/SDL/include -I/data/data/com.termux/files/home/projects/geomancy/SDL/src

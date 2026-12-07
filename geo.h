@@ -21,6 +21,9 @@ struct georect {
 	float w;
 	float h;
 	uint32_t z;
+	
+	float rotation;
+	char invert;
 };
 
 struct geodata {
@@ -66,6 +69,7 @@ struct geotile {
 	uint32_t color;
 	uint32_t type;
 	uint32_t layer;
+	char animated;
 	size_t data_size;
 	unknown_type data;
 };
@@ -126,8 +130,54 @@ int geo_add_tile_simple(struct geoctx * restrict context,
 	unknown_type restrict value,
 	size_t value_size
 );
+int geo_point_insert(struct geoctx * restrict context,
+	float x,
+	float y,
+	float w,
+	float h,
+	float rotation,
+	char invert,
+	
+	uint32_t layer,
+	struct geotile *data,
+	unknown_type restrict value,
+	size_t value_size
+);
+int geo_point_queue(struct geoctx * restrict context,
+	float x,
+	float y,
+	float w,
+	float h,
+	float rotation,
+	char invert,
+	
+	uint32_t layer,
+	struct geotile *data,
+	unknown_type restrict value,
+	size_t value_size
+);
 int geo_remove_tile(struct geoctx * restrict geoctx,
 	int64_t id
+);
+
+int geo_point_update(struct geoctx * restrict context,
+	int64_t id,
+	float x,
+	float y,
+	float w,
+	float h,
+	float rotation,
+	char invert
+);
+
+int geo_point_update_simple(struct geoctx * restrict context,
+	int64_t id,
+	float x,
+	float y,
+	float w,
+	float h,
+	float rotation,
+	char invert
 );
 
 /* Unpacking: Extract 0-255 value from a uint32_t */

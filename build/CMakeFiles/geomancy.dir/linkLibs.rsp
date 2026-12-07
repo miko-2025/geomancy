@@ -1,1 +1,1 @@
- /data/data/com.termux/files/home/projects/geomancy/libSDL3_image.a /data/data/com.termux/files/home/projects/geomancy/libSDL3_ttf.a /data/data/com.termux/files/home/projects/geomancy/libSDL3.a /data/data/com.termux/files/home/projects/geomancy/sqlite_build/sqlite3.o 
+ /home/miko/projects/emidna/geomancy/libSDL3_image.a /home/miko/projects/emidna/geomancy/rote/libtinyspline.a /home/miko/projects/emidna/geomancy/libSDL3_ttf.a /home/miko/projects/emidna/geomancy/libSDL3.a /home/miko/projects/emidna/geomancy/sqlite_build/sqlite3.o 

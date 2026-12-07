@@ -1,0 +1,1 @@
+/usr/bin/cc -O2 -g -DNDEBUG -Wl,--dependency-file=CMakeFiles/childprocess.dir/link.d CMakeFiles/childprocess.dir/childprocess.c.o -o childprocess  -Wl,-rpath,/home/miko/projects/wabbit/client/geomancy/native/SDL_build ../libSDL3_test.a ../libSDL3.so.0.5.0

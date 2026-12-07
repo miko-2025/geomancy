@@ -1,0 +1,19 @@
+CMakeFiles/SDL3-shared.dir/src/gpu/xr/SDL_openxrdyn.c.o: \
+ /home/miko/projects/wabbit/client/geomancy/native/SDL/src/gpu/xr/SDL_openxrdyn.c \
+ /usr/include/stdc-predef.h \
+ /home/miko/projects/wabbit/client/geomancy/native/SDL/src/SDL_internal.h \
+ /home/miko/projects/wabbit/client/geomancy/native/SDL/src/gpu/xr/SDL_openxrdyn.h \
+ /home/miko/projects/wabbit/client/geomancy/native/SDL/src/gpu/xr/SDL_openxr_internal.h \
+ /home/miko/projects/wabbit/client/geomancy/native/SDL/src/gpu/xr/../../video/khronos/openxr/openxr.h \
+ /home/miko/projects/wabbit/client/geomancy/native/SDL/src/gpu/xr/../../video/khronos/openxr/openxr_platform_defines.h \
+ /usr/lib/gcc/x86_64-unknown-linux-gnu/14.2/include/stddef.h \
+ /usr/lib/gcc/x86_64-unknown-linux-gnu/14.2/include/stdint.h \
+ /home/miko/projects/wabbit/client/geomancy/native/SDL/src/gpu/xr/../../video/khronos/openxr/openxr_platform.h \
+ /home/miko/projects/wabbit/client/geomancy/native/SDL/src/gpu/xr/../../video/khronos/openxr/openxr.h \
+ /home/miko/projects/wabbit/client/geomancy/native/SDL/src/gpu/xr/SDL_openxrsym.h \
+ /home/miko/projects/wabbit/client/geomancy/native/SDL/include/SDL3/SDL_dlopennote.h \
+ /home/miko/projects/wabbit/client/geomancy/native/SDL/include/SDL3/SDL_openxr.h \
+ /home/miko/projects/wabbit/client/geomancy/native/SDL/include/SDL3/SDL_stdinc.h \
+ /home/miko/projects/wabbit/client/geomancy/native/SDL/include/SDL3/SDL_gpu.h \
+ /home/miko/projects/wabbit/client/geomancy/native/SDL/include/SDL3/SDL_begin_code.h \
+ /home/miko/projects/wabbit/client/geomancy/native/SDL/include/SDL3/SDL_close_code.h

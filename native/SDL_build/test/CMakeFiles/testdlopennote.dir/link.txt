@@ -1,0 +1,1 @@
+/usr/bin/cc -O2 -g -DNDEBUG -Wl,--dependency-file=CMakeFiles/testdlopennote.dir/link.d CMakeFiles/testdlopennote.dir/testdlopennote.c.o CMakeFiles/sdltests_utils.dir/testutils.c.o -o testdlopennote  -Wl,-rpath,/home/miko/projects/wabbit/client/geomancy/native/SDL_build ../libSDL3_test.a ../libSDL3.so.0.5.0

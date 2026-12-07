@@ -9,8 +9,22 @@
 '_geo_lock',
 '_geo_unlock',
 
+'_geo_scrw',
+'_geo_scrh',
+
+'_geo_create_spline',
+'_geo_spline_at',
+'_geo_spline_free',
+
 '_geo_add_tile',
 '_geo_add_tile_simple',
+'_geo_point_insert',
+'_geo_point_insert_simple',
+'_geo_point_queue',
+'_geo_point_update',
+'_geo_point_update_simple',
+
+'_fastcoord_get',
 
 '_geo_tile_set_image',
 '_geo_tile_set_color',
@@ -50,6 +64,7 @@
 '_geo_sqlite3_commit',
 '_geo_sqlite3_rollback',
 '_geo_sqlite3_errmsg',
+'_geo_sqlite3_nuke',
 
 '_geo_get_integrity',
 '_geo_get_integrity_next',

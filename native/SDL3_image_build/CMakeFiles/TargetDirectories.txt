@@ -1,0 +1,14 @@
+/home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/SDL3_image-shared.dir
+/home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/uninstall.dir
+/home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/showanim.dir
+/home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/showimage.dir
+/home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/showclipboard.dir
+/home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/showgpuimage.dir
+/home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/package.dir
+/home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/package_source.dir
+/home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/edit_cache.dir
+/home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/rebuild_cache.dir
+/home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/list_install_components.dir
+/home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/install.dir
+/home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/install/local.dir
+/home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/install/strip.dir

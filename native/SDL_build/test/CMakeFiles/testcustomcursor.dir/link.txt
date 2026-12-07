@@ -1,0 +1,1 @@
+/usr/bin/cc -O2 -g -DNDEBUG -Wl,--dependency-file=CMakeFiles/testcustomcursor.dir/link.d CMakeFiles/testcustomcursor.dir/testcustomcursor.c.o -o testcustomcursor  -Wl,-rpath,/home/miko/projects/wabbit/client/geomancy/native/SDL_build ../libSDL3_test.a ../libSDL3.so.0.5.0

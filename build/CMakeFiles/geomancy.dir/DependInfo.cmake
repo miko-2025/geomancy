@@ -8,13 +8,14 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/data/data/com.termux/files/home/projects/geomancy/geo.c" "CMakeFiles/geomancy.dir/geo.c.o" "gcc" "CMakeFiles/geomancy.dir/geo.c.o.d"
-  "/data/data/com.termux/files/home/projects/geomancy/geo/array.c" "CMakeFiles/geomancy.dir/geo/array.c.o" "gcc" "CMakeFiles/geomancy.dir/geo/array.c.o.d"
-  "/data/data/com.termux/files/home/projects/geomancy/geo/fs.c" "CMakeFiles/geomancy.dir/geo/fs.c.o" "gcc" "CMakeFiles/geomancy.dir/geo/fs.c.o.d"
-  "/data/data/com.termux/files/home/projects/geomancy/geo/js.c" "CMakeFiles/geomancy.dir/geo/js.c.o" "gcc" "CMakeFiles/geomancy.dir/geo/js.c.o.d"
-  "/data/data/com.termux/files/home/projects/geomancy/geo/sdl.c" "CMakeFiles/geomancy.dir/geo/sdl.c.o" "gcc" "CMakeFiles/geomancy.dir/geo/sdl.c.o.d"
-  "/data/data/com.termux/files/home/projects/geomancy/geo/sqlite3.c" "CMakeFiles/geomancy.dir/geo/sqlite3.c.o" "gcc" "CMakeFiles/geomancy.dir/geo/sqlite3.c.o.d"
-  "/data/data/com.termux/files/home/projects/geomancy/geomancy.c" "CMakeFiles/geomancy.dir/geomancy.c.o" "gcc" "CMakeFiles/geomancy.dir/geomancy.c.o.d"
+  "/home/miko/projects/emidna/geomancy/geo.c" "CMakeFiles/geomancy.dir/geo.c.o" "gcc" "CMakeFiles/geomancy.dir/geo.c.o.d"
+  "/home/miko/projects/emidna/geomancy/geo/array.c" "CMakeFiles/geomancy.dir/geo/array.c.o" "gcc" "CMakeFiles/geomancy.dir/geo/array.c.o.d"
+  "/home/miko/projects/emidna/geomancy/geo/fs.c" "CMakeFiles/geomancy.dir/geo/fs.c.o" "gcc" "CMakeFiles/geomancy.dir/geo/fs.c.o.d"
+  "/home/miko/projects/emidna/geomancy/geo/js.c" "CMakeFiles/geomancy.dir/geo/js.c.o" "gcc" "CMakeFiles/geomancy.dir/geo/js.c.o.d"
+  "/home/miko/projects/emidna/geomancy/geo/sdl.c" "CMakeFiles/geomancy.dir/geo/sdl.c.o" "gcc" "CMakeFiles/geomancy.dir/geo/sdl.c.o.d"
+  "/home/miko/projects/emidna/geomancy/geo/sqlite3.c" "CMakeFiles/geomancy.dir/geo/sqlite3.c.o" "gcc" "CMakeFiles/geomancy.dir/geo/sqlite3.c.o.d"
+  "/home/miko/projects/emidna/geomancy/geo/tinyspline.c" "CMakeFiles/geomancy.dir/geo/tinyspline.c.o" "gcc" "CMakeFiles/geomancy.dir/geo/tinyspline.c.o.d"
+  "/home/miko/projects/emidna/geomancy/geomancy.c" "CMakeFiles/geomancy.dir/geomancy.c.o" "gcc" "CMakeFiles/geomancy.dir/geomancy.c.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

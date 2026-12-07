@@ -54,6 +54,7 @@ struct geosdl_media *geosdl_media_draw(
 	SDL_RenderTexture(renderer, media->texture, NULL, &dst);
 }
 
+/*
 void geosdl_media_draw_advanced(
 	SDL_Renderer *renderer,
 	const struct geosdl_media *media,
@@ -67,7 +68,8 @@ void geosdl_media_draw_advanced(
 	SDL_RenderTextureRotated(renderer, media->texture,
 		NULL, &dst, angle, NULL,
 	SDL_FLIP_NONE);
-}
+}*/
+
 
 struct geosdl_media *geosdl_media_destroy(
 	struct geosdl_media * restrict media
@@ -100,6 +102,45 @@ if (surf) {
     SDL_DestroySurface(surf);
 }
 */
+
+void geosdl_media_draw_advanced(
+	SDL_Renderer *renderer,
+	const struct geosdl_media *media,
+	float sx, float sy, float sw, float sh,     // Source rect
+	float dx, float dy, float dw, float dh,     // Destination rect
+	float angle,                                // Rotation in degrees
+	float cx, float cy,                         // Rotation pivot point
+	SDL_FlipMode flip                           // Flip state
+){
+	if (!media || !media->texture) return;
+
+	const SDL_FRect src = { sx, sy, sw, sh };
+	const SDL_FRect dst = { dx, dy, dw, dh };
+	const SDL_FPoint center = { cx, cy };
+
+	SDL_RenderTextureRotated(
+		renderer,
+		media->texture,
+		&src,
+		&dst,
+		angle,
+		&center,
+		flip
+	);
+}
+
+void geosdl_media_draw_settings(
+	const struct geosdl_media *media,
+	Uint8 r, Uint8 g, Uint8 b, Uint8 a,         // Color tint and Alpha
+	SDL_BlendMode blend_mode                    // Blending mode
+){
+	if (!media || !media->texture) return;
+	
+	SDL_SetTextureColorMod(media->texture, r, g, b);
+	SDL_SetTextureAlphaMod(media->texture, a);
+	SDL_SetTextureBlendMode(media->texture, blend_mode);
+}
+
 void geosdl_media_create(struct geoctx * restrict context){
 	context->media = calloc(1000, sizeof(struct geosdl_media *));
 }
@@ -168,6 +209,18 @@ struct geosdl_media *geosdl_media_set_png(
 	unknown_readonly_type restrict buffer,
 	size_t memsize
 ){
+	if (!context) {
+		printf("ERROR: context is NULL\n");
+		return (void *) 0x10;
+	}
+
+	// 2. Guard database pointer SECOND
+	if (!context->database) {
+		printf("ERROR: context->database is NULL\n");
+		return (void *) 0x11;
+	}
+
+	printf("ENTERING\n");
 	SDL_IOStream *io = SDL_IOFromConstMem(buffer, memsize);
 	if(!io)
 		return (void *) 0x1;
@@ -180,7 +233,7 @@ struct geosdl_media *geosdl_media_set_png(
 		SDL_PIXELFORMAT_RGBA32
 	);
 	SDL_DestroySurface(png_surface);
-
+	
 	if(!rgba_surface)
 		return (void *) 0x3;
 
@@ -195,6 +248,7 @@ struct geosdl_media *geosdl_media_set_png(
 	media->format = rgba_surface->format;
 	media->size = media_size;
 	media->pixels = (void *)(((char *) media) + struct_size);
+	printf("PIXELS %zu\n", (uintptr_t)media->pixels);
 	memcpy(media->pixels, rgba_surface->pixels, media->size);
 	media->pixels = NULL;
 
@@ -203,14 +257,30 @@ struct geosdl_media *geosdl_media_set_png(
 		(struct geo_sqlite3 *) context->database->data
 	;
 
+	if(!gsqlite) {
+		printf("ERROR: GSQLITE is NULL\n");
+		return (void *) 0x6;
+	}
+	
+	if(!gsqlite->statements) {
+		printf("ERROR: Statements array is NULL\n");
+		return (void *) 0x6;
+	}
+
 	sqlite3_stmt *stmt = gsqlite->statements[GEO_STMT_MEDIA_INSERT];
+	if (!stmt) {
+		printf("ERROR: Statement GEO_STMT_MEDIA_INSERT is NULL\n");
+		return (void *) 0x7;
+	}
 	sqlite3_reset(stmt);
 
 	sqlite3_bind_int64(stmt, 1, id);
 	sqlite3_bind_int64(stmt, 2, type);
 	sqlite3_bind_blob(stmt, 3, media, struct_size + media_size,
-		SQLITE_STATIC
+		SQLITE_TRANSIENT
 	);
+
+	SDL_DestroySurface(rgba_surface);
 
 	if(sqlite3_step(stmt) != SQLITE_DONE){
 		return media; // return media for retries
@@ -218,4 +288,64 @@ struct geosdl_media *geosdl_media_set_png(
 
 	free(media);
 	return (void *) 0x0;
+}
+
+#include <stdio.h>
+#include <stdint.h>
+#include <SDL3/SDL.h>
+
+void geosdl_media_fs_set_png(struct geoctx *context, int64_t id, uint32_t type, const char *filepath) {
+	size_t file_size = 0;
+	// Load file into memory using SDL's helper (or standard file IO)
+	void *file_buffer = SDL_LoadFile(filepath, &file_size);
+	if (!file_buffer) {
+		printf("Failed to load file from disk: %s\n", filepath);
+		return;
+	}
+
+	// Call your function
+	struct geosdl_media *result = geosdl_media_set_png(
+		context,
+		id,
+		type,
+		file_buffer,
+		file_size
+	);
+
+	// Handle the return states:
+	// 1. Success returns NULL (0x0)
+	// 2. Error codes are returned as small pointer values (< 0x1000)
+	// 3. Database insert failure returns the allocated 'media' pointer for retry
+	if (result == NULL) {
+		printf("Success: PNG stored in database and memory freed.\n");
+	} 
+	else if ((uintptr_t)result < 0x1000) {
+		printf("Error: Function failed with code 0x%lx\n", (uintptr_t)result);
+	} 
+	else {
+		printf("Database insert failed; returned 'media' struct for retry.\n");
+		// Perform your retry logic or free the returned media struct here:
+		free(result);
+	}
+
+	// Clean up the raw file buffer loaded by SDL
+	SDL_free(file_buffer);
+}
+
+void geosdl_media_fs_bulk_set_png(struct geoctx *context,
+	int64_t start_id,
+	int64_t start_count,
+	int64_t end_count,
+	uint32_t type,
+	const char *format,
+	int padlen
+){
+	while(start_count <= end_count){
+		char fmat[512];
+		snprintf(fmat, 512, format, padlen, start_count);
+		start_count++;
+		geosdl_media_fs_set_png(context, start_id, start_id, fmat);
+		printf("LOADING %i, %i -> %s\n", start_id, start_id, fmat);
+		start_id++;
+	}
 }

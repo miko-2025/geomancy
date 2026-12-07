@@ -9,8 +9,7 @@ var GEOMANCY = (() => {
   // In EXPORT_ES6 mode we can just use 'import.meta.url'.
   var _scriptName = globalThis.document?.currentScript?.src;
   return async function(moduleArg = {}) {
-    var moduleRtn;
-
+    var Module = moduleArg;
 // include: shell.js
 // include: minimum_runtime_check.js
 (function() {
@@ -29,12 +28,17 @@ var GEOMANCY = (() => {
 
   // Note: We use a typeof check here instead of optional chaining using
   // globalThis because older browsers might not have globalThis defined.
-  var currentNodeVersion = typeof process !== 'undefined' && process.versions?.node ? humanReadableVersionToPacked(process.versions.node) : TARGET_NOT_SUPPORTED;
-  if (currentNodeVersion < TARGET_NOT_SUPPORTED) {
-    throw new Error('not compiled for this environment (did you build to HTML and try to run it not on the web, or set ENVIRONMENT to something - like node - and run it someplace else - like on the web?)');
-  }
-  if (currentNodeVersion < 2147483647) {
-    throw new Error(`This emscripten-generated code requires node v${ packedVersionToHumanReadable(2147483647) } (detected v${packedVersionToHumanReadable(currentNodeVersion)})`);
+
+  // We skip the node version checking when running on Bun/Deno since the node
+  // version they report doesn't seem to be useful.
+  if (typeof process !== 'undefined' && !process.versions?.bun && typeof Deno == "undefined") {
+    var currentNodeVersion = process.versions?.node ? humanReadableVersionToPacked(process.versions.node) : TARGET_NOT_SUPPORTED;
+    if (currentNodeVersion < TARGET_NOT_SUPPORTED) {
+      throw new Error('not compiled for this environment (did you build to HTML and try to run it not on the web, or set ENVIRONMENT to something - like node - and run it someplace else - like on the web?)');
+    }
+    if (currentNodeVersion < 2147483647) {
+      throw new Error(`This emscripten-generated code requires node v${ packedVersionToHumanReadable(2147483647) } (detected v${packedVersionToHumanReadable(currentNodeVersion)})`);
+    }
   }
 
   var userAgent = typeof navigator !== 'undefined' && navigator.userAgent;
@@ -72,7 +76,6 @@ var GEOMANCY = (() => {
 // after the generated code, you will need to define   var Module = {};
 // before the code. Then that object will be used in the code, and you
 // can continue to use Module afterwards as well.
-var Module = moduleArg;
 
 // Determine the runtime environment we are in. You can customize this by
 // setting the ENVIRONMENT setting at compile time (see settings.js).
@@ -92,7 +95,7 @@ var ENVIRONMENT_IS_SHELL = !ENVIRONMENT_IS_WEB && !ENVIRONMENT_IS_NODE && !ENVIR
 
 // The way we signal to a worker that it is hosting a pthread is to construct
 // it with a specific name.
-var ENVIRONMENT_IS_PTHREAD = ENVIRONMENT_IS_WORKER && self.name?.startsWith('em-pthread');
+var ENVIRONMENT_IS_PTHREAD = ENVIRONMENT_IS_WORKER && globalThis.name?.startsWith('em-pthread')
 
 if (ENVIRONMENT_IS_PTHREAD) {
   assert(!globalThis.moduleLoaded, 'module should only be loaded once on each pthread worker');
@@ -103,7 +106,7 @@ if (ENVIRONMENT_IS_PTHREAD) {
 // refer to Module (if they choose; they can also define Module)
 
 
-var arguments_ = [];
+var programArgs = [];
 var thisProgram = './this.program';
 var quit_ = (status, toThrow) => {
   throw toThrow;
@@ -185,11 +188,11 @@ var NODEFS = 'NODEFS is no longer included by default; build with -lnodefs.js';
 // perform assertions in shell.js after we set up out() and err(), as otherwise
 // if an assertion fails it cannot print the message
 assert(
-  ENVIRONMENT_IS_WEB || ENVIRONMENT_IS_WORKER || ENVIRONMENT_IS_NODE, 'Pthreads do not work in this environment yet (need Web Workers, or an alternative to them)');
+  ENVIRONMENT_IS_WEB || ENVIRONMENT_IS_WORKER || ENVIRONMENT_IS_NODE, 'pthreads do not work in this environment yet (need Web Workers, or an alternative to them)');
 
-assert(!ENVIRONMENT_IS_NODE, 'node environment detected but not enabled at build time.  Add `node` to `-sENVIRONMENT` to enable.');
+assert(!ENVIRONMENT_IS_NODE, 'node environment detected but not enabled at build time (add `node` to `-sENVIRONMENT` to enable)');
 
-assert(!ENVIRONMENT_IS_SHELL, 'shell environment detected but not enabled at build time.  Add `shell` to `-sENVIRONMENT` to enable.');
+assert(!ENVIRONMENT_IS_SHELL, 'shell environment detected but not enabled at build time (add `shell` to `-sENVIRONMENT` to enable)');
 
 // end include: shell.js
 
@@ -249,45 +252,12 @@ function assert(condition, text) {
 var isFileURI = (filename) => filename.startsWith('file://');
 
 // include: runtime_common.js
-// include: runtime_stack_check.js
-// Initializes the stack cookie. Called at the startup of main and at the startup of each thread in pthreads mode.
-function writeStackCookie() {
-  var max = _emscripten_stack_get_end();
-  assert((max & 3) == 0);
-  // If the stack ends at address zero we write our cookies 4 bytes into the
-  // stack.  This prevents interference with SAFE_HEAP and ASAN which also
-  // monitor writes to address zero.
-  if (max == 0) {
-    max += 4;
-  }
-  // The stack grow downwards towards _emscripten_stack_get_end.
-  // We write cookies to the final two words in the stack and detect if they are
-  // ever overwritten.
-  HEAPU32[((max)>>2)] = 0x02135467;
-  HEAPU32[(((max)+(4))>>2)] = 0x89BACDFE;
-  // Also test the global address 0 for integrity.
-  HEAPU32[((0)>>2)] = 1668509029;
-}
-
-function checkStackCookie() {
-  if (ABORT) return;
-  var max = _emscripten_stack_get_end();
-  // See writeStackCookie().
-  if (max == 0) {
-    max += 4;
-  }
-  var cookie1 = HEAPU32[((max)>>2)];
-  var cookie2 = HEAPU32[(((max)+(4))>>2)];
-  if (cookie1 != 0x02135467 || cookie2 != 0x89BACDFE) {
-    abort(`Stack overflow! Stack cookie has been overwritten at ${ptrToString(max)}, expected hex dwords 0x89BACDFE and 0x2135467, but received ${ptrToString(cookie2)} ${ptrToString(cookie1)}`);
-  }
-  // Also test the global address 0 for integrity.
-  if (HEAPU32[((0)>>2)] != 0x63736d65 /* 'emsc' */) {
-    abort('Runtime error: The application has corrupted its heap memory area (address zero)!');
-  }
-}
-// end include: runtime_stack_check.js
 // include: runtime_exceptions.js
+// Base Emscripten EH error class
+class EmscriptenEH {}
+
+class EmscriptenSjLj extends EmscriptenEH {}
+
 // end include: runtime_exceptions.js
 // include: runtime_debug.js
 var runtimeDebug = true; // Switch to false at runtime to disable logging at the right times
@@ -309,15 +279,31 @@ function dbg(...args) {
 })();
 
 function consumedModuleProp(prop) {
-  if (!Object.getOwnPropertyDescriptor(Module, prop)) {
-    Object.defineProperty(Module, prop, {
-      configurable: true,
-      set() {
-        abort(`Attempt to set \`Module.${prop}\` after it has already been processed.  This can happen, for example, when code is injected via '--post-js' rather than '--pre-js'`);
-
+  var value = Module[prop];
+  var msg = `Attempt to modify \`Module.${prop}\` after it has already been processed.  This can happen, for example, when code is injected via '--post-js' rather than '--pre-js'`;
+  if (Array.isArray(value)) {
+    value = new Proxy(value, {
+      set(target, key, val) {
+        abort(msg);
+        return false;
+      },
+      defineProperty(target, key, descriptor) {
+        abort(msg);
+        return false;
+      },
+      deleteProperty(target, key) {
+        abort(msg);
+        return false;
       }
     });
   }
+  Object.defineProperty(Module, prop, {
+    configurable: true,
+    get() { return value; },
+    set() {
+      abort(msg);
+    }
+  });
 }
 
 function makeInvalidEarlyAccess(name) {
@@ -388,8 +374,51 @@ function initWorkerLogging() {
 initWorkerLogging();
 
 // end include: runtime_debug.js
-var readyPromiseResolve, readyPromiseReject;
+// include: runtime_stack_check.js
+const stackCookie1 = 0x02135467;
+const stackCookie2 = 0x89BACDFE;
 
+// Initializes the stack cookie. Called at the startup of main and at the startup of each thread in pthreads mode.
+function writeStackCookie() {
+  var max = _emscripten_stack_get_end();
+  assert((max & 3) == 0);
+  // If the stack ends at address zero we write our cookies 4 bytes into the
+  // stack.  This prevents interference with SAFE_HEAP and ASAN which also
+  // monitor writes to address zero.
+  if (max == 0) {
+    max += 4;
+  }
+  // The stack grow downwards towards _emscripten_stack_get_end.
+  // We write cookies to the final two words in the stack and detect if they are
+  // ever overwritten.
+  HEAPU32[((max)>>2)] = stackCookie1;
+  HEAPU32[(((max)+(4))>>2)] = stackCookie2;
+  // Also test the global address 0 for integrity.
+  HEAPU32[((0)>>2)] = 1668509029;
+}
+
+function u32ToHexString(num) {
+  return '0x' + (num >>> 0).toString(16).padStart(8, '0');
+}
+
+function checkStackCookie() {
+  if (ABORT) return;
+  var max = _emscripten_stack_get_end();
+  // See writeStackCookie().
+  if (max == 0) {
+    max += 4;
+  }
+  var val1 = HEAPU32[((max)>>2)];
+  var val2 = HEAPU32[(((max)+(4))>>2)];
+  if (val1 != stackCookie1 || val2 != stackCookie2) {
+    abort(`Stack overflow! Stack cookie has been overwritten at ${ptrToString(max)}, expected hex dwords ${u32ToHexString(stackCookie2)} and ${u32ToHexString(stackCookie1)}, but received ${u32ToHexString(val2)} ${u32ToHexString(val1)}`);
+  }
+  // Also test the global address 0 for integrity.
+  if (HEAPU32[((0)>>2)] != 0x63736d65 /* 'emsc' */) {
+    abort('Runtime error: The application has corrupted its heap memory area (address zero)!');
+  }
+}
+// end include: runtime_stack_check.js
 // include: runtime_pthread.js
 // Pthread Web Worker handling code.
 // This code runs only on pthread web workers and handles pthread setup
@@ -411,10 +440,10 @@ if (ENVIRONMENT_IS_PTHREAD) {
 
   function handleMessage(e) {
     try {
-      var msgData = e['data'];
+      var msgData = e.data;
       //dbg('msgData: ' + Object.keys(msgData));
       var cmd = msgData.cmd;
-      if (cmd === 'load') { // Preload command that is called once per worker to parse and load the Emscripten code.
+      if (cmd == 1) { // Preload command that is called once per worker to parse and load the Emscripten code.
         workerID = msgData.workerID;
 
         // Until we initialize the runtime, queue up any further incoming messages.
@@ -424,7 +453,7 @@ if (ENVIRONMENT_IS_PTHREAD) {
         // And add a callback for when the runtime is initialized.
         startWorker = () => {
           // Notify the main thread that this thread has loaded.
-          postMessage({ cmd: 'loaded' });
+          postMessage({ cmd: 3 });
           // Process any messages that were queued before the thread was ready.
           for (let msg of messageQueue) {
             handleMessage(msg);
@@ -441,7 +470,7 @@ if (ENVIRONMENT_IS_PTHREAD) {
           // back to the main thread.
           if (!Module[handler] || Module[handler].proxy) {
             Module[handler] = (...args) => {
-              postMessage({ cmd: 'callHandler', handler, args: args });
+              postMessage({ cmd: 9, handler, args: args });
             }
             // Rebind the out / err handlers if needed
             if (handler == 'print') out = Module[handler];
@@ -455,8 +484,10 @@ if (ENVIRONMENT_IS_PTHREAD) {
         wasmModule = msgData.wasmModule;
         createWasm();
         run();
-      } else if (cmd === 'run') {
+        startWorker();
+      } else if (cmd == 2) {
         assert(msgData.pthread_ptr);
+        assert(wasmMemory, "CMD_RUN received before CMD_LOAD");
         // Call inside JS module to set up the stack frame for this pthread in JS module scope.
         // This needs to be the first thing that we do, as we cannot call to any C/C++ functions
         // until the thread stack is initialized.
@@ -486,9 +517,7 @@ if (ENVIRONMENT_IS_PTHREAD) {
             throw ex;
           }
         }
-      } else if (msgData.target === 'setimmediate') {
-        // no-op
-      } else if (cmd === 'checkMailbox') {
+      } else if (cmd == 4) {
         if (initializedJS) {
           checkMailbox();
         }
@@ -502,7 +531,7 @@ if (ENVIRONMENT_IS_PTHREAD) {
     } catch(ex) {
       err(`worker: onmessage() captured an uncaught exception: ${ex}`);
       if (ex?.stack) err(ex.stack);
-      __emscripten_thread_crashed();
+      if (runtimeInitialized) __emscripten_thread_crashed();
       throw ex;
     }
   };
@@ -512,37 +541,14 @@ if (ENVIRONMENT_IS_PTHREAD) {
 } // ENVIRONMENT_IS_PTHREAD
 // end include: runtime_pthread.js
 // Memory management
-var
-/** @type {!Int8Array} */
-  HEAP8,
-/** @type {!Uint8Array} */
-  HEAPU8,
-/** @type {!Int16Array} */
-  HEAP16,
-/** @type {!Uint16Array} */
-  HEAPU16,
-/** @type {!Int32Array} */
-  HEAP32,
-/** @type {!Uint32Array} */
-  HEAPU32,
-/** @type {!Float32Array} */
-  HEAPF32,
-/** @type {!Float64Array} */
-  HEAPF64;
-
-// BigInt64Array type is not correctly defined in closure
-var
-/** not-@type {!BigInt64Array} */
-  HEAP64,
-/* BigUint64Array type is not correctly defined in closure
-/** not-@type {!BigUint64Array} */
-  HEAPU64;
 
 var runtimeInitialized = false;
 
 
 
 function updateMemoryViews() {
+  // When memory growth is disabled this function should be called exactly once.
+  assert(!HEAP8, 'updateMemoryViews should only be called once when ALLOW_MEMORY_GROWTH=0');
   var b = wasmMemory.buffer;
   HEAP8 = new Int8Array(b);
   HEAP16 = new Int16Array(b);
@@ -551,9 +557,9 @@ function updateMemoryViews() {
   Module['HEAP32'] = HEAP32 = new Int32Array(b);
   Module['HEAPU32'] = HEAPU32 = new Uint32Array(b);
   Module['HEAPF32'] = HEAPF32 = new Float32Array(b);
-  HEAPF64 = new Float64Array(b);
+  Module['HEAPF64'] = HEAPF64 = new Float64Array(b);
   HEAP64 = new BigInt64Array(b);
-  HEAPU64 = new BigUint64Array(b);
+  
 }
 
 // In non-standalone/normal mode, we create the memory here.
@@ -566,13 +572,10 @@ function initMemory() {
 
   if ((ENVIRONMENT_IS_PTHREAD)) { return }
 
-  if (Module['wasmMemory']) {
-    wasmMemory = Module['wasmMemory'];
-  } else
   {
-    var INITIAL_MEMORY = Module['INITIAL_MEMORY'] || 536870912;
+    var INITIAL_MEMORY = 536870912;
 
-    assert(INITIAL_MEMORY >= 1048576, 'INITIAL_MEMORY should be larger than STACK_SIZE, was ' + INITIAL_MEMORY + '! (STACK_SIZE=' + 1048576 + ')');
+    assert(INITIAL_MEMORY >= 1048576, `INITIAL_MEMORY should be larger than STACK_SIZE, was ${INITIAL_MEMORY}! (STACK_SIZE=1048576)`);
     /** @suppress {checkTypes} */
     wasmMemory = new WebAssembly.Memory({
       'initial': INITIAL_MEMORY / 65536,
@@ -594,11 +597,10 @@ assert(globalThis.Int32Array && globalThis.Float64Array && Int32Array.prototype.
 
 function preRun() {
   assert(!ENVIRONMENT_IS_PTHREAD); // PThreads reuse the runtime from the main thread.
-  if (Module['preRun']) {
-    if (typeof Module['preRun'] == 'function') Module['preRun'] = [Module['preRun']];
-    while (Module['preRun'].length) {
-      addOnPreRun(Module['preRun'].shift());
-    }
+  var preRun = Module['preRun'];
+  if (preRun) {
+    if (typeof preRun == 'function') preRun = [preRun];
+    onPreRuns.push(...preRun);
   }
   consumedModuleProp('preRun');
   // Begin ATPRERUNS hooks
@@ -610,7 +612,7 @@ function initRuntime() {
   assert(!runtimeInitialized);
   runtimeInitialized = true;
 
-  if (ENVIRONMENT_IS_PTHREAD) return startWorker();
+  if (ENVIRONMENT_IS_PTHREAD) return;
 
   checkStackCookie();
 
@@ -619,22 +621,17 @@ function initRuntime() {
   wasmExports['__wasm_call_ctors']();
 
   // No ATPOSTCTORS hooks
-}
 
-function preMain() {
   checkStackCookie();
-  // No ATMAINS hooks
 }
 
 function postRun() {
   checkStackCookie();
-  if ((ENVIRONMENT_IS_PTHREAD)) { return; } // PThreads reuse the runtime from the main thread.
 
-  if (Module['postRun']) {
-    if (typeof Module['postRun'] == 'function') Module['postRun'] = [Module['postRun']];
-    while (Module['postRun'].length) {
-      addOnPostRun(Module['postRun'].shift());
-    }
+  var postRun = Module['postRun'];
+  if (postRun) {
+    if (typeof postRun == 'function') postRun = [postRun];
+    onPostRuns.push(...postRun);
   }
   consumedModuleProp('postRun');
 
@@ -643,11 +640,13 @@ function postRun() {
   // End ATPOSTRUNS hooks
 }
 
-/** @param {string|number=} what */
+/**
+ * @param {string|number=} what
+ */
 function abort(what) {
   Module['onAbort']?.(what);
 
-  what = 'Aborted(' + what + ')';
+  what = `Aborted(${what})`;
   // TODO(sbc): Should we remove printing and leave it up to whoever
   // catches the exception?
   err(what);
@@ -670,21 +669,19 @@ function abort(what) {
   /** @suppress {checkTypes} */
   var e = new WebAssembly.RuntimeError(what);
 
-  readyPromiseReject?.(e);
   // Throw the error whether or not MODULARIZE is set because abort is used
   // in code paths apart from instantiation where an exception is expected
   // to be thrown when abort is called.
   throw e;
 }
 
-function createExportWrapper(name, nargs) {
+function createExportWrapper(name, func, nargs) {
+  assert(func);
   return (...args) => {
     assert(runtimeInitialized, `native function \`${name}\` called before runtime initialization`);
-    var f = wasmExports[name];
-    assert(f, `exported native function \`${name}\` not found`);
     // Only assert for too many arguments. Too few can be valid since the missing arguments will be zero filled.
     assert(args.length <= nargs, `native function \`${name}\` called with ${args.length} args but expects ${nargs}`);
-    return f(...args);
+    return func(...args);
   };
 }
 
@@ -695,9 +692,6 @@ function findWasmBinary() {
 }
 
 function getBinarySync(file) {
-  if (file == wasmBinaryFile && wasmBinary) {
-    return new Uint8Array(wasmBinary);
-  }
   if (readBinary) {
     return readBinary(file);
   }
@@ -772,7 +766,6 @@ async function createWasm() {
   // Load the wasm module and create an instance of using native support in the JS engine.
   // handle a generated wasm instance, receiving its exports and
   // performing other necessary setup
-  /** @param {WebAssembly.Module=} module*/
   function receiveInstance(instance, module) {
     wasmExports = instance.exports;
 
@@ -806,15 +799,14 @@ async function createWasm() {
   // performing.
   // Also pthreads and wasm workers initialize the wasm instance through this
   // path.
-  if (Module['instantiateWasm']) {
-    return new Promise((resolve, reject) => {
+  var instantiateWasm = Module['instantiateWasm'];
+  if (instantiateWasm) {
+    return new Promise((resolve) => {
       try {
-        Module['instantiateWasm'](info, (inst, mod) => {
-          resolve(receiveInstance(inst, mod));
-        });
+        instantiateWasm(info, (inst, mod) => resolve(receiveInstance(inst, mod)));
       } catch(e) {
         err(`Module.instantiateWasm callback failed with error: ${e}`);
-        reject(e);
+        throw e;
       }
     });
   }
@@ -846,6 +838,15 @@ async function createWasm() {
       }
     }
 
+  /** @type {!Int32Array} */
+  var HEAP32;
+
+  /** @type {!Int8Array} */
+  var HEAP8;
+
+  /** @type {!Uint32Array} */
+  var HEAPU32;
+
   
   var terminateWorker = (worker) => {
       worker.terminate();
@@ -855,14 +856,14 @@ async function createWasm() {
       // out its message handler here.  This avoids having to check in each of
       // the onmessage handlers if the message was coming from a valid worker.
       worker.onmessage = (e) => {
-        var cmd = e['data'].cmd;
+        var cmd = e.data.cmd;
         err(`received "${cmd}" command from terminated worker: ${worker.workerID}`);
       };
     };
   
   var cleanupThread = (pthread_ptr) => {
-      assert(!ENVIRONMENT_IS_PTHREAD, 'Internal Error! cleanupThread() can only ever be called from main application thread!');
-      assert(pthread_ptr, 'Internal Error! Null pthread_ptr in cleanupThread!');
+      assert(!ENVIRONMENT_IS_PTHREAD, 'cleanupThread() should only be called from the main thread');
+      assert(pthread_ptr, 'null pthread_ptr passed to cleanupThread');
       var worker = PThread.pthreads[pthread_ptr];
       assert(worker);
       PThread.returnWorkerToPool(worker);
@@ -877,10 +878,12 @@ async function createWasm() {
   var onPreRuns = [];
   var addOnPreRun = (cb) => onPreRuns.push(cb);
   
+  var dependenciesPromise = null;
+  var resolveRunDependencies = async () => dependenciesPromise;
   var runDependencies = 0;
   
   
-  var dependenciesFulfilled = null;
+  var dependenciesPromiseResolve = null;
   
   var runDependencyTracking = {
   };
@@ -894,21 +897,22 @@ async function createWasm() {
       assert(id, 'removeRunDependency requires an ID');
       assert(runDependencyTracking[id]);
       delete runDependencyTracking[id];
-      if (runDependencies == 0) {
+      if (!runDependencies) {
         if (runDependencyWatcher !== null) {
           clearInterval(runDependencyWatcher);
           runDependencyWatcher = null;
         }
-        if (dependenciesFulfilled) {
-          var callback = dependenciesFulfilled;
-          dependenciesFulfilled = null;
-          callback(); // can add another dependenciesFulfilled
-        }
+        dependenciesPromiseResolve();
       }
     };
   
   
+  
+  
   var addRunDependency = (id) => {
+      if (!runDependencies) {
+        dependenciesPromise = new Promise((resolve) => dependenciesPromiseResolve = resolve);
+      }
       runDependencies++;
   
       Module['monitorRunDependencies']?.(runDependencies);
@@ -916,7 +920,7 @@ async function createWasm() {
       assert(id, 'addRunDependency requires an ID')
       assert(!runDependencyTracking[id]);
       runDependencyTracking[id] = 1;
-      if (runDependencyWatcher === null && globalThis.setInterval) {
+      if (!runDependencyWatcher && globalThis.setInterval) {
         // Check for missing dependencies every few seconds
         runDependencyWatcher = setInterval(() => {
           if (ABORT) {
@@ -941,24 +945,22 @@ async function createWasm() {
   
   
   var spawnThread = (threadParams) => {
-      assert(!ENVIRONMENT_IS_PTHREAD, 'Internal Error! spawnThread() can only ever be called from main application thread!');
-      assert(threadParams.pthread_ptr, 'Internal error, no pthread ptr!');
+      assert(!ENVIRONMENT_IS_PTHREAD, 'spawnThread() should only be called from the main thread');
+      assert(threadParams.pthread_ptr, 'spawnThread called with null pthread ptr');
   
       var worker = PThread.getNewWorker();
       if (!worker) {
         // No available workers in the PThread pool.
         return 6;
       }
-      assert(!worker.pthread_ptr, 'Internal error!');
-  
-      PThread.runningWorkers.push(worker);
+      assert(!worker.pthread_ptr);
   
       // Add to pthreads map
       PThread.pthreads[threadParams.pthread_ptr] = worker;
   
       worker.pthread_ptr = threadParams.pthread_ptr;
       var msg = {
-          cmd: 'run',
+          cmd: 2,
           start_routine: threadParams.startRoutine,
           arg: threadParams.arg,
           pthread_ptr: threadParams.pthread_ptr,
@@ -984,6 +986,12 @@ async function createWasm() {
   var stackAlloc = (sz) => __emscripten_stack_alloc(sz);
   
   
+  
+  /** @type {!Float64Array} */
+  var HEAPF64;
+  
+  /** not-@type {!BigInt64Array} */
+  var HEAP64;
   /** @type{function(number, (number|boolean), ...number)} */
   var proxyToMainThread = (funcIndex, emAsmAddr, proxyMode, ...callArgs) => {
       // EM_ASM proxying is done by passing a pointer to the address of the EM_ASM
@@ -1074,7 +1082,6 @@ async function createWasm() {
       // if exit() was called explicitly, warn the user if the runtime isn't actually being shut down
       if (keepRuntimeAlive() && !implicit) {
         var msg = `program exited (with status: ${status}), but keepRuntimeAlive() is set (counter=${runtimeKeepaliveCounter}) due to an async operation, so halting execution but not exiting the runtime or preventing further async execution (you can use emscripten_force_exit, if you want to force a true shutdown)`;
-        readyPromiseReject?.(msg);
         err(msg);
       }
   
@@ -1082,16 +1089,20 @@ async function createWasm() {
     };
   var _exit = exitJS;
   
-  var ptrToString = (ptr) => {
+  
+  
+  var waitAsyncPolyfilled = (!Atomics.waitAsync || (globalThis.navigator?.userAgent && Number((navigator.userAgent.match(/Chrom(e|ium)\/([0-9]+)\./)||[])[2]) < 91));;
+  
+  function ptrToString(ptr) {
       assert(typeof ptr === 'number', `ptrToString expects a number, got ${typeof ptr}`);
       // Convert to 32-bit unsigned value
       ptr >>>= 0;
       return '0x' + ptr.toString(16).padStart(8, '0');
-    };
+    }
+  
   
   var PThread = {
   unusedWorkers:[],
-  runningWorkers:[],
   tlsInitFunctions:[],
   pthreads:{
   },
@@ -1117,22 +1128,33 @@ async function createWasm() {
         });
       },
   terminateAllThreads:() => {
-        assert(!ENVIRONMENT_IS_PTHREAD, 'Internal Error! terminateAllThreads() can only ever be called from main application thread!');
+        assert(!ENVIRONMENT_IS_PTHREAD, 'terminateAllThreads() should only be called from the main thread');
         // Attempt to kill all workers.  Sadly (at least on the web) there is no
         // way to terminate a worker synchronously, or to be notified when a
         // worker is actually terminated.  This means there is some risk that
         // pthreads will continue to be executing after `worker.terminate` has
         // returned.  For this reason, we don't call `returnWorkerToPool` here or
         // free the underlying pthread data structures.
-        for (var worker of PThread.runningWorkers) {
+        for (var worker of Object.values(PThread.pthreads)) {
           terminateWorker(worker);
         }
         for (var worker of PThread.unusedWorkers) {
           terminateWorker(worker);
         }
         PThread.unusedWorkers = [];
-        PThread.runningWorkers = [];
         PThread.pthreads = {};
+      },
+  terminateRuntime:() => {
+        assert(!ENVIRONMENT_IS_PTHREAD, 'terminateRuntime() should only be called from the main thread');
+        PThread.terminateAllThreads();
+        var pthread_ptr = _pthread_self();
+        ___set_thread_state(0, 0, 0, 1);
+        if (!waitAsyncPolyfilled) {
+          // Break the waitAsync loop.  Note that checkMailbox will not
+          // re-register since the `___set_thread_state` above causes _pthread_self
+          // to return 0.
+          Atomics.notify(HEAP32, ((pthread_ptr)>>2));
+        }
       },
   returnWorkerToPool:(worker) => {
         // We don't want to run main thread queued calls here, since we are doing
@@ -1146,7 +1168,6 @@ async function createWasm() {
         // Note: worker is intentionally not terminated so the pool can
         // dynamically grow.
         PThread.unusedWorkers.push(worker);
-        PThread.runningWorkers.splice(PThread.runningWorkers.indexOf(worker), 1);
         // Not a running Worker anymore
         // Detach the worker from the pthread object, and return it to the
         // worker pool as an unused worker.
@@ -1172,44 +1193,50 @@ async function createWasm() {
       },
   loadWasmModuleToWorker:(worker) => new Promise((onFinishedLoading) => {
         worker.onmessage = (e) => {
-          var d = e['data'];
+          var d = e.data;
           var cmd = d.cmd;
   
           // If this message is intended to a recipient that is not the main
-          // thread, forward it to the target thread.
+          // thread, forward it to the target thread. This is currently only
+          // used by `CMD_CHECK_MAILBOX`.
           if (d.targetThread && d.targetThread != _pthread_self()) {
             var targetWorker = PThread.pthreads[d.targetThread];
-            if (targetWorker) {
-              targetWorker.postMessage(d, d.transferList);
-            } else {
-              err(`Internal error! Worker sent a message "${cmd}" to target pthread ${d.targetThread}, but that thread no longer exists!`);
-            }
+            if (!targetWorker) err(`worker sent message (${cmd}) to pthread (${d.targetThread}) that no longer exists`);
+            targetWorker?.postMessage(d);
             return;
           }
   
-          if (cmd === 'checkMailbox') {
-            checkMailbox();
-          } else if (cmd === 'spawnThread') {
-            spawnThread(d);
-          } else if (cmd === 'cleanupThread') {
-            // cleanupThread needs to be run via callUserCallback since it calls
-            // back into user code to free thread data. Without this it's possible
-            // the unwind or ExitStatus exception could escape here.
-            callUserCallback(() => cleanupThread(d.thread));
-          } else if (cmd === 'loaded') {
-            worker.loaded = true;
-            onFinishedLoading(worker);
-          } else if (d.target === 'setimmediate') {
+          if (d === 'setimmediate' || d === '_si') {
             // Worker wants to postMessage() to itself to implement setImmediate()
             // emulation.
             worker.postMessage(d);
-          } else if (cmd === 'callHandler') {
-            Module[d.handler](...d.args);
-          } else if (cmd) {
-            // The received message looks like something that should be handled by this message
-            // handler, (since there is a e.data.cmd field present), but is not one of the
-            // recognized commands:
-            err(`worker sent an unknown command ${cmd}`);
+            return;
+          }
+  
+          switch (cmd) {
+            case 4:
+              checkMailbox();
+              break;
+            case 5:
+              spawnThread(d);
+              break;
+            case 6:
+              // cleanupThread needs to be run via callUserCallback since it calls
+              // back into user code to free thread data. Without this it's possible
+              // the unwind or ExitStatus exception could escape here.
+              callUserCallback(() => cleanupThread(d.thread));
+              break;
+            case 3:
+              onFinishedLoading(worker);
+              break;
+            case 9:
+              Module[d.handler](...d.args);
+              break;
+            default:
+              // The received message looks like something that should be handled by this message
+              // handler, (since there is a e.data.cmd field present), but is not one of the
+              // recognized commands:
+              if (cmd) err(`worker sent an unknown command ${cmd}`);
           }
         };
   
@@ -1222,8 +1249,8 @@ async function createWasm() {
           throw e;
         };
   
-        assert(wasmMemory instanceof WebAssembly.Memory, 'WebAssembly memory should have been loaded by now!');
-        assert(wasmModule instanceof WebAssembly.Module, 'WebAssembly Module should have been loaded by now!');
+        assert(wasmMemory instanceof WebAssembly.Memory, 'wasmMemory should have been loaded by now');
+        assert(wasmModule instanceof WebAssembly.Module, 'wasmModule should have been loaded by now');
   
         // When running on a pthread, none of the incoming parameters on the module
         // object are present. Proxy known handlers back to the main thread if specified.
@@ -1242,11 +1269,11 @@ async function createWasm() {
   
         // Ask the new worker to load up the Emscripten-compiled page. This is a heavy operation.
         worker.postMessage({
-          cmd: 'load',
+          cmd: 1,
           handlers: handlers,
           wasmMemory,
           wasmModule,
-          'workerID': worker.workerID,
+          workerID: worker.workerID,
         });
       }),
   async loadWasmModuleToAllWorkers() {
@@ -1263,14 +1290,6 @@ async function createWasm() {
   allocateUnusedWorker() {
         var worker;
         var pthreadMainJs = _scriptName;
-        // We can't use makeModuleReceiveWithVar here since we want to also
-        // call URL.createObjectURL on the mainScriptUrlOrBlob.
-        if (Module['mainScriptUrlOrBlob']) {
-          pthreadMainJs = Module['mainScriptUrlOrBlob'];
-          if (typeof pthreadMainJs != 'string') {
-            pthreadMainJs = URL.createObjectURL(pthreadMainJs);
-          }
-        }
         worker = new Worker(pthreadMainJs, {
           // This is the way that we signal to the Web Worker that it is hosting
           // a pthread.
@@ -1278,6 +1297,7 @@ async function createWasm() {
   });
         worker.workerID = PThread.nextWorkerID++;
         PThread.unusedWorkers.push(worker);
+        return worker;
       },
   getNewWorker() {
         if (PThread.unusedWorkers.length == 0) {
@@ -1289,8 +1309,8 @@ async function createWasm() {
               'If you want to increase the pool size, use setting `-sPTHREAD_POOL_SIZE=...`.'
                 + '\nIf you want to throw an explicit error instead of the risk of deadlocking in those cases, use setting `-sPTHREAD_POOL_SIZE_STRICT=2`.'
               );
-          PThread.allocateUnusedWorker();
-          PThread.loadWasmModuleToWorker(PThread.unusedWorkers[0]);
+          var newWorker = PThread.allocateUnusedWorker();
+          PThread.loadWasmModuleToWorker(newWorker);
         }
         return PThread.unusedWorkers.pop();
       },
@@ -1303,9 +1323,10 @@ async function createWasm() {
 
   
   
+  
   function establishStackSpace(pthread_ptr) {
-      var stackHigh = HEAPU32[(((pthread_ptr)+(52))>>2)];
-      var stackSize = HEAPU32[(((pthread_ptr)+(56))>>2)];
+      var stackHigh = HEAPU32[(((pthread_ptr)+(48))>>2)];
+      var stackSize = HEAPU32[(((pthread_ptr)+(52))>>2)];
       var stackLow = stackHigh - stackSize;
       assert(stackHigh != 0);
       assert(stackLow != 0);
@@ -1323,26 +1344,6 @@ async function createWasm() {
     }
 
   
-    /**
-   * @param {number} ptr
-   * @param {string} type
-   */
-  function getValue(ptr, type = 'i8') {
-    if (type.endsWith('*')) type = '*';
-    switch (type) {
-      case 'i1': return HEAP8[ptr];
-      case 'i8': return HEAP8[ptr];
-      case 'i16': return HEAP16[((ptr)>>1)];
-      case 'i32': return HEAP32[((ptr)>>2)];
-      case 'i64': return HEAP64[((ptr)>>3)];
-      case 'float': return HEAPF32[((ptr)>>2)];
-      case 'double': return HEAPF64[((ptr)>>3)];
-      case '*': return HEAPU32[((ptr)>>2)];
-      default: abort(`invalid type for getValue: ${type}`);
-    }
-  }
-
-  
   
   
   
@@ -1356,7 +1357,7 @@ async function createWasm() {
         wasmTableMirror[funcPtr] = func = wasmTable.get(funcPtr);
       }
       /** @suppress {checkTypes} */
-      assert(wasmTable.get(funcPtr) == func, 'JavaScript-side Wasm function table mirror is out of date!');
+      assert(wasmTable.get(funcPtr) == func, 'table mirror is out of date');
       return func;
     };
   var invokeEntryPoint = (ptr, arg) => {
@@ -1404,27 +1405,6 @@ async function createWasm() {
 
   var registerTLSInit = (tlsInitFunc) => PThread.tlsInitFunctions.push(tlsInitFunc);
 
-  
-    /**
-   * @param {number} ptr
-   * @param {number} value
-   * @param {string} type
-   */
-  function setValue(ptr, value, type = 'i8') {
-    if (type.endsWith('*')) type = '*';
-    switch (type) {
-      case 'i1': HEAP8[ptr] = value; break;
-      case 'i8': HEAP8[ptr] = value; break;
-      case 'i16': HEAP16[((ptr)>>1)] = value; break;
-      case 'i32': HEAP32[((ptr)>>2)] = value; break;
-      case 'i64': HEAP64[((ptr)>>3)] = BigInt(value); break;
-      case 'float': HEAPF32[((ptr)>>2)] = value; break;
-      case 'double': HEAPF64[((ptr)>>3)] = value; break;
-      case '*': HEAPU32[((ptr)>>2)] = value; break;
-      default: abort(`invalid type for setValue: ${type}`);
-    }
-  }
-
 
 
   var warnOnce = (text) => {
@@ -1439,6 +1419,14 @@ async function createWasm() {
 
   var UTF8Decoder = globalThis.TextDecoder && new TextDecoder();
   
+  
+    /**
+   * heapOrArray is either a regular array, or a JavaScript typed array view.
+   * @param {number} idx
+   * @param {number=} maxBytesToRead
+   * @param {boolean=} ignoreNul
+   * @return {number}
+   */
   var findStringEnd = (heapOrArray, idx, maxBytesToRead, ignoreNul) => {
       var maxIdx = idx + maxBytesToRead;
       if (ignoreNul) return maxIdx;
@@ -1483,7 +1471,7 @@ async function createWasm() {
         if ((u0 & 0xF0) == 0xE0) {
           u0 = ((u0 & 15) << 12) | (u1 << 6) | u2;
         } else {
-          if ((u0 & 0xF8) != 0xF0) warnOnce('Invalid UTF-8 leading byte ' + ptrToString(u0) + ' encountered when deserializing a UTF-8 string in wasm memory to a JS string!');
+          if ((u0 & 0xF8) != 0xF0) warnOnce(`Invalid UTF-8 leading byte ${ptrToString(u0)} encountered when deserializing a UTF-8 string in wasm memory to a JS string!`);
           u0 = ((u0 & 7) << 18) | (u1 << 12) | (u2 << 6) | (heapOrArray[idx++] & 63);
         }
   
@@ -1496,6 +1484,9 @@ async function createWasm() {
       }
       return str;
     };
+  
+  /** @type {!Uint8Array} */
+  var HEAPU8;
   
     /**
    * Given a pointer 'ptr' to a null-terminated UTF8-encoded string in the
@@ -1534,6 +1525,8 @@ async function createWasm() {
   
   
   
+  
+  
   var ___pthread_create_js = (pthread_ptr, attr, startRoutine, arg) => {
       if (!_emscripten_has_threading_support()) {
         dbg('pthread_create: environment does not support SharedArrayBuffer, pthreads are not available');
@@ -1560,7 +1553,7 @@ async function createWasm() {
       transferredCanvasNames = transferredCanvasNames ? transferredCanvasNames.split(',') : [];
   
       var offscreenCanvases = {}; // Dictionary of OffscreenCanvas objects we'll transfer to the created thread to own
-      var moduleCanvasId = Module['canvas']?.id || '';
+      var moduleCanvasId = Module['canvas']?.id ?? '';
       // Note that transferredCanvasNames might be null (so we cannot do a for-of loop).
       for (var name of transferredCanvasNames) {
         name = name.trim();
@@ -1634,7 +1627,7 @@ async function createWasm() {
       // Synchronously proxy the thread creation to main thread if possible. If we
       // need to transfer ownership of objects, then proxy asynchronously via
       // postMessage.
-      if (ENVIRONMENT_IS_PTHREAD && (transferList.length === 0 || error)) {
+      if (ENVIRONMENT_IS_PTHREAD && (!transferList.length || error)) {
         return pthreadCreateProxied(pthread_ptr, attr, startRoutine, arg);
       }
   
@@ -1662,7 +1655,7 @@ async function createWasm() {
         // The prepopulated pool of web workers that can host pthreads is stored
         // in the main JS thread. Therefore if a pthread is attempting to spawn a
         // new thread, the thread creation must be deferred to the main JS thread.
-        threadParams.cmd = 'spawnThread';
+        threadParams.cmd = 5;
         postMessage(threadParams, transferList);
         // When we defer thread creation this way, we have no way to detect thread
         // creation synchronously today, so we have to assume success and return 0.
@@ -1677,7 +1670,14 @@ async function createWasm() {
   var __abort_js = () =>
       abort('native code called abort()');
 
+  
   var __emscripten_init_main_thread_js = (tb) => {
+      var can_block = !ENVIRONMENT_IS_WEB;
+      // Feature detect whether the main thread can block.
+      try {
+        Atomics.wait(HEAP32, 0, 0, 0)
+        can_block = true;
+      } catch (e) {}
       // Pass the thread address to the native code where they are stored in wasm
       // globals which act as a form of TLS. Global constructors trying
       // to access this value will read the wrong value, but that is UB anyway.
@@ -1685,7 +1685,7 @@ async function createWasm() {
         tb,
         /*is_main=*/!ENVIRONMENT_IS_WORKER,
         /*is_runtime=*/1,
-        /*can_block=*/!ENVIRONMENT_IS_WEB,
+        can_block,
         /*default_stacksize=*/1048576,
         /*start_profiling=*/false,
       );
@@ -1746,61 +1746,64 @@ async function createWasm() {
   
   
   
-  var waitAsyncPolyfilled = (!Atomics.waitAsync || (globalThis.navigator?.userAgent && Number((navigator.userAgent.match(/Chrom(e|ium)\/([0-9]+)\./)||[])[2]) < 91));;
+  
   
   var __emscripten_thread_mailbox_await = (pthread_ptr) => {
       if (!waitAsyncPolyfilled) {
         // Wait on the pthread's initial self-pointer field because it is easy and
         // safe to access from sending threads that need to notify the waiting
         // thread.
-        // TODO: How to make this work with wasm64?
+        // Note: Under wasm64 only the low 32-bit of the pthread_ptr are
+        // read/compared here, but we don't actually care about the exact values
+        // here as long as they match.
         var wait = Atomics.waitAsync(HEAP32, ((pthread_ptr)>>2), pthread_ptr);
         assert(wait.async);
         wait.value.then(checkMailbox);
-        var waitingAsync = pthread_ptr + 128;
+        var waitingAsync = pthread_ptr + 112;
         Atomics.store(HEAP32, ((waitingAsync)>>2), 1);
       }
       // If `Atomics.waitAsync` is not implemented, then we will always fall back
       // to postMessage and there is no need to do anything here.
     };
   
-  var checkMailbox = () => callUserCallback(() => {
-      // Only check the mailbox if we have a live pthread runtime. We implement
-      // pthread_self to return 0 if there is no live runtime.
-      //
-      // TODO(https://github.com/emscripten-core/emscripten/issues/25076):
-      // Is this check still needed?  `callUserCallback` is supposed to
-      // ensure the runtime is alive, and if `_pthread_self` is NULL then the
-      // runtime certainly is *not* alive, so this should be a redundant check.
+  var checkMailbox = () => {
+      // checkMailbox can be called after the pthread has shut down. See
+      // Pthread.terminateRuntime().
+      // In this case we return silently without re-registering using waitAsync.
+      // Perhaps there is a more universal way we can detect runtime has exited.
+      // TODO(https://github.com/emscripten-core/emscripten/issues/25076)
       var pthread_ptr = _pthread_self();
-      if (pthread_ptr) {
+      if (!pthread_ptr) return;
+      callUserCallback(() => {
         // If we are using Atomics.waitAsync as our notification mechanism, wait
         // for a notification before processing the mailbox to avoid missing any
         // work that could otherwise arrive after we've finished processing the
         // mailbox and before we're ready for the next notification.
         __emscripten_thread_mailbox_await(pthread_ptr);
         __emscripten_check_mailbox();
-      }
-    });
+      });
+    };
   
   var __emscripten_notify_mailbox_postmessage = (targetThread, currThreadId) => {
       if (targetThread == currThreadId) {
         setTimeout(checkMailbox);
       } else if (ENVIRONMENT_IS_PTHREAD) {
-        postMessage({targetThread, cmd: 'checkMailbox'});
+        postMessage({targetThread, cmd: 4});
       } else {
         var worker = PThread.pthreads[targetThread];
         if (!worker) {
           err(`Cannot send message to thread with ID ${targetThread}, unknown thread ID!`);
           return;
         }
-        worker.postMessage({cmd: 'checkMailbox'});
+        worker.postMessage({cmd: 4});
       }
     };
 
   
   
   var proxiedJSCallArgs = [];
+  
+  
   
   var __emscripten_receive_on_main_thread_js = (funcIndex, emAsmAddr, callingThread, bufSize, args, ctx, ctxArgs) => {
       // Sometimes we need to backproxy events to the calling thread (e.g.
@@ -1836,7 +1839,7 @@ async function createWasm() {
       // Proxied functions can return any type except bigint.  All other types
       // coerce to f64/double (the return type of this function in C) but not
       // bigint.
-      assert(typeof rtn != "bigint");
+      assert(typeof rtn != 'bigint');
       return rtn;
     };
 
@@ -1852,7 +1855,7 @@ async function createWasm() {
       // Detached threads are responsible for calling this themselves,
       // otherwise pthread_join is responsible for calling this.
       if (!ENVIRONMENT_IS_PTHREAD) cleanupThread(thread);
-      else postMessage({ cmd: 'cleanupThread', thread });
+      else postMessage({ cmd: 6, thread });
     };
 
 
@@ -1881,11 +1884,15 @@ async function createWasm() {
   
   var INT53_MIN = -9007199254740992;
   var bigintToI53Checked = (num) => (num < INT53_MIN || num > INT53_MAX) ? NaN : Number(num);
+  
   function __localtime_js(time, tmPtr) {
     time = bigintToI53Checked(time);
   
   
       var date = new Date(time*1000);
+      if (isNaN(date.getTime())) {
+        return 1;
+      }
       HEAP32[((tmPtr)>>2)] = date.getSeconds();
       HEAP32[(((tmPtr)+(4))>>2)] = date.getMinutes();
       HEAP32[(((tmPtr)+(8))>>2)] = date.getHours();
@@ -1904,6 +1911,7 @@ async function createWasm() {
       var winterOffset = start.getTimezoneOffset();
       var dst = (summerOffset != winterOffset && date.getTimezoneOffset() == Math.min(winterOffset, summerOffset))|0;
       HEAP32[(((tmPtr)+(32))>>2)] = dst;
+      return 0;
     ;
   }
 
@@ -1935,7 +1943,7 @@ async function createWasm() {
           heap[outIdx++] = 0x80 | (u & 63);
         } else {
           if (outIdx + 3 >= endIdx) break;
-          if (u > 0x10FFFF) warnOnce('Invalid Unicode code point ' + ptrToString(u) + ' encountered when serializing a JS string to a UTF-8 string in wasm memory! (Valid unicode code points should be in range 0-0x10FFFF).');
+          if (u > 0x10FFFF) warnOnce(`Invalid Unicode code point ${ptrToString(u)} encountered when serializing a JS string to a UTF-8 string in wasm memory! (Valid unicode code points should be in range 0-0x10FFFF).`);
           heap[outIdx++] = 0xF0 | (u >> 18);
           heap[outIdx++] = 0x80 | ((u >> 12) & 63);
           heap[outIdx++] = 0x80 | ((u >> 6) & 63);
@@ -1949,8 +1957,9 @@ async function createWasm() {
       heap[outIdx] = 0;
       return outIdx - startIdx;
     };
+  
   var stringToUTF8 = (str, outPtr, maxBytesToWrite) => {
-      assert(typeof maxBytesToWrite == 'number', 'stringToUTF8(str, outPtr, maxBytesToWrite) is missing the third parameter that specifies the length of the output buffer!');
+      assert(typeof maxBytesToWrite == 'number', 'stringToUTF8 requires a third parameter that specifies the length of the output buffer');
       return stringToUTF8Array(str, HEAPU8, outPtr, maxBytesToWrite);
     };
   
@@ -1974,6 +1983,8 @@ async function createWasm() {
       }
       return len;
     };
+  
+  
   var __tzset_js = (timezone, daylight, std_name, dst_name) => {
       // TODO: Use (malleable) environment variables instead of system settings.
       var currentYear = new Date().getFullYear();
@@ -2002,11 +2013,11 @@ async function createWasm() {
       var extractZone = (timezoneOffset) => {
         // Why inverse sign?
         // Read here https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getTimezoneOffset
-        var sign = timezoneOffset >= 0 ? "-" : "+";
+        var sign = timezoneOffset >= 0 ? '-' : '+';
   
         var absOffset = Math.abs(timezoneOffset)
-        var hours = String(Math.floor(absOffset / 60)).padStart(2, "0");
-        var minutes = String(absOffset % 60).padStart(2, "0");
+        var hours = String(Math.floor(absOffset / 60)).padStart(2, '0');
+        var minutes = String(absOffset % 60).padStart(2, '0');
   
         return `UTC${sign}${hours}${minutes}`;
       }
@@ -2129,7 +2140,7 @@ async function createWasm() {
         return this.allocated[id] !== undefined;
       }
       allocate(handle) {
-        var id = this.freelist.pop() || this.allocated.length;
+        var id = this.freelist.pop() ?? this.allocated.length;
         this.allocated[id] = handle;
         return id;
       }
@@ -2149,6 +2160,7 @@ async function createWasm() {
       // is no need to notify when done.
       _emscripten_proxy_finish(ctx);
     };
+  
   var __wasmfs_opfs_close_access = async (ctx, accessID, errPtr) => {
       let accessHandle = wasmfsOPFSAccessHandles.get(accessID);
       try {
@@ -2166,6 +2178,7 @@ async function createWasm() {
       wasmfsOPFSBlobs.free(blobID);
     };
 
+  
   
   var __wasmfs_opfs_flush_access = async (ctx, accessID, errPtr) => {
       let accessHandle = wasmfsOPFSAccessHandles.get(accessID);
@@ -2195,10 +2208,10 @@ async function createWasm() {
       try {
         fileHandle = await parentHandle.getFileHandle(name, {create: create});
       } catch (e) {
-        if (e.name === "NotFoundError") {
+        if (e.name === 'NotFoundError') {
           return -20;
         }
-        if (e.name === "TypeMismatchError") {
+        if (e.name === 'TypeMismatchError') {
           return -31;
         }
         err('unexpected error:', e, e.stack);
@@ -2214,10 +2227,10 @@ async function createWasm() {
         childHandle =
             await parentHandle.getDirectoryHandle(name, {create: create});
       } catch (e) {
-        if (e.name === "NotFoundError") {
+        if (e.name === 'NotFoundError') {
           return -20;
         }
-        if (e.name === "TypeMismatchError") {
+        if (e.name === 'TypeMismatchError') {
           return -54;
         }
         err('unexpected error:', e, e.stack);
@@ -2225,6 +2238,7 @@ async function createWasm() {
       }
       return wasmfsOPFSDirectoryHandles.allocate(childHandle);
     };
+  
   
   
   var __wasmfs_opfs_get_child = async (ctx, parent, namePtr, childTypePtr, childIDPtr) => {
@@ -2243,6 +2257,7 @@ async function createWasm() {
   
   
   
+  
   var __wasmfs_opfs_get_entries = async (ctx, dirID, entriesPtr, errPtr) => {
       let dirHandle = wasmfsOPFSDirectoryHandles.get(dirID);
   
@@ -2253,9 +2268,9 @@ async function createWasm() {
           let [name, child] = entry.value;
           let sp = stackSave();
           let namePtr = stringToUTF8OnStack(name);
-          let type = child.kind == "file" ?
+          let type = child.kind == 'file' ?
               1 :
-          2;
+              2;
             __wasmfs_opfs_record_entry(entriesPtr, namePtr, type)
           stackRestore(sp);
         }
@@ -2266,6 +2281,7 @@ async function createWasm() {
       wasmfsOPFSProxyFinish(ctx);
     };
 
+  
   
   var __wasmfs_opfs_get_size_access = async (ctx, accessID, sizePtr) => {
       let accessHandle = wasmfsOPFSAccessHandles.get(accessID);
@@ -2289,6 +2305,7 @@ async function createWasm() {
   return BigInt(ret);
   };
 
+  
   
   var __wasmfs_opfs_get_size_file = async (ctx, fileID, sizePtr) => {
       let fileHandle = wasmfsOPFSFileHandles.get(fileID);
@@ -2319,6 +2336,7 @@ async function createWasm() {
 
   
   
+  
   var __wasmfs_opfs_insert_directory = async (ctx, parent, namePtr, childIDPtr) => {
       let name = UTF8ToString(namePtr);
       let childID = await wasmfsOPFSGetOrCreateDir(parent, name, true);
@@ -2328,6 +2346,7 @@ async function createWasm() {
 
   
   
+  
   var __wasmfs_opfs_insert_file = async (ctx, parent, namePtr, childIDPtr) => {
       let name = UTF8ToString(namePtr);
       let childID = await wasmfsOPFSGetOrCreateFile(parent, name, true);
@@ -2335,6 +2354,7 @@ async function createWasm() {
       wasmfsOPFSProxyFinish(ctx);
     };
 
+  
   
   
   
@@ -2353,6 +2373,7 @@ async function createWasm() {
 
   
   
+  
   var __wasmfs_opfs_open_access = async (ctx, fileID, accessIDPtr) => {
       let fileHandle = wasmfsOPFSFileHandles.get(fileID);
       let accessID;
@@ -2367,13 +2388,13 @@ async function createWasm() {
           accessHandle = await fileHandle.createSyncAccessHandle();
         } else {
           accessHandle = await fileHandle.createSyncAccessHandle(
-              {mode: "in-place"});
+              {mode: 'in-place'});
         }
         accessID = wasmfsOPFSAccessHandles.allocate(accessHandle);
       } catch (e) {
         // TODO: Presumably only one of these will appear in the final API?
-        if (e.name === "InvalidStateError" ||
-            e.name === "NoModificationAllowedError") {
+        if (e.name === 'InvalidStateError' ||
+            e.name === 'NoModificationAllowedError') {
           accessID = -2;
         } else {
           err('unexpected error:', e, e.stack);
@@ -2386,6 +2407,7 @@ async function createWasm() {
 
   
   
+  
   var __wasmfs_opfs_open_blob = async (ctx, fileID, blobIDPtr) => {
       let fileHandle = wasmfsOPFSFileHandles.get(fileID);
       let blobID;
@@ -2393,7 +2415,7 @@ async function createWasm() {
         let blob = await fileHandle.getFile();
         blobID = wasmfsOPFSBlobs.allocate(blob);
       } catch (e) {
-        if (e.name === "NotAllowedError") {
+        if (e.name === 'NotAllowedError') {
           blobID = -2;
         } else {
           err('unexpected error:', e, e.stack);
@@ -2405,6 +2427,7 @@ async function createWasm() {
     };
 
   
+  
   function __wasmfs_opfs_read_access(accessID, bufPtr, len, pos) {
     pos = bigintToI53Checked(pos);
   
@@ -2414,7 +2437,7 @@ async function createWasm() {
       try {
         return accessHandle.read(data, {at: pos});
       } catch (e) {
-        if (e.name == "TypeError") {
+        if (e.name == 'TypeError') {
           return -28;
         }
         err('unexpected error:', e, e.stack);
@@ -2423,6 +2446,8 @@ async function createWasm() {
     ;
   }
 
+  
+  
   
   
   async function __wasmfs_opfs_read_blob(ctx, blobID, bufPtr, len, pos, nreadPtr) {
@@ -2457,6 +2482,7 @@ async function createWasm() {
 
   
   
+  
   var __wasmfs_opfs_remove_child = async (ctx, dirID, namePtr, errPtr) => {
       let name = UTF8ToString(namePtr);
       let dirHandle = wasmfsOPFSDirectoryHandles.get(dirID);
@@ -2469,6 +2495,7 @@ async function createWasm() {
       wasmfsOPFSProxyFinish(ctx);
     };
 
+  
   
   
   async function __wasmfs_opfs_set_size_access(ctx, accessID, size, errPtr) {
@@ -2486,6 +2513,7 @@ async function createWasm() {
     ;
   }
 
+  
   
   
   async function __wasmfs_opfs_set_size_file(ctx, fileID, size, errPtr) {
@@ -2506,6 +2534,7 @@ async function createWasm() {
   }
 
   
+  
   function __wasmfs_opfs_write_access(accessID, bufPtr, len, pos) {
     pos = bigintToI53Checked(pos);
   
@@ -2515,7 +2544,7 @@ async function createWasm() {
       try {
         return accessHandle.write(data, {at: pos});
       } catch (e) {
-        if (e.name == "TypeError") {
+        if (e.name == 'TypeError') {
           return -28;
         }
         err('unexpected error:', e, e.stack);
@@ -2581,6 +2610,7 @@ async function createWasm() {
   
   var checkWasiClock = (clock_id) => clock_id >= 0 && clock_id <= 3;
   
+  
   function _clock_time_get(clk_id, ignored_precision, ptime) {
     ignored_precision = bigintToI53Checked(ignored_precision);
   
@@ -2605,6 +2635,11 @@ async function createWasm() {
   }
 
   var readEmAsmArgsArray = [];
+  
+  
+  
+  
+  
   var readEmAsmArgs = (sigPtr, buf) => {
       // Nobody should have mutated _readEmAsmArgsArray underneath us to be something else than an array.
       assert(Array.isArray(readEmAsmArgsArray));
@@ -2698,7 +2733,7 @@ async function createWasm() {
         function arraysHaveEqualContent(arrA, arrB) {
           if (arrA.length != arrB.length) return false;
   
-          for (var i in arrA) {
+          for (var i = 0; i < arrA.length; i++) {
             if (arrA[i] != arrB[i]) return false;
           }
           return true;
@@ -2715,18 +2750,18 @@ async function createWasm() {
           argsList
         });
   
-        JSEvents.deferredCalls.sort((x,y) => x.precedence < y.precedence);
+        JSEvents.deferredCalls.sort((x,y) => x.precedence - y.precedence);
       },
   removeDeferredCalls(targetFunction) {
         JSEvents.deferredCalls = JSEvents.deferredCalls.filter((call) => call.targetFunction != targetFunction);
       },
   canPerformEventHandlerRequests() {
+        // Browsers that support navigator.userActivation.isActive: https://developer.mozilla.org/en-US/docs/Web/API/UserActivation/isActive
         if (navigator.userActivation) {
           // Verify against transient activation status from UserActivation API
           // whether it is possible to perform a request here without needing to defer. See
           // https://developer.mozilla.org/en-US/docs/Web/Security/User_activation#transient_activation
           // and https://caniuse.com/mdn-api_useractivation
-          // At the time of writing, Firefox does not support this API: https://bugzil.la/1791079
           return navigator.userActivation.isActive;
         }
   
@@ -2826,16 +2861,12 @@ async function createWasm() {
         }
       },
   getNodeNameForTarget(target) {
-        if (!target) return '';
         if (target == window) return '#window';
         if (target == screen) return '#screen';
-        return target?.nodeName || '';
+        return target?.nodeName ?? '';
       },
   fullscreenEnabled() {
         return document.fullscreenEnabled
-        // Safari 13.0.3 on macOS Catalina 10.15.1 still ships with prefixed webkitFullscreenEnabled.
-        // TODO: If Safari at some point ships with unprefixed version, update the version check above.
-        || document.webkitFullscreenEnabled
          ;
       },
   };
@@ -2941,8 +2972,10 @@ async function createWasm() {
         'WEBGL_polygon_mode'
       ];
       // .getSupportedExtensions() can return null if context is lost, so coerce to empty array.
-      return (ctx.getSupportedExtensions() || []).filter(ext => supportedExtensions.includes(ext));
+      return ctx.getSupportedExtensions()?.filter(ext => supportedExtensions.includes(ext)) ?? [];
     };
+  
+  
   
   
   var GL = {
@@ -3019,7 +3052,7 @@ async function createWasm() {
         }
   
         var ctx =
-          canvas.getContext("webgl", webGLContextAttributes);
+          canvas.getContext('webgl', webGLContextAttributes);
   
         if (!ctx) return 0;
   
@@ -3102,7 +3135,7 @@ async function createWasm() {
         webgl_enable_OES_vertex_array_object(GLctx);
         webgl_enable_WEBGL_draw_buffers(GLctx);
         {
-          GLctx.disjointTimerQueryExt = GLctx.getExtension("EXT_disjoint_timer_query");
+          GLctx.disjointTimerQueryExt = GLctx.getExtension('EXT_disjoint_timer_query');
         }
   
         for (var ext of getEmscriptenSupportedExtensions(GLctx)) {
@@ -3117,7 +3150,7 @@ async function createWasm() {
   };
   
   var maybeCStringToJsString = (cString) => {
-      // "cString > 2" checks if the input is a number, and isn't of the special
+      // 'cString > 2' checks if the input is a number, and isn't of the special
       // values we accept here, EMSCRIPTEN_EVENT_TARGET_* (which map to 0, 1, 2).
       // In other words, if cString > 2 then it's a pointer to a valid place in
       // memory, and points to a C string.
@@ -3147,6 +3180,7 @@ async function createWasm() {
       // If that is not found either, query via the regular DOM selector.
        || globalThis.document?.querySelector(target);
     };
+  
   var getCanvasSizeCallingThread = (target, width, height) => {
       var canvas = findCanvasEventTarget(target);
       if (!canvas) return -4;
@@ -3199,6 +3233,7 @@ async function createWasm() {
       stringToUTF8(str, ret, size);
       return ret;
     };
+  
   var getCanvasElementSize = (target) => {
       var sp = stackSave();
       var w = stackAlloc(8);
@@ -3230,6 +3265,8 @@ async function createWasm() {
       __emscripten_set_offscreencanvas_size_on_thread(targetThread, targetCanvasPtr, width, height);
     };
   
+  
+  
   var setCanvasElementSizeCallingThread = (target, width, height) => {
       var canvas = findCanvasEventTarget(target);
       if (!canvas) return -4;
@@ -3250,7 +3287,7 @@ async function createWasm() {
         if (canvas.GLctxObject?.GLctx) {
           var prevViewport = canvas.GLctxObject.GLctx.getParameter(0xBA2 /* GL_VIEWPORT */);
           // TODO: Perhaps autoResizeViewport should only be true if FBO 0 is currently active?
-          autoResizeViewport = (prevViewport[0] === 0 && prevViewport[1] === 0 && prevViewport[2] === canvas.width && prevViewport[3] === canvas.height);
+          autoResizeViewport = (!prevViewport[0] && !prevViewport[1] && prevViewport[2] === canvas.width && prevViewport[3] === canvas.height);
         }
         canvas.width = width;
         canvas.height = height;
@@ -3302,9 +3339,16 @@ async function createWasm() {
       }
     };
   
-  var currentFullscreenStrategy = {
-  };
+  var currentFullscreenStrategy = 0;
   
+  
+  var callCanvasResizedCallback = (strategy) => {
+      if (strategy.canvasResizedCallback) {
+        if (strategy.canvasResizedCallbackTargetThread) __emscripten_run_callback_on_thread(strategy.canvasResizedCallbackTargetThread, strategy.canvasResizedCallback, 37, 0, 0, strategy.canvasResizedCallbackUserData);
+        else
+        getWasmTableEntry(strategy.canvasResizedCallback)(37, 0, strategy.canvasResizedCallbackUserData);
+      }
+    };
   var registerRestoreOldStyle = (canvas) => {
       var canvasSize = getCanvasElementSize(canvas);
       var oldWidth = canvasSize[0];
@@ -3331,9 +3375,6 @@ async function createWasm() {
         if (!getFullscreenElement()) {
           document.removeEventListener('fullscreenchange', restoreOldStyle);
   
-          // As of Safari 13.0.3 on macOS Catalina 10.15.1 still ships with prefixed webkitfullscreenchange. TODO: revisit this check once Safari ships unprefixed version.
-          document.removeEventListener('webkitfullscreenchange', restoreOldStyle);
-  
           setCanvasElementSize(canvas, oldWidth, oldHeight);
   
           canvas.style.width = oldCssWidth;
@@ -3358,16 +3399,10 @@ async function createWasm() {
           canvas.style.imageRendering = oldImageRendering;
           if (canvas.GLctxObject) canvas.GLctxObject.GLctx.viewport(0, 0, oldWidth, oldHeight);
   
-          if (currentFullscreenStrategy.canvasResizedCallback) {
-            if (currentFullscreenStrategy.canvasResizedCallbackTargetThread) __emscripten_run_callback_on_thread(currentFullscreenStrategy.canvasResizedCallbackTargetThread, currentFullscreenStrategy.canvasResizedCallback, 37, 0, currentFullscreenStrategy.canvasResizedCallbackUserData);
-            else
-            getWasmTableEntry(currentFullscreenStrategy.canvasResizedCallback)(37, 0, currentFullscreenStrategy.canvasResizedCallbackUserData);
-          }
+          callCanvasResizedCallback(currentFullscreenStrategy);
         }
       }
       document.addEventListener('fullscreenchange', restoreOldStyle);
-      // As of Safari 13.0.3 on macOS Catalina 10.15.1 still ships with prefixed webkitfullscreenchange. TODO: revisit this check once Safari ships unprefixed version.
-      document.addEventListener('webkitfullscreenchange', restoreOldStyle);
       return restoreOldStyle;
     };
   
@@ -3445,20 +3480,12 @@ async function createWasm() {
   
       if (target.requestFullscreen) {
         target.requestFullscreen();
-      } else if (target.webkitRequestFullscreen) {
-        target.webkitRequestFullscreen(Element.ALLOW_KEYBOARD_INPUT);
       } else {
         return JSEvents.fullscreenEnabled() ? -3 : -1;
       }
   
       currentFullscreenStrategy = strategy;
-  
-      if (strategy.canvasResizedCallback) {
-        if (strategy.canvasResizedCallbackTargetThread) __emscripten_run_callback_on_thread(strategy.canvasResizedCallbackTargetThread, strategy.canvasResizedCallback, 37, 0, strategy.canvasResizedCallbackUserData);
-        else
-        getWasmTableEntry(strategy.canvasResizedCallback)(37, 0, strategy.canvasResizedCallbackUserData);
-      }
-  
+      callCanvasResizedCallback(strategy);
       return 0;
     };
   
@@ -3474,8 +3501,6 @@ async function createWasm() {
       var d = specialHTMLTargets[1];
       if (d.exitFullscreen) {
         d.fullscreenElement && d.exitFullscreen();
-      } else if (d.webkitExitFullscreen) {
-        d.webkitFullscreenElement && d.webkitExitFullscreen();
       } else {
         return -1;
       }
@@ -3541,6 +3566,7 @@ async function createWasm() {
   
   
   
+  
   function _emscripten_get_element_css_size(target, width, height) {
   if (ENVIRONMENT_IS_PTHREAD)
     return proxyToMainThread(8, 0, 1, target, width, height);
@@ -3561,10 +3587,11 @@ async function createWasm() {
   
   
   function getFullscreenElement() {
-      return document.fullscreenElement || document.mozFullScreenElement ||
-             document.webkitFullscreenElement || document.webkitCurrentFullScreenElement ||
-             document.msFullscreenElement;
+      return document.fullscreenElement
+             ;
     }
+  
+  
   var fillFullscreenChangeEventData = (eventStruct) => {
       var fullscreenElement = getFullscreenElement();
       var isFullscreen = !!fullscreenElement;
@@ -3576,11 +3603,11 @@ async function createWasm() {
       // If transitioning to windowed mode, report info about the element that just was fullscreen.
       var reportedElement = isFullscreen ? fullscreenElement : JSEvents.previousFullscreenElement;
       var nodeName = JSEvents.getNodeNameForTarget(reportedElement);
-      var id = reportedElement?.id || '';
+      var id = reportedElement?.id ?? '';
       stringToUTF8(nodeName, eventStruct + 2, 128);
       stringToUTF8(id, eventStruct + 130, 128);
-      HEAP32[(((eventStruct)+(260))>>2)] = reportedElement ? reportedElement.clientWidth : 0;
-      HEAP32[(((eventStruct)+(264))>>2)] = reportedElement ? reportedElement.clientHeight : 0;
+      HEAP32[(((eventStruct)+(260))>>2)] = reportedElement?.clientWidth ?? 0;
+      HEAP32[(((eventStruct)+(264))>>2)] = reportedElement?.clientHeight ?? 0;
       HEAP32[(((eventStruct)+(268))>>2)] = screen.width;
       HEAP32[(((eventStruct)+(272))>>2)] = screen.height;
       if (isFullscreen) {
@@ -3601,26 +3628,17 @@ async function createWasm() {
   
 
   
+  
+  
+  
   var fillGamepadEventData = (eventStruct, e) => {
       HEAPF64[((eventStruct)>>3)] = e.timestamp;
       for (var i = 0; i < e.axes.length; ++i) {
         HEAPF64[(((eventStruct+i*8)+(16))>>3)] = e.axes[i];
       }
       for (var i = 0; i < e.buttons.length; ++i) {
-        if (typeof e.buttons[i] == 'object') {
-          HEAPF64[(((eventStruct+i*8)+(528))>>3)] = e.buttons[i].value;
-        } else {
-          HEAPF64[(((eventStruct+i*8)+(528))>>3)] = e.buttons[i];
-        }
-      }
-      for (var i = 0; i < e.buttons.length; ++i) {
-        if (typeof e.buttons[i] == 'object') {
-          HEAP8[(eventStruct+i)+(1040)] = e.buttons[i].pressed;
-        } else {
-          // Assigning a boolean to HEAP32, that's ok, but Closure would like to warn about it:
-          /** @suppress {checkTypes} */
-          HEAP8[(eventStruct+i)+(1040)] = e.buttons[i] == 1;
-        }
+        HEAP8[(eventStruct+i)+(1040)] = e.buttons[i].pressed;
+        HEAPF64[(((eventStruct+i*8)+(528))>>3)] = e.buttons[i].value;
       }
       HEAP8[(eventStruct)+(1104)] = e.connected;
       HEAP32[(((eventStruct)+(1108))>>2)] = e.index;
@@ -3635,7 +3653,7 @@ async function createWasm() {
   if (ENVIRONMENT_IS_PTHREAD)
     return proxyToMainThread(10, 0, 1, index, gamepadState);
   
-      assert(JSEvents.lastGamepadState, 'emscripten_get_gamepad_status() can only be called after having first called emscripten_sample_gamepad_data() and that function has returned EMSCRIPTEN_RESULT_SUCCESS!');
+      assert(JSEvents.lastGamepadState, 'emscripten_get_gamepad_status() called before emscripten_sample_gamepad_data()');
       // INVALID_PARAM is returned on a Gamepad index that never was there.
       if (index < 0 || index >= JSEvents.lastGamepadState.length) return -5;
   
@@ -3682,29 +3700,30 @@ async function createWasm() {
       } else {
         assert(mode == 2);
         if (!MainLoop.setImmediate) {
-          if (globalThis.setImmediate) {
-            MainLoop.setImmediate = setImmediate;
+          if (globalThis.scheduler) {
+            // Some modern browsers implement scheduler.postTask, but not all.
+            MainLoop.setImmediate = scheduler.postTask.bind(scheduler);
           } else {
             // Emulate setImmediate. (note: not a complete polyfill, we don't emulate clearImmediate() to keep code size to minimum, since not needed)
             var setImmediates = [];
             var emscriptenMainLoopMessageId = 'setimmediate';
             /** @param {Event} event */
             var MainLoop_setImmediate_messageHandler = (event) => {
-              // When called in current thread or Worker, the main loop ID is structured slightly different to accommodate for --proxy-to-worker runtime listening to Worker events,
-              // so check for both cases.
-              if (event.data === emscriptenMainLoopMessageId || event.data.target === emscriptenMainLoopMessageId) {
+              if (event.data === emscriptenMainLoopMessageId) {
                 event.stopPropagation();
                 setImmediates.shift()();
               }
             };
-            addEventListener("message", MainLoop_setImmediate_messageHandler, true);
+            addEventListener('message', MainLoop_setImmediate_messageHandler, true);
             MainLoop.setImmediate = /** @type{function(function(): ?, ...?): number} */((func) => {
               setImmediates.push(func);
               if (ENVIRONMENT_IS_WORKER) {
-                Module['setImmediates'] ??= [];
-                Module['setImmediates'].push(func);
-                postMessage({target: emscriptenMainLoopMessageId}); // In --proxy-to-worker, route the message via proxyClient.js
-              } else postMessage(emscriptenMainLoopMessageId, "*"); // On the main thread, can just send the message to itself.
+                // The postMessge API in a Worker, sends message to the main
+                // thread and does not support the `targetOrigin` (*) argument.
+                postMessage(emscriptenMainLoopMessageId);
+              } else {
+                postMessage(emscriptenMainLoopMessageId, '*');
+              }
             });
           }
         }
@@ -3727,7 +3746,7 @@ async function createWasm() {
    * @param {boolean=} noSetTiming
    */
   var setMainLoop = (iterFunc, fps, simulateInfiniteLoop, arg, noSetTiming) => {
-      assert(!MainLoop.func, 'emscripten_set_main_loop: there can only be one main loop function at once: call emscripten_cancel_main_loop to cancel the previous one before setting a new one with different parameters.');
+      assert(!MainLoop.func, 'emscripten_set_main_loop: there can only be one main loop function at once')
       MainLoop.func = iterFunc;
       MainLoop.arg = arg;
   
@@ -3859,8 +3878,6 @@ async function createWasm() {
         }
       },
   init() {
-        Module['preMainLoop'] && MainLoop.preMainLoop.push(Module['preMainLoop']);
-        Module['postMainLoop'] && MainLoop.postMainLoop.push(Module['postMainLoop']);
       },
   runIter(func) {
         if (ABORT) return;
@@ -3879,7 +3896,7 @@ async function createWasm() {
   fakeRequestAnimationFrame(func) {
         // try to keep 60fps between calls to here
         var now = Date.now();
-        if (MainLoop.nextRAF === 0) {
+        if (!MainLoop.nextRAF) {
           MainLoop.nextRAF = now + 1000/60;
         } else {
           while (now + 2 >= MainLoop.nextRAF) { // fudge a little, to avoid timer jitter causing us to do lots of delay:0
@@ -3897,6 +3914,7 @@ async function createWasm() {
         }
       },
   };
+  
   var _emscripten_get_main_loop_timing = (mode, value) => {
       if (mode) HEAP32[((mode)>>2)] = MainLoop.timingMode;
       if (value) HEAP32[((value)>>2)] = MainLoop.timingValue;
@@ -3909,7 +3927,7 @@ async function createWasm() {
   if (ENVIRONMENT_IS_PTHREAD)
     return proxyToMainThread(11, 0, 1);
   
-      assert(JSEvents.lastGamepadState, 'emscripten_get_num_gamepads() can only be called after having first called emscripten_sample_gamepad_data() and that function has returned EMSCRIPTEN_RESULT_SUCCESS!');
+      assert(JSEvents.lastGamepadState, 'emscripten_get_num_gamepads() called before emscripten_sample_gamepad_data()');
       // N.B. Do not call emscripten_get_num_gamepads() unless having first called emscripten_sample_gamepad_data(), and that has returned EMSCRIPTEN_RESULT_SUCCESS.
       // Otherwise the following line will throw an exception.
       return JSEvents.lastGamepadState.length;
@@ -3933,12 +3951,13 @@ async function createWasm() {
   
   var preloadPlugins = [];
   
+  
+  
   var Browser = {
   useWebGL:false,
   isFullscreen:false,
   pointerLock:false,
   moduleContextCreatedCallbacks:[],
-  workers:[],
   preloadedImages:{
   },
   preloadedAudios:{
@@ -4005,7 +4024,7 @@ async function createWasm() {
             var b = new Blob([byteArray], { type: Browser.getMimetype(name) });
             var url = URL.createObjectURL(b); // XXX we never revoke this!
             var audio = new Audio();
-            audio.addEventListener('canplaythrough', () => finish(audio), false); // use addEventListener due to chromium bug 124926
+            audio.addEventListener('canplaythrough', () => finish(audio)); // use addEventListener due to chromium bug 124926
             audio.onerror = (event) => {
               if (done) return;
               err(`warning: browser could not fully decode audio ${name}, trying slower base64 approach`);
@@ -4015,8 +4034,8 @@ async function createWasm() {
                 var ret = '';
                 var leftchar = 0;
                 var leftbits = 0;
-                for (var i = 0; i < data.length; i++) {
-                  leftchar = (leftchar << 8) | data[i];
+                for (var byte of data) {
+                  leftchar = (leftchar << 8) | byte;
                   leftbits += 8;
                   while (leftbits >= 6) {
                     var curr = (leftchar >> (leftbits-6)) & 0x3f;
@@ -4056,15 +4075,15 @@ async function createWasm() {
           // forced aspect ratio can be enabled by defining 'forcedAspectRatio' on Module
           // Module['forcedAspectRatio'] = 4 / 3;
   
-          document.addEventListener('pointerlockchange', pointerLockChange, false);
+          document.addEventListener('pointerlockchange', pointerLockChange);
   
           if (Module['elementPointerLock']) {
-            canvas.addEventListener("click", (ev) => {
+            canvas.addEventListener('click', (ev) => {
               if (!Browser.pointerLock && Browser.getCanvas().requestPointerLock) {
                 Browser.getCanvas().requestPointerLock();
                 ev.preventDefault();
               }
-            }, false);
+            });
           }
         }
       },
@@ -4145,50 +4164,30 @@ async function createWasm() {
               Browser.updateCanvasDimensions(canvas);
             }
           }
-          Module['onFullScreen']?.(Browser.isFullscreen);
-          Module['onFullscreen']?.(Browser.isFullscreen);
         }
   
         if (!Browser.fullscreenHandlersInstalled) {
           Browser.fullscreenHandlersInstalled = true;
-          document.addEventListener('fullscreenchange', fullscreenChange, false);
-          document.addEventListener('mozfullscreenchange', fullscreenChange, false);
-          document.addEventListener('webkitfullscreenchange', fullscreenChange, false);
-          document.addEventListener('MSFullscreenChange', fullscreenChange, false);
+          document.addEventListener('fullscreenchange', fullscreenChange);
         }
   
         // create a new parent to ensure the canvas has no siblings. this allows browsers to optimize full screen performance when its parent is the full screen root
-        var canvasContainer = document.createElement("div");
+        var canvasContainer = document.createElement('div');
         canvas.parentNode.insertBefore(canvasContainer, canvas);
         canvasContainer.appendChild(canvas);
   
         // use parent of canvas as full screen root to allow aspect ratio correction (Firefox stretches the root to screen size)
-        canvasContainer.requestFullscreen = canvasContainer['requestFullscreen'] ||
-                                            canvasContainer['mozRequestFullScreen'] ||
-                                            canvasContainer['msRequestFullscreen'] ||
-                                           (canvasContainer['webkitRequestFullscreen'] ? () => canvasContainer['webkitRequestFullscreen'](Element['ALLOW_KEYBOARD_INPUT']) : null) ||
-                                           (canvasContainer['webkitRequestFullScreen'] ? () => canvasContainer['webkitRequestFullScreen'](Element['ALLOW_KEYBOARD_INPUT']) : null);
-  
         canvasContainer.requestFullscreen();
-      },
-  requestFullScreen() {
-        abort('Module.requestFullScreen has been replaced by Module.requestFullscreen (without a capital S)');
       },
   exitFullscreen() {
         // This is workaround for chrome. Trying to exit from fullscreen
-        // not in fullscreen state will cause "TypeError: Document not active"
+        // not in fullscreen state will cause 'TypeError: Document not active'
         // in chrome. See https://github.com/emscripten-core/emscripten/pull/8236
         if (!Browser.isFullscreen) {
           return false;
         }
   
-        var CFS = document['exitFullscreen'] ||
-                  document['cancelFullScreen'] ||
-                  document['mozCancelFullScreen'] ||
-                  document['msExitFullscreen'] ||
-                  document['webkitCancelFullScreen'] ||
-            (() => {});
-        CFS.apply(document, []);
+        document.exitFullscreen();
         return true;
       },
   safeSetTimeout(func, timeout) {
@@ -4209,21 +4208,7 @@ async function createWasm() {
         }[name.slice(name.lastIndexOf('.')+1)];
       },
   getUserMedia(func) {
-        window.getUserMedia ||= navigator['getUserMedia'] ||
-                                navigator['mozGetUserMedia'];
-        window.getUserMedia(func);
-      },
-  getMovementX(event) {
-        return event['movementX'] ||
-               event['mozMovementX'] ||
-               event['webkitMovementX'] ||
-               0;
-      },
-  getMovementY(event) {
-        return event['movementY'] ||
-               event['mozMovementY'] ||
-               event['webkitMovementY'] ||
-               0;
+        return navigator.mediaDevices.getUserMedia(func);
       },
   getMouseWheelDelta(event) {
         var delta = 0;
@@ -4274,16 +4259,8 @@ async function createWasm() {
         var canvas = Browser.getCanvas();
         var rect = canvas.getBoundingClientRect();
   
-        // Neither .scrollX or .pageXOffset are defined in a spec, but
-        // we prefer .scrollX because it is currently in a spec draft.
-        // (see: http://www.w3.org/TR/2013/WD-cssom-view-20131217/)
-        var scrollX = ((typeof window.scrollX != 'undefined') ? window.scrollX : window.pageXOffset);
-        var scrollY = ((typeof window.scrollY != 'undefined') ? window.scrollY : window.pageYOffset);
-        // If this assert lands, it's likely because the browser doesn't support scrollX or pageXOffset
-        // and we have no viable fallback.
-        assert((typeof scrollX != 'undefined') && (typeof scrollY != 'undefined'), 'Unable to retrieve scroll position, mouse positions likely broken.');
-        var adjustedX = pageX - (scrollX + rect.left);
-        var adjustedY = pageY - (scrollY + rect.top);
+        var adjustedX = pageX - (window.scrollX + rect.left);
+        var adjustedY = pageY - (window.scrollY + rect.top);
   
         // the canvas might be CSS-scaled compared to its backbuffer;
         // SDL-using content will want mouse coordinates in terms
@@ -4304,14 +4281,8 @@ async function createWasm() {
         if (Browser.pointerLock) {
           // When the pointer is locked, calculate the coordinates
           // based on the movement of the mouse.
-          // Workaround for Firefox bug 764498
-          if (event.type != 'mousemove' &&
-              ('mozMovementX' in event)) {
-            Browser.mouseMovementX = Browser.mouseMovementY = 0;
-          } else {
-            Browser.mouseMovementX = Browser.getMovementX(event);
-            Browser.mouseMovementY = Browser.getMovementY(event);
-          }
+          Browser.mouseMovementX = event.movementX;
+          Browser.mouseMovementY = event.movementY;
   
           // add the mouse delta to the current absolute mouse position
           Browser.mouseX += Browser.mouseMovementX;
@@ -4320,7 +4291,7 @@ async function createWasm() {
           if (event.type === 'touchstart' || event.type === 'touchend' || event.type === 'touchmove') {
             var touch = event.touch;
             if (touch === undefined) {
-              return; // the "touch" property is only defined in SDL
+              return; // the 'touch' property is only defined in SDL
   
             }
             var coords = Browser.calculateMouseCoords(touch.pageX, touch.pageY);
@@ -4354,7 +4325,7 @@ async function createWasm() {
   windowedHeight:0,
   setFullscreenCanvasSize() {
         // check if SDL is available
-        if (typeof SDL != "undefined") {
+        if (typeof SDL != 'undefined') {
           var flags = HEAPU32[((SDL.screen)>>2)];
           flags = flags | 0x00800000; // set SDL_FULLSCREEN flag
           HEAP32[((SDL.screen)>>2)] = flags;
@@ -4364,7 +4335,7 @@ async function createWasm() {
       },
   setWindowedCanvasSize() {
         // check if SDL is available
-        if (typeof SDL != "undefined") {
+        if (typeof SDL != 'undefined') {
           var flags = HEAPU32[((SDL.screen)>>2)];
           flags = flags & ~0x00800000; // clear SDL_FULLSCREEN flag
           HEAP32[((SDL.screen)>>2)] = flags;
@@ -4382,13 +4353,6 @@ async function createWasm() {
         }
         var w = wNative;
         var h = hNative;
-        if (Module['forcedAspectRatio'] > 0) {
-          if (w/h < Module['forcedAspectRatio']) {
-            w = Math.round(h * Module['forcedAspectRatio']);
-          } else {
-            h = Math.round(w / Module['forcedAspectRatio']);
-          }
-        }
         if ((getFullscreenElement() === canvas.parentNode) && (typeof screen != 'undefined')) {
            var factor = Math.min(screen.width / w, screen.height / h);
            w = Math.round(w * factor);
@@ -4398,31 +4362,33 @@ async function createWasm() {
           if (canvas.width  != w) canvas.width  = w;
           if (canvas.height != h) canvas.height = h;
           if (typeof canvas.style != 'undefined') {
-            canvas.style.removeProperty( "width");
-            canvas.style.removeProperty("height");
+            canvas.style.removeProperty( 'width');
+            canvas.style.removeProperty('height');
           }
         } else {
           if (canvas.width  != wNative) canvas.width  = wNative;
           if (canvas.height != hNative) canvas.height = hNative;
           if (typeof canvas.style != 'undefined') {
             if (w != wNative || h != hNative) {
-              canvas.style.setProperty( "width", w + "px", "important");
-              canvas.style.setProperty("height", h + "px", "important");
+              canvas.style.setProperty( 'width', w + 'px', 'important');
+              canvas.style.setProperty('height', h + 'px', 'important');
             } else {
-              canvas.style.removeProperty( "width");
-              canvas.style.removeProperty("height");
+              canvas.style.removeProperty( 'width');
+              canvas.style.removeProperty('height');
             }
           }
         }
       },
   };
+  
+  
   var getPreloadedImageData = (path, w, h) => {
       path = PATH_FS.resolve(path);
   
       var canvas = /** @type {HTMLCanvasElement} */(Browser.preloadedImages[path]);
       if (!canvas) return 0;
   
-      var ctx = canvas.getContext("2d");
+      var ctx = canvas.getContext('2d');
       var image = ctx.getImageData(0, 0, canvas.width, canvas.height);
       var buf = _malloc(canvas.width * canvas.height * 4);
   
@@ -4444,6 +4410,7 @@ async function createWasm() {
   }
   
 
+  
   
   
   function _emscripten_get_screen_size(width, height) {
@@ -4507,6 +4474,7 @@ async function createWasm() {
 
   var _emscripten_glBlendFuncSeparate = (x0, x1, x2, x3) => GLctx.blendFuncSeparate(x0, x1, x2, x3);
 
+  
   var _emscripten_glBufferData = (target, size, data, usage) => {
   
       // N.b. here first form specifies a heap subarray, second form an integer
@@ -4516,9 +4484,12 @@ async function createWasm() {
       GLctx.bufferData(target, data ? HEAPU8.subarray(data, data+size) : size, usage);
     };
 
-  var _emscripten_glBufferSubData = (target, offset, size, data) => {
-      GLctx.bufferSubData(target, offset, HEAPU8.subarray(data, data+size));
+  
+  var webglBufferSubData = (target, offset, size, data, src = HEAPU8) => {
+      GLctx.bufferSubData(target, offset, src.subarray(data, data + size));
     };
+  
+  var _emscripten_glBufferSubData = (target, offset, size, data) => webglBufferSubData(target, offset, size, data);
 
   var _emscripten_glCheckFramebufferStatus = (x0) => GLctx.checkFramebufferStatus(x0);
 
@@ -4542,17 +4513,19 @@ async function createWasm() {
       GLctx.compileShader(GL.shaders[shader]);
     };
 
+  
   var _emscripten_glCompressedTexImage2D = (target, level, internalFormat, width, height, border, imageSize, data) => {
       // `data` may be null here, which means "allocate uninitialized space but
       // don't upload" in GLES parlance, but `compressedTexImage2D` requires the
       // final data parameter, so we simply pass a heap view starting at zero
       // effectively uploading whatever happens to be near address zero.  See
       // https://github.com/emscripten-core/emscripten/issues/19300.
-      GLctx.compressedTexImage2D(target, level, internalFormat, width, height, border, HEAPU8.subarray((data), data+imageSize));
+      GLctx.compressedTexImage2D(target, level, internalFormat, width, height, border, HEAPU8.subarray(data, data + imageSize));
     };
 
+  
   var _emscripten_glCompressedTexSubImage2D = (target, level, xoffset, yoffset, width, height, format, imageSize, data) => {
-      GLctx.compressedTexSubImage2D(target, level, xoffset, yoffset, width, height, format, HEAPU8.subarray((data), data+imageSize));
+      GLctx.compressedTexSubImage2D(target, level, xoffset, yoffset, width, height, format, HEAPU8.subarray(data, data + imageSize));
     };
 
   var _emscripten_glCopyTexImage2D = (x0, x1, x2, x3, x4, x5, x6, x7) => GLctx.copyTexImage2D(x0, x1, x2, x3, x4, x5, x6, x7);
@@ -4581,6 +4554,7 @@ async function createWasm() {
 
   var _emscripten_glCullFace = (x0) => GLctx.cullFace(x0);
 
+  
   var _emscripten_glDeleteBuffers = (n, buffers) => {
       for (var i = 0; i < n; i++) {
         var id = HEAP32[(((buffers)+(i*4))>>2)];
@@ -4597,6 +4571,7 @@ async function createWasm() {
       }
     };
 
+  
   var _emscripten_glDeleteFramebuffers = (n, framebuffers) => {
       for (var i = 0; i < n; ++i) {
         var id = HEAP32[(((framebuffers)+(i*4))>>2)];
@@ -4622,6 +4597,7 @@ async function createWasm() {
       GL.programs[id] = null;
     };
 
+  
   var _emscripten_glDeleteQueriesEXT = (n, ids) => {
       for (var i = 0; i < n; i++) {
         var id = HEAP32[(((ids)+(i*4))>>2)];
@@ -4632,6 +4608,7 @@ async function createWasm() {
       }
     };
 
+  
   var _emscripten_glDeleteRenderbuffers = (n, renderbuffers) => {
       for (var i = 0; i < n; i++) {
         var id = HEAP32[(((renderbuffers)+(i*4))>>2)];
@@ -4656,6 +4633,7 @@ async function createWasm() {
       GL.shaders[id] = null;
     };
 
+  
   var _emscripten_glDeleteTextures = (n, textures) => {
       for (var i = 0; i < n; i++) {
         var id = HEAP32[(((textures)+(i*4))>>2)];
@@ -4669,6 +4647,7 @@ async function createWasm() {
       }
     };
 
+  
   
   var _emscripten_glDeleteVertexArrays = (n, vaos) => {
       for (var i = 0; i < n; i++) {
@@ -4714,6 +4693,7 @@ async function createWasm() {
   
   var tempFixedLengthArray = [];
   
+  
   var _emscripten_glDrawBuffers = (n, bufs) => {
   
       var bufArray = tempFixedLengthArray[n];
@@ -4726,6 +4706,7 @@ async function createWasm() {
   var _glDrawBuffers = _emscripten_glDrawBuffers;
   var _emscripten_glDrawBuffersWEBGL = _glDrawBuffers;
 
+  
   var _emscripten_glDrawElements = (mode, count, type, indices) => {
   
       GLctx.drawElements(mode, count, type, indices);
@@ -4775,6 +4756,7 @@ async function createWasm() {
         );
     };
 
+  
   var _emscripten_glGenQueriesEXT = (n, ids) => {
       for (var i = 0; i < n; i++) {
         var query = GLctx.disjointTimerQueryExt['createQueryEXT']();
@@ -4811,6 +4793,7 @@ async function createWasm() {
   var _emscripten_glGenerateMipmap = (x0) => GLctx.generateMipmap(x0);
 
   
+  
   var __glGetActiveAttribOrUniform = (funcName, program, index, bufSize, length, size, type, name) => {
       program = GL.programs[program];
       var info = GLctx[funcName](program, index);
@@ -4830,6 +4813,7 @@ async function createWasm() {
   var _emscripten_glGetActiveUniform = (program, index, bufSize, length, size, type, name) =>
       __glGetActiveAttribOrUniform('getActiveUniform', program, index, bufSize, length, size, type, name);
 
+  
   var _emscripten_glGetAttachedShaders = (program, maxCount, count, shaders) => {
       var result = GLctx.getAttachedShaders(GL.programs[program]);
       var len = result.length;
@@ -4847,6 +4831,7 @@ async function createWasm() {
   var _emscripten_glGetAttribLocation = (program, name) =>
       GLctx.getAttribLocation(GL.programs[program], UTF8ToString(name));
 
+  
   var readI53FromI64 = (ptr) => {
       return HEAPU32[((ptr)>>2)] + HEAP32[(((ptr)+(4))>>2)] * 4294967296;
     };
@@ -4854,6 +4839,7 @@ async function createWasm() {
   var readI53FromU64 = (ptr) => {
       return HEAPU32[((ptr)>>2)] + HEAPU32[(((ptr)+(4))>>2)] * 4294967296;
     };
+  
   var writeI53ToI64 = (ptr, num) => {
       HEAPU32[((ptr)>>2)] = num;
       var lower = HEAPU32[((ptr)>>2)];
@@ -4863,6 +4849,11 @@ async function createWasm() {
       if (deserialized != num) warnOnce(`writeI53ToI64() out of range: serialized JS Number ${num} to Wasm heap as bytes lo=${ptrToString(HEAPU32[offset])}, hi=${ptrToString(HEAPU32[offset+1])}, which deserializes back to ${deserialized} instead!`);
     };
   
+  
+  
+  
+  /** @type {!Float32Array} */
+  var HEAPF32;
   var emscriptenWebGLGet = (name_, p, type) => {
       // Guard against user passing a null pointer.
       // Note that GLES2 spec does not say anything about how passing a null
@@ -4902,16 +4893,16 @@ async function createWasm() {
       if (ret === undefined) {
         var result = GLctx.getParameter(name_);
         switch (typeof result) {
-          case "number":
+          case 'number':
             ret = result;
             break;
-          case "boolean":
+          case 'boolean':
             ret = result ? 1 : 0;
             break;
-          case "string":
+          case 'string':
             GL.recordError(0x500); // GL_INVALID_ENUM
             return;
-          case "object":
+          case 'object':
             if (result === null) {
               // null is a valid result for some (e.g., which buffer is bound -
               // perhaps nothing is bound), but otherwise can mean an invalid
@@ -4972,6 +4963,7 @@ async function createWasm() {
   
   var _emscripten_glGetBooleanv = (name_, p) => emscriptenWebGLGet(name_, p, 4);
 
+  
   var _emscripten_glGetBufferParameteriv = (target, value, data) => {
       if (!data) {
         // GLES2 specification does not specify how to behave if data is a null
@@ -4992,6 +4984,7 @@ async function createWasm() {
   
   var _emscripten_glGetFloatv = (name_, p) => emscriptenWebGLGet(name_, p, 2);
 
+  
   var _emscripten_glGetFramebufferAttachmentParameteriv = (target, attachment, pname, params) => {
       var result = GLctx.getFramebufferAttachmentParameter(target, attachment, pname);
       if (result instanceof WebGLRenderbuffer ||
@@ -5004,6 +4997,7 @@ async function createWasm() {
   
   var _emscripten_glGetIntegerv = (name_, p) => emscriptenWebGLGet(name_, p, 0);
 
+  
   var _emscripten_glGetProgramInfoLog = (program, maxLength, length, infoLog) => {
       var log = GLctx.getProgramInfoLog(GL.programs[program]);
       if (log === null) log = '(unknown error)';
@@ -5011,6 +5005,7 @@ async function createWasm() {
       if (length) HEAP32[((length)>>2)] = numBytesWrittenExclNull;
     };
 
+  
   var _emscripten_glGetProgramiv = (program, pname, p) => {
       if (!p) {
         // GLES2 specification does not specify how to behave if p is a null
@@ -5082,6 +5077,7 @@ async function createWasm() {
       writeI53ToI64(params, ret);
     };
 
+  
   var _emscripten_glGetQueryObjectivEXT = (id, pname, params) => {
       if (!params) {
         // GLES2 specification does not specify how to behave if params is a null pointer. Since calling this function does not make sense
@@ -5108,6 +5104,7 @@ async function createWasm() {
   var _glGetQueryObjectivEXT = _emscripten_glGetQueryObjectivEXT;
   var _emscripten_glGetQueryObjectuivEXT = _glGetQueryObjectivEXT;
 
+  
   var _emscripten_glGetQueryivEXT = (target, pname, params) => {
       if (!params) {
         // GLES2 specification does not specify how to behave if params is a null pointer. Since calling this function does not make sense
@@ -5118,6 +5115,7 @@ async function createWasm() {
       HEAP32[((params)>>2)] = GLctx.disjointTimerQueryExt['getQueryEXT'](target, pname);
     };
 
+  
   var _emscripten_glGetRenderbufferParameteriv = (target, pname, params) => {
       if (!params) {
         // GLES2 specification does not specify how to behave if params is a null pointer. Since calling this function does not make sense
@@ -5129,6 +5127,7 @@ async function createWasm() {
     };
 
   
+  
   var _emscripten_glGetShaderInfoLog = (shader, maxLength, length, infoLog) => {
       var log = GLctx.getShaderInfoLog(GL.shaders[shader]);
       if (log === null) log = '(unknown error)';
@@ -5136,6 +5135,7 @@ async function createWasm() {
       if (length) HEAP32[((length)>>2)] = numBytesWrittenExclNull;
     };
 
+  
   var _emscripten_glGetShaderPrecisionFormat = (shaderType, precisionType, range, precision) => {
       var result = GLctx.getShaderPrecisionFormat(shaderType, precisionType);
       HEAP32[((range)>>2)] = result.rangeMin;
@@ -5143,6 +5143,7 @@ async function createWasm() {
       HEAP32[((precision)>>2)] = result.precision;
     };
 
+  
   var _emscripten_glGetShaderSource = (shader, bufSize, length, source) => {
       var result = GLctx.getShaderSource(GL.shaders[shader]);
       if (!result) return; // If an error occurs, nothing will be written to length or source.
@@ -5150,6 +5151,7 @@ async function createWasm() {
       if (length) HEAP32[((length)>>2)] = numBytesWrittenExclNull;
     };
 
+  
   var _emscripten_glGetShaderiv = (shader, pname, p) => {
       if (!p) {
         // GLES2 specification does not specify how to behave if p is a null
@@ -5182,7 +5184,7 @@ async function createWasm() {
   
   var webglGetExtensions = () => {
       var exts = getEmscriptenSupportedExtensions(GLctx);
-      exts = exts.concat(exts.map((e) => "GL_" + e));
+      exts = exts.concat(exts.map((e) => 'GL_' + e));
       return exts;
     };
   
@@ -5230,6 +5232,7 @@ async function createWasm() {
       return ret;
     };
 
+  
   var _emscripten_glGetTexParameterfv = (target, pname, params) => {
       if (!params) {
         // GLES2 specification does not specify how to behave if params is a null
@@ -5241,6 +5244,7 @@ async function createWasm() {
       HEAPF32[((params)>>2)] = GLctx.getTexParameter(target, pname);
     };
 
+  
   var _emscripten_glGetTexParameteriv = (target, pname, params) => {
       if (!params) {
         // GLES2 specification does not specify how to behave if params is a null
@@ -5350,17 +5354,17 @@ async function createWasm() {
       return -1;
     };
 
-  var webglGetUniformLocation = (location) => {
-      var p = GLctx.currentProgram;
   
-      if (p) {
-        var webglLoc = p.uniformLocsById[location];
-        // p.uniformLocsById[location] stores either an integer, or a
+  var webglGetProgramUniformLocation = (program, location) => {
+  
+      if (program) {
+        var webglLoc = program.uniformLocsById[location];
+        // program.uniformLocsById[location] stores either an integer, or a
         // WebGLUniformLocation.
         // If an integer, we have not yet bound the location, so do it now. The
         // integer value specifies the array index we should bind to.
         if (typeof webglLoc == 'number') {
-          p.uniformLocsById[location] = webglLoc = GLctx.getUniformLocation(p, p.uniformArrayNamesById[location] + (webglLoc > 0 ? `[${webglLoc}]` : ''));
+          program.uniformLocsById[location] = webglLoc = GLctx.getUniformLocation(program, program.uniformArrayNamesById[location] + (webglLoc > 0 ? `[${webglLoc}]` : ''));
         }
         // Else an already cached WebGLUniformLocation, return it.
         return webglLoc;
@@ -5368,6 +5372,8 @@ async function createWasm() {
         GL.recordError(0x502/*GL_INVALID_OPERATION*/);
       }
     };
+  
+  
   
   
   /** @suppress{checkTypes} */
@@ -5381,7 +5387,7 @@ async function createWasm() {
       }
       program = GL.programs[program];
       webglPrepareUniformLocationsBeforeFirstUse(program);
-      var data = GLctx.getUniform(program, webglGetUniformLocation(location));
+      var data = GLctx.getUniform(program, webglGetProgramUniformLocation(program, location));
       if (typeof data == 'number' || typeof data == 'boolean') {
         switch (type) {
           case 0: HEAP32[((params)>>2)] = data; break;
@@ -5406,6 +5412,7 @@ async function createWasm() {
       emscriptenWebGLGetUniform(program, location, params, 0);
     };
 
+  
   var _emscripten_glGetVertexAttribPointerv = (index, pname, pointer) => {
       if (!pointer) {
         // GLES2 specification does not specify how to behave if pointer is a null
@@ -5417,6 +5424,8 @@ async function createWasm() {
       HEAP32[((pointer)>>2)] = GLctx.getVertexAttribOffset(index, pname);
     };
 
+  
+  
   /** @suppress{checkTypes} */
   var emscriptenWebGLGetVertexAttrib = (index, pname, params, type) => {
       if (!params) {
@@ -5578,6 +5587,13 @@ async function createWasm() {
       return colorChannels[format - 0x1902]||1;
     };
   
+  
+  
+  /** @type {!Uint16Array} */
+  var HEAPU16;
+  
+  
+  
   var heapObjectForWebGLType = (type) => {
       // Micro-optimization for size: Subtract lowest GL enum number (0x1400/* GL_BYTE */) from type to compare
       // smaller values for the heap, for shorter generated code size.
@@ -5602,7 +5618,7 @@ async function createWasm() {
   var toTypedArrayIndex = (pointer, heap) =>
       pointer >>> (31 - Math.clz32(heap.BYTES_PER_ELEMENT));
   
-  var emscriptenWebGLGetTexPixelData = (type, format, width, height, pixels, internalFormat) => {
+  var emscriptenWebGLGetTexPixelData = (type, format, width, height, pixels) => {
       var heap = heapObjectForWebGLType(type);
       var sizePerPixel = colorChannelsInGlTextureFormat(format) * heap.BYTES_PER_ELEMENT;
       var bytes = computeUnpackAlignedImageSize(width, height, sizePerPixel);
@@ -5610,7 +5626,7 @@ async function createWasm() {
     };
   
   var _emscripten_glReadPixels = (x, y, width, height, format, type, pixels) => {
-      var pixelData = emscriptenWebGLGetTexPixelData(type, format, width, height, pixels, format);
+      var pixelData = emscriptenWebGLGetTexPixelData(type, format, width, height, pixels);
       if (!pixelData) {
         GL.recordError(0x500/*GL_INVALID_ENUM*/);
         return;
@@ -5654,12 +5670,13 @@ async function createWasm() {
 
   
   var _emscripten_glTexImage2D = (target, level, internalFormat, width, height, border, format, type, pixels) => {
-      var pixelData = pixels ? emscriptenWebGLGetTexPixelData(type, format, width, height, pixels, internalFormat) : null;
+      var pixelData = pixels ? emscriptenWebGLGetTexPixelData(type, format, width, height, pixels) : null;
       GLctx.texImage2D(target, level, internalFormat, width, height, border, format, type, pixelData);
     };
 
   var _emscripten_glTexParameterf = (x0, x1, x2) => GLctx.texParameterf(x0, x1, x2);
 
+  
   var _emscripten_glTexParameterfv = (target, pname, params) => {
       var param = HEAPF32[((params)>>2)];
       GLctx.texParameterf(target, pname, param);
@@ -5667,6 +5684,7 @@ async function createWasm() {
 
   var _emscripten_glTexParameteri = (x0, x1, x2) => GLctx.texParameteri(x0, x1, x2);
 
+  
   var _emscripten_glTexParameteriv = (target, pname, params) => {
       var param = HEAP32[((params)>>2)];
       GLctx.texParameteri(target, pname, param);
@@ -5674,10 +5692,15 @@ async function createWasm() {
 
   
   var _emscripten_glTexSubImage2D = (target, level, xoffset, yoffset, width, height, format, type, pixels) => {
-      var pixelData = pixels ? emscriptenWebGLGetTexPixelData(type, format, width, height, pixels, 0) : null;
+      var pixelData = pixels ? emscriptenWebGLGetTexPixelData(type, format, width, height, pixels) : null;
       GLctx.texSubImage2D(target, level, xoffset, yoffset, width, height, format, type, pixelData);
     };
 
+  
+  var webglGetUniformLocation = (location) => {
+  
+      return webglGetProgramUniformLocation(GLctx.currentProgram, location);
+    };
   
   var _emscripten_glUniform1f = (location, v0) => {
       GLctx.uniform1f(webglGetUniformLocation(location), v0);
@@ -5685,6 +5708,7 @@ async function createWasm() {
 
   
   var miniTempWebGLFloatBuffers = [];
+  
   
   var _emscripten_glUniform1fv = (location, count, value) => {
   
@@ -5709,6 +5733,7 @@ async function createWasm() {
   
   var miniTempWebGLIntBuffers = [];
   
+  
   var _emscripten_glUniform1iv = (location, count, value) => {
   
       if (count <= 288) {
@@ -5729,6 +5754,7 @@ async function createWasm() {
       GLctx.uniform2f(webglGetUniformLocation(location), v0, v1);
     };
 
+  
   
   
   var _emscripten_glUniform2fv = (location, count, value) => {
@@ -5755,6 +5781,7 @@ async function createWasm() {
 
   
   
+  
   var _emscripten_glUniform2iv = (location, count, value) => {
   
       if (count <= 144) {
@@ -5777,6 +5804,7 @@ async function createWasm() {
       GLctx.uniform3f(webglGetUniformLocation(location), v0, v1, v2);
     };
 
+  
   
   
   var _emscripten_glUniform3fv = (location, count, value) => {
@@ -5804,6 +5832,7 @@ async function createWasm() {
 
   
   
+  
   var _emscripten_glUniform3iv = (location, count, value) => {
   
       if (count <= 96) {
@@ -5827,6 +5856,7 @@ async function createWasm() {
       GLctx.uniform4f(webglGetUniformLocation(location), v0, v1, v2, v3);
     };
 
+  
   
   
   var _emscripten_glUniform4fv = (location, count, value) => {
@@ -5859,6 +5889,7 @@ async function createWasm() {
 
   
   
+  
   var _emscripten_glUniform4iv = (location, count, value) => {
   
       if (count <= 72) {
@@ -5880,6 +5911,7 @@ async function createWasm() {
 
   
   
+  
   var _emscripten_glUniformMatrix2fv = (location, count, transpose, value) => {
   
       if (count <= 72) {
@@ -5899,6 +5931,7 @@ async function createWasm() {
       GLctx.uniformMatrix2fv(webglGetUniformLocation(location), !!transpose, view);
     };
 
+  
   
   
   var _emscripten_glUniformMatrix3fv = (location, count, transpose, value) => {
@@ -5925,6 +5958,7 @@ async function createWasm() {
       GLctx.uniformMatrix3fv(webglGetUniformLocation(location), !!transpose, view);
     };
 
+  
   
   
   var _emscripten_glUniformMatrix4fv = (location, count, transpose, value) => {
@@ -5976,6 +6010,7 @@ async function createWasm() {
 
   var _emscripten_glVertexAttrib1f = (x0, x1) => GLctx.vertexAttrib1f(x0, x1);
 
+  
   var _emscripten_glVertexAttrib1fv = (index, v) => {
   
       GLctx.vertexAttrib1f(index, HEAPF32[v>>2]);
@@ -5983,6 +6018,7 @@ async function createWasm() {
 
   var _emscripten_glVertexAttrib2f = (x0, x1, x2) => GLctx.vertexAttrib2f(x0, x1, x2);
 
+  
   var _emscripten_glVertexAttrib2fv = (index, v) => {
   
       GLctx.vertexAttrib2f(index, HEAPF32[v>>2], HEAPF32[v+4>>2]);
@@ -5990,6 +6026,7 @@ async function createWasm() {
 
   var _emscripten_glVertexAttrib3f = (x0, x1, x2, x3) => GLctx.vertexAttrib3f(x0, x1, x2, x3);
 
+  
   var _emscripten_glVertexAttrib3fv = (index, v) => {
   
       GLctx.vertexAttrib3f(index, HEAPF32[v>>2], HEAPF32[v+4>>2], HEAPF32[v+8>>2]);
@@ -5997,6 +6034,7 @@ async function createWasm() {
 
   var _emscripten_glVertexAttrib4f = (x0, x1, x2, x3, x4) => GLctx.vertexAttrib4f(x0, x1, x2, x3, x4);
 
+  
   var _emscripten_glVertexAttrib4fv = (index, v) => {
   
       GLctx.vertexAttrib4f(index, HEAPF32[v>>2], HEAPF32[v+4>>2], HEAPF32[v+8>>2], HEAPF32[v+12>>2]);
@@ -6030,7 +6068,6 @@ async function createWasm() {
       if (!target) return -4;
   
       if (!target.requestFullscreen
-        && !target.webkitRequestFullscreen
         ) {
         return -3;
       }
@@ -6047,6 +6084,7 @@ async function createWasm() {
   
       return JSEvents_requestFullscreen(target, strategy);
     };
+  
   
   
   function _emscripten_request_fullscreen_strategy(target, deferUntilInEventHandler, fullscreenStrategy) {
@@ -6100,6 +6138,7 @@ async function createWasm() {
   var abortOnCannotGrowMemory = (requestedSize) => {
       abort(`Cannot enlarge memory arrays to size ${requestedSize} bytes (OOM). Either (1) compile with -sINITIAL_MEMORY=X with X higher than the current value ${HEAP8.length}, (2) compile with -sALLOW_MEMORY_GROWTH which allows increasing the size at runtime, or (3) if you want malloc to return NULL (0) instead of this abort, compile with -sABORTING_MALLOC=0`);
     };
+  
   var _emscripten_resize_heap = (requestedSize) => {
       var oldSize = HEAPU8.length;
       // With CAN_ADDRESS_2GB or MEMORY64, pointers are already unsigned.
@@ -6165,7 +6204,7 @@ async function createWasm() {
       // beforeunload callback can only be registered on the main browser thread, because the page will go away immediately after returning from the handler,
       // and there is no time to start proxying it anywhere.
       if (targetThread !== 1) return -5;
-      return registerBeforeUnloadEventCallback(2, userData, true, callbackfunc, 28, "beforeunload");
+      return registerBeforeUnloadEventCallback(2, userData, true, callbackfunc, 28, 'beforeunload');
     
   }
   
@@ -6181,7 +6220,7 @@ async function createWasm() {
   
       var focusEventHandlerFunc = (e) => {
         var nodeName = JSEvents.getNodeNameForTarget(e.target);
-        var id = e.target.id ? e.target.id : '';
+        var id = e.target.id ?? '';
   
         var focusEvent = JSEvents.focusEvent;
         stringToUTF8(nodeName, focusEvent + 0, 128);
@@ -6208,33 +6247,31 @@ async function createWasm() {
   function _emscripten_set_blur_callback_on_thread(target, userData, useCapture, callbackfunc, targetThread) {
   if (ENVIRONMENT_IS_PTHREAD)
     return proxyToMainThread(18, 0, 1, target, userData, useCapture, callbackfunc, targetThread);
-  return registerFocusEventCallback(target, userData, useCapture, callbackfunc, 12, "blur", targetThread)
+  return registerFocusEventCallback(target, userData, useCapture, callbackfunc, 12, 'blur', targetThread)
   }
   
 
 
   
+  
   var fillDeviceMotionEventData = (eventStruct, e, target) => {
+      var a = e.acceleration;
+      var ag = e.accelerationIncludingGravity;
+      var rr = e.rotationRate;
       var supportedFields = 0;
-      var a = e['acceleration'];
       supportedFields |= a && 1;
-      var ag = e['accelerationIncludingGravity'];
       supportedFields |= ag && 2;
-      var rr = e['rotationRate'];
       supportedFields |= rr && 4;
-      a = a || {};
-      ag = ag || {};
-      rr = rr || {};
       HEAP32[(((eventStruct)+(72))>>2)] = supportedFields;
-      HEAPF64[((eventStruct)>>3)] = a["x"];
-      HEAPF64[(((eventStruct)+(8))>>3)] = a["y"];
-      HEAPF64[(((eventStruct)+(16))>>3)] = a["z"];
-      HEAPF64[(((eventStruct)+(24))>>3)] = ag["x"];
-      HEAPF64[(((eventStruct)+(32))>>3)] = ag["y"];
-      HEAPF64[(((eventStruct)+(40))>>3)] = ag["z"];
-      HEAPF64[(((eventStruct)+(48))>>3)] = rr["alpha"];
-      HEAPF64[(((eventStruct)+(56))>>3)] = rr["beta"];
-      HEAPF64[(((eventStruct)+(64))>>3)] = rr["gamma"];
+      HEAPF64[((eventStruct)>>3)] = a?.x;
+      HEAPF64[(((eventStruct)+(8))>>3)] = a?.y;
+      HEAPF64[(((eventStruct)+(16))>>3)] = a?.z;
+      HEAPF64[(((eventStruct)+(24))>>3)] = ag?.x;
+      HEAPF64[(((eventStruct)+(32))>>3)] = ag?.y;
+      HEAPF64[(((eventStruct)+(40))>>3)] = ag?.z;
+      HEAPF64[(((eventStruct)+(48))>>3)] = rr?.alpha;
+      HEAPF64[(((eventStruct)+(56))>>3)] = rr?.beta;
+      HEAPF64[(((eventStruct)+(64))>>3)] = rr?.gamma;
     };
   
   
@@ -6269,7 +6306,7 @@ async function createWasm() {
   function _emscripten_set_devicemotion_callback_on_thread(userData, useCapture, callbackfunc, targetThread) {
   if (ENVIRONMENT_IS_PTHREAD)
     return proxyToMainThread(19, 0, 1, userData, useCapture, callbackfunc, targetThread);
-  return registerDeviceMotionEventCallback(2, userData, useCapture, callbackfunc, 17, "devicemotion", targetThread)
+  return registerDeviceMotionEventCallback(2, userData, useCapture, callbackfunc, 17, 'devicemotion', targetThread)
   }
   
 
@@ -6282,8 +6319,8 @@ async function createWasm() {
       target = findEventTarget(target);
       if (!target) return -4;
   
-      target.style.width = width + "px";
-      target.style.height = height + "px";
+      target.style.width = width + 'px';
+      target.style.height = height + 'px';
   
       return 0;
     
@@ -6295,7 +6332,7 @@ async function createWasm() {
   function _emscripten_set_focus_callback_on_thread(target, userData, useCapture, callbackfunc, targetThread) {
   if (ENVIRONMENT_IS_PTHREAD)
     return proxyToMainThread(21, 0, 1, target, userData, useCapture, callbackfunc, targetThread);
-  return registerFocusEventCallback(target, userData, useCapture, callbackfunc, 13, "focus", targetThread)
+  return registerFocusEventCallback(target, userData, useCapture, callbackfunc, 13, 'focus', targetThread)
   }
   
 
@@ -6339,11 +6376,7 @@ async function createWasm() {
       target = findEventTarget(target);
       if (!target) return -4;
   
-      // As of Safari 13.0.3 on macOS Catalina 10.15.1 still ships with prefixed webkitfullscreenchange. TODO: revisit this check once Safari ships unprefixed version.
-      // TODO: When this block is removed, also change test/test_html5_remove_event_listener.c test expectation on emscripten_set_fullscreenchange_callback().
-      registerFullscreenChangeEventCallback(target, userData, useCapture, callbackfunc, 19, "webkitfullscreenchange", targetThread);
-  
-      return registerFullscreenChangeEventCallback(target, userData, useCapture, callbackfunc, 19, "fullscreenchange", targetThread);
+      return registerFullscreenChangeEventCallback(target, userData, useCapture, callbackfunc, 19, 'fullscreenchange', targetThread);
     
   }
   
@@ -6359,7 +6392,7 @@ async function createWasm() {
   
       var gamepadEventHandlerFunc = (e) => {
         var gamepadEvent = JSEvents.gamepadEvent;
-        fillGamepadEventData(gamepadEvent, e["gamepad"]);
+        fillGamepadEventData(gamepadEvent, e['gamepad']);
   
         if (targetThread) __emscripten_run_callback_on_thread(targetThread, callbackfunc, eventTypeId, gamepadEvent, eventSize, userData);
         else
@@ -6386,7 +6419,7 @@ async function createWasm() {
     return proxyToMainThread(23, 0, 1, userData, useCapture, callbackfunc, targetThread);
   
       if (_emscripten_sample_gamepad_data()) return -1;
-      return registerGamepadEventCallback(2, userData, useCapture, callbackfunc, 26, "gamepadconnected", targetThread);
+      return registerGamepadEventCallback(2, userData, useCapture, callbackfunc, 26, 'gamepadconnected', targetThread);
     
   }
   
@@ -6399,11 +6432,14 @@ async function createWasm() {
     return proxyToMainThread(24, 0, 1, userData, useCapture, callbackfunc, targetThread);
   
       if (_emscripten_sample_gamepad_data()) return -1;
-      return registerGamepadEventCallback(2, userData, useCapture, callbackfunc, 27, "gamepaddisconnected", targetThread);
+      return registerGamepadEventCallback(2, userData, useCapture, callbackfunc, 27, 'gamepaddisconnected', targetThread);
     
   }
   
 
+  
+  
+  
   
   
   
@@ -6430,10 +6466,10 @@ async function createWasm() {
         HEAP32[idx + 5] = e.charCode;
         HEAP32[idx + 6] = e.keyCode;
         HEAP32[idx + 7] = e.which;
-        stringToUTF8(e.key || '', keyEventData + 32, 32);
-        stringToUTF8(e.code || '', keyEventData + 64, 32);
-        stringToUTF8(e.char || '', keyEventData + 96, 32);
-        stringToUTF8(e.locale || '', keyEventData + 128, 32);
+        stringToUTF8(e.key ?? '', keyEventData + 32, 32);
+        stringToUTF8(e.code ?? '', keyEventData + 64, 32);
+        stringToUTF8(e.char ?? '', keyEventData + 96, 32);
+        stringToUTF8(e.locale ?? '', keyEventData + 128, 32);
   
         if (targetThread) __emscripten_run_callback_on_thread(targetThread, callbackfunc, eventTypeId, keyEventData, eventSize, userData);
         else
@@ -6456,7 +6492,7 @@ async function createWasm() {
   function _emscripten_set_keydown_callback_on_thread(target, userData, useCapture, callbackfunc, targetThread) {
   if (ENVIRONMENT_IS_PTHREAD)
     return proxyToMainThread(25, 0, 1, target, userData, useCapture, callbackfunc, targetThread);
-  return registerKeyEventCallback(target, userData, useCapture, callbackfunc, 2, "keydown", targetThread)
+  return registerKeyEventCallback(target, userData, useCapture, callbackfunc, 2, 'keydown', targetThread)
   }
   
 
@@ -6465,7 +6501,7 @@ async function createWasm() {
   function _emscripten_set_keypress_callback_on_thread(target, userData, useCapture, callbackfunc, targetThread) {
   if (ENVIRONMENT_IS_PTHREAD)
     return proxyToMainThread(26, 0, 1, target, userData, useCapture, callbackfunc, targetThread);
-  return registerKeyEventCallback(target, userData, useCapture, callbackfunc, 1, "keypress", targetThread)
+  return registerKeyEventCallback(target, userData, useCapture, callbackfunc, 1, 'keypress', targetThread)
   }
   
 
@@ -6474,7 +6510,7 @@ async function createWasm() {
   function _emscripten_set_keyup_callback_on_thread(target, userData, useCapture, callbackfunc, targetThread) {
   if (ENVIRONMENT_IS_PTHREAD)
     return proxyToMainThread(27, 0, 1, target, userData, useCapture, callbackfunc, targetThread);
-  return registerKeyEventCallback(target, userData, useCapture, callbackfunc, 3, "keyup", targetThread)
+  return registerKeyEventCallback(target, userData, useCapture, callbackfunc, 3, 'keyup', targetThread)
   }
   
 
@@ -6486,10 +6522,8 @@ async function createWasm() {
 
 
   
-  var screenOrientation = () => {
-      if (!window.screen) return undefined;
-      return screen.orientation || screen['mozOrientation'] || screen['webkitOrientation'];
-    };
+  var screenOrientation = () => window.screen?.orientation;
+  
   var fillOrientationChangeEventData = (eventStruct) => {
       // OrientationType enum
       var orientationsType1 = ['portrait-primary', 'portrait-secondary', 'landscape-primary', 'landscape-secondary'];
@@ -6499,7 +6533,7 @@ async function createWasm() {
       var orientationIndex = 0;
       var orientationAngle = 0;
       var screenOrientObj  = screenOrientation();
-      if (typeof screenOrientObj === 'object') {
+      if (screenOrientObj) {
         orientationIndex = orientationsType1.indexOf(screenOrientObj.type);
         if (orientationIndex < 0) {
           orientationIndex = orientationsType2.indexOf(screenOrientObj.type);
@@ -6554,6 +6588,8 @@ async function createWasm() {
 
   
   
+  
+  
   var fillPointerlockChangeEventData = (eventStruct) => {
       var pointerLockElement = document.pointerLockElement;
       var isPointerlocked = !!pointerLockElement;
@@ -6561,7 +6597,7 @@ async function createWasm() {
       /** @suppress{checkTypes} */
       HEAP8[eventStruct] = isPointerlocked;
       var nodeName = JSEvents.getNodeNameForTarget(pointerLockElement);
-      var id = pointerLockElement?.id || '';
+      var id = pointerLockElement?.id ?? '';
       stringToUTF8(nodeName, eventStruct + 1, 128);
       stringToUTF8(id, eventStruct + 129, 128);
     };
@@ -6605,11 +6641,12 @@ async function createWasm() {
   
       target = findEventTarget(target);
       if (!target) return -4;
-      return registerPointerlockChangeEventCallback(target, userData, useCapture, callbackfunc, 20, "pointerlockchange", targetThread);
+      return registerPointerlockChangeEventCallback(target, userData, useCapture, callbackfunc, 20, 'pointerlockchange', targetThread);
     
   }
   
 
+  
   
   
   
@@ -6664,13 +6701,14 @@ async function createWasm() {
   function _emscripten_set_resize_callback_on_thread(target, userData, useCapture, callbackfunc, targetThread) {
   if (ENVIRONMENT_IS_PTHREAD)
     return proxyToMainThread(30, 0, 1, target, userData, useCapture, callbackfunc, targetThread);
-  return registerUiEventCallback(target, userData, useCapture, callbackfunc, 10, "resize", targetThread)
+  return registerUiEventCallback(target, userData, useCapture, callbackfunc, 10, 'resize', targetThread)
   }
   
 
   
+  
   var fillVisibilityChangeEventData = (eventStruct) => {
-      var visibilityStates = [ "hidden", "visible", "prerender", "unloaded" ];
+      var visibilityStates = [ 'hidden', 'visible', 'prerender', 'unloaded' ];
       var visibilityState = visibilityStates.indexOf(document.visibilityState);
   
       // Assigning a boolean to HEAP32 with expected type coercion.
@@ -6715,11 +6753,17 @@ async function createWasm() {
     if (!specialHTMLTargets[1]) {
       return -4;
     }
-      return registerVisibilityChangeEventCallback(specialHTMLTargets[1], userData, useCapture, callbackfunc, 21, "visibilitychange", targetThread);
+      return registerVisibilityChangeEventCallback(specialHTMLTargets[1], userData, useCapture, callbackfunc, 21, 'visibilitychange', targetThread);
     
   }
   
 
+  
+  
+  
+  /** @type {!Int16Array} */
+  var HEAP16;
+  
   
   var fillMouseEventData = (eventStruct, e, target) => {
       assert(eventStruct % 4 == 0);
@@ -6735,16 +6779,16 @@ async function createWasm() {
       HEAP8[eventStruct + 27] = e.metaKey;
       HEAP16[idx*2 + 14] = e.button;
       HEAP16[idx*2 + 15] = e.buttons;
-  
-      HEAP32[idx + 8] = e["movementX"];
-  
-      HEAP32[idx + 9] = e["movementY"];
+      HEAP32[idx + 8] = e.movementX;
+      HEAP32[idx + 9] = e.movementY;
   
       // Note: rect contains doubles (truncated to placate SAFE_HEAP, which is the same behaviour when writing to HEAP32 anyway)
       var rect = getBoundingClientRect(target);
       HEAP32[idx + 10] = e.clientX - (rect.left | 0);
       HEAP32[idx + 11] = e.clientY - (rect.top  | 0);
     };
+  
+  
   
   
   var registerWheelEventCallback = (target, userData, useCapture, callbackfunc, eventTypeId, eventTypeString, targetThread) => {
@@ -6787,7 +6831,7 @@ async function createWasm() {
       target = findEventTarget(target);
       if (!target) return -4;
       if (typeof target.onwheel != 'undefined') {
-        return registerWheelEventCallback(target, userData, useCapture, callbackfunc, 9, "wheel", targetThread);
+        return registerWheelEventCallback(target, userData, useCapture, callbackfunc, 9, 'wheel', targetThread);
       } else {
         return -1;
       }
@@ -6828,6 +6872,8 @@ async function createWasm() {
   var webglPowerPreferences = ["default","low-power","high-performance"];
   
   
+  
+  
   var _emscripten_webgl_do_create_context = (target, attributes) => {
       assert(attributes);
       var attr32 = ((attributes)>>2);
@@ -6841,6 +6887,7 @@ async function createWasm() {
         'preserveDrawingBuffer': !!HEAP8[attributes + 5],
         'powerPreference': webglPowerPreferences[powerPreference],
         'failIfMajorPerformanceCaveat': !!HEAP8[attributes + 12],
+        'desynchronized': !!HEAP8[attributes + 33],
         // The following are not predefined WebGL context attributes in the WebGL specification, so the property names can be minified by Closure.
         majorVersion: HEAP32[attr32 + (16>>2)],
         minorVersion: HEAP32[attr32 + (20>>2)],
@@ -6916,11 +6963,10 @@ async function createWasm() {
   var ENV = {
   };
   
-  var getExecutableName = () => thisProgram || './this.program';
+  var getExecutableName = () => thisProgram;
   var getEnvStrings = () => {
       if (!getEnvStrings.strings) {
         // Default values.
-        // Browser language detection #8751
         var lang = (globalThis.navigator?.language ?? 'C').replace('-', '_') + '.UTF-8';
         var env = {
           'USER': 'web_user',
@@ -6950,6 +6996,7 @@ async function createWasm() {
   
   
   
+  
   function _environ_get(__environ, environ_buf) {
   if (ENVIRONMENT_IS_PTHREAD)
     return proxyToMainThread(34, 0, 1, __environ, environ_buf);
@@ -6967,6 +7014,7 @@ async function createWasm() {
   }
   
 
+  
   
   
   
@@ -6992,16 +7040,12 @@ async function createWasm() {
   
       // like with most Web APIs, we can't use Web Crypto API directly on shared memory,
       // so we need to create an intermediate buffer and copy it to the destination
-      return (view) => view.set(crypto.getRandomValues(new Uint8Array(view.byteLength)));
+      return (view) => (view.set(crypto.getRandomValues(new Uint8Array(view.byteLength))), 0);
     };
-  var randomFill = (view) => {
-      // Lazily init on the first invocation.
-      (randomFill = initRandomFill())(view);
-    };
-  var _random_get = (buffer, size) => {
-      randomFill(HEAPU8.subarray(buffer, buffer + size));
-      return 0;
-    };
+  var randomFill = (view) => (randomFill = initRandomFill())(view);
+  
+  var _random_get = (buffer, size) => randomFill(HEAPU8.subarray(buffer, buffer + size));
+
 
 
 
@@ -7132,6 +7176,17 @@ var FS_create = (path, mode = 0o666) => {
     return FS_mknod(path, mode, 0);
   };
 
+var FS_fileDataToTypedArray = (data) => {
+    if (typeof data == 'string') {
+      data = intArrayFromString(data, true);
+    }
+    if (!data.subarray) {
+      data = new Uint8Array(data);
+    }
+    return data;
+  };
+
+
 
 
 
@@ -7139,14 +7194,11 @@ var FS_create = (path, mode = 0o666) => {
 var FS_writeFile = (path, data) => {
     var sp = stackSave();
     var pathBuffer = stringToUTF8OnStack(path);
-    var len = typeof data == 'string' ? lengthBytesUTF8(data) + 1 : data.length;
+    data = FS_fileDataToTypedArray(data);
+    var len = data.length;
     var dataBuffer = _malloc(len);
     assert(dataBuffer);
-    if (typeof data == 'string') {
-      len = stringToUTF8(data, dataBuffer, len);
-    } else {
-      HEAPU8.set(data, dataBuffer);
-    }
+    HEAPU8.set(data, dataBuffer);
     var ret = __wasmfs_write_file(pathBuffer, dataBuffer, len);
     _free(dataBuffer);
     stackRestore(sp);
@@ -7291,6 +7343,7 @@ var FS_getMode = (canRead, canWrite) => {
 
 
 var FS_modeStringToFlags = (str) => {
+    if (typeof str != 'string') return str;
     var flagModes = {
       'r': 0,
       'r+': 2,
@@ -7350,6 +7403,10 @@ var FS_mkdir = (path, mode = 0o777) => FS.handleError(withStackSave(() => {
   
   var wasmFSDeviceStreams = {
   };
+  
+  
+  
+  
   
   var FS = {
   ErrnoError:class extends Error {
@@ -7436,7 +7493,7 @@ var FS_mkdir = (path, mode = 0o777) => FS.handleError(withStackSave(() => {
         withStackSave(() => __wasmfs_rmdir(stringToUTF8OnStack(path)))
       ),
   open:(path, flags, mode = 0o666) => withStackSave(() => {
-        flags = typeof flags == 'string' ? FS_modeStringToFlags(flags) : flags;
+        flags = FS_modeStringToFlags(flags);
         var buffer = stringToUTF8OnStack(path);
         var fd = FS.handleError(__wasmfs_open(buffer, flags, mode));
         return { fd : fd };
@@ -7486,7 +7543,7 @@ var FS_mkdir = (path, mode = 0o777) => FS.handleError(withStackSave(() => {
         return { ptr: buf, allocated: true };
       },
   msync:(stream, bufferPtr, offset, length, mmapFlags) => {
-        assert(offset === 0);
+        assert(!offset);
         // TODO: assert that stream has the fd corresponding to the mapped buffer (bufferPtr).
         return FS.handleError(__wasmfs_msync(bufferPtr, length, mmapFlags));
       },
@@ -7578,7 +7635,7 @@ var FS_mkdir = (path, mode = 0o777) => FS.handleError(withStackSave(() => {
         var state = __wasmfs_readdir_start(pathBuffer);
         if (!state) {
           // TODO: The old FS threw an ErrnoError here.
-          throw new Error("No such directory");
+          throw new Error('No such directory');
         }
         var entry;
         while (entry = __wasmfs_readdir_get(state)) {
@@ -7644,7 +7701,7 @@ var FS_mkdir = (path, mode = 0o777) => FS.handleError(withStackSave(() => {
   createDevice(parent, name, input, output) {
         if (typeof parent != 'string') {
           // The old API allowed parents to be objects, which do not exist in WasmFS.
-          throw new Error("Only string paths are accepted");
+          throw new Error('Only string paths are accepted');
         }
         var path = PATH.join2(parent, name);
         var mode = FS_getMode(!!input, !!output);
@@ -7662,7 +7719,7 @@ var FS_mkdir = (path, mode = 0o777) => FS.handleError(withStackSave(() => {
               } catch (e) {
                 throw new FS.ErrnoError(29);
               }
-              if (result === undefined && bytesRead === 0) {
+              if (result === undefined && !bytesRead) {
                 throw new FS.ErrnoError(6);
               }
               if (result === null || result === undefined) break;
@@ -7692,7 +7749,7 @@ var FS_mkdir = (path, mode = 0o777) => FS.handleError(withStackSave(() => {
   
         var deviceBackend = wasmFSDevices[dev];
         if (!deviceBackend) {
-          throw new Error("Invalid device ID.");
+          throw new Error('Invalid device ID.');
         }
   
         return FS.handleError(withStackSave(() => (
@@ -7710,6 +7767,60 @@ var FS_mkdir = (path, mode = 0o777) => FS.handleError(withStackSave(() => {
         return FS.handleError(__wasmfs_llseek(stream.fd, BigInt(offset), whence));
       },
   };
+
+
+
+  
+  
+  
+  
+  
+  
+  
+    /**
+   * @param {number} ptr
+   * @param {number} value
+   * @param {string} type
+   */
+  function setValue(ptr, value, type = 'i8') {
+    if (type.endsWith('*')) type = '*';
+    switch (type) {
+      case 'i1': HEAP8[ptr] = value; break;
+      case 'i8': HEAP8[ptr] = value; break;
+      case 'i16': HEAP16[((ptr)>>1)] = value; break;
+      case 'i32': HEAP32[((ptr)>>2)] = value; break;
+      case 'i64': HEAP64[((ptr)>>3)] = BigInt(value); break;
+      case 'float': HEAPF32[((ptr)>>2)] = value; break;
+      case 'double': HEAPF64[((ptr)>>3)] = value; break;
+      case '*': HEAPU32[((ptr)>>2)] = value; break;
+      default: abort(`invalid type for setValue: ${type}`);
+    }
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -7757,15 +7868,14 @@ var miniTempWebGLIntBuffersStorage = new Int32Array(288);
 
   // Begin ATMODULES hooks
   if (Module['noExitRuntime']) noExitRuntime = Module['noExitRuntime'];
-if (Module['preloadPlugins']) preloadPlugins = Module['preloadPlugins'];
+
 if (Module['print']) out = Module['print'];
 if (Module['printErr']) err = Module['printErr'];
-if (Module['wasmBinary']) wasmBinary = Module['wasmBinary'];
   // End ATMODULES hooks
 
   checkIncomingModuleAPI();
 
-  if (Module['arguments']) arguments_ = Module['arguments'];
+  if (Module['arguments']) programArgs = Module['arguments'];
   if (Module['thisProgram']) thisProgram = Module['thisProgram'];
 
   // Assertions on removed incoming Module JS APIs.
@@ -7781,10 +7891,13 @@ if (Module['wasmBinary']) wasmBinary = Module['wasmBinary'];
   assert(typeof Module['ENVIRONMENT'] == 'undefined', 'Module.ENVIRONMENT has been deprecated. To force the environment, use the ENVIRONMENT compile-time option (for example, -sENVIRONMENT=web or -sENVIRONMENT=node)');
   assert(typeof Module['STACK_SIZE'] == 'undefined', 'STACK_SIZE can no longer be set at runtime.  Use -sSTACK_SIZE at link time')
 
-  if (Module['preInit']) {
-    if (typeof Module['preInit'] == 'function') Module['preInit'] = [Module['preInit']];
-    while (Module['preInit'].length > 0) {
-      Module['preInit'].shift()();
+  var preInit = Module['preInit'];
+  if (preInit) {
+    if (typeof preInit == 'function') Module['preInit'] = preInit = [preInit];
+    // Written as a loop so that preInit functions that themselves add more
+    // preInit functions.  Is this actually needed?
+    while (preInit.length > 0) {
+      preInit.shift()();
     }
   }
   consumedModuleProp('preInit');
@@ -7838,6 +7951,7 @@ if (Module['wasmBinary']) wasmBinary = Module['wasmBinary'];
   'getFunctionAddress',
   'addFunction',
   'removeFunction',
+  'getValue',
   'intArrayToString',
   'AsciiToString',
   'stringToAscii',
@@ -7869,10 +7983,13 @@ if (Module['wasmBinary']) wasmBinary = Module['wasmBinary'];
   'registerPostMainLoop',
   'getPromise',
   'makePromise',
+  'addPromise',
   'idsToPromises',
   'makePromiseCallback',
   'ExceptionInfo',
   'findMatchingCatch',
+  'incrementUncaughtExceptionCount',
+  'decrementUncaughtExceptionCount',
   'Browser_asyncPrepareDataCounter',
   'arraySum',
   'addDays',
@@ -7885,9 +8002,6 @@ if (Module['wasmBinary']) wasmBinary = Module['wasmBinary'];
   'emscripten_webgl_destroy_context_before_on_calling_thread',
   'registerWebGlEventCallback',
   'runAndAbortIfError',
-  'ALLOC_NORMAL',
-  'ALLOC_STACK',
-  'allocate',
   'writeStringToMemory',
   'writeAsciiToMemory',
   'allocateUTF8',
@@ -7905,12 +8019,6 @@ missingLibrarySymbols.forEach(missingLibrarySymbol)
   'callMain',
   'abort',
   'wasmExports',
-  'HEAPF64',
-  'HEAP8',
-  'HEAP16',
-  'HEAPU16',
-  'HEAP64',
-  'HEAPU64',
   'writeStackCookie',
   'checkStackCookie',
   'writeI53ToI64',
@@ -7919,6 +8027,11 @@ missingLibrarySymbols.forEach(missingLibrarySymbol)
   'INT53_MAX',
   'INT53_MIN',
   'bigintToI53Checked',
+  'HEAP8',
+  'HEAP16',
+  'HEAPU16',
+  'HEAP64',
+  'HEAPU64',
   'stackSave',
   'stackRestore',
   'stackAlloc',
@@ -7960,7 +8073,6 @@ missingLibrarySymbols.forEach(missingLibrarySymbol)
   'freeTableIndexes',
   'functionsInTableMap',
   'setValue',
-  'getValue',
   'PATH',
   'PATH_FS',
   'UTF8Decoder',
@@ -7991,6 +8103,7 @@ missingLibrarySymbols.forEach(missingLibrarySymbol)
   'registerOrientationChangeEventCallback',
   'fillFullscreenChangeEventData',
   'registerFullscreenChangeEventCallback',
+  'callCanvasResizedCallback',
   'JSEvents_requestFullscreen',
   'JSEvents_resizeCanvasForFullscreen',
   'registerRestoreOldStyle',
@@ -8026,11 +8139,9 @@ missingLibrarySymbols.forEach(missingLibrarySymbol)
   'registerPreMainLoop',
   'promiseMap',
   'uncaughtExceptionCount',
-  'exceptionLast',
   'exceptionCaught',
   'Browser',
   'requestFullscreen',
-  'requestFullScreen',
   'setCanvasSize',
   'getUserMedia',
   'createContext',
@@ -8046,6 +8157,7 @@ missingLibrarySymbols.forEach(missingLibrarySymbol)
   'FS_createPreloadedFile',
   'FS_modeStringToFlags',
   'FS_getMode',
+  'FS_fileDataToTypedArray',
   'FS_stdin_getChar_buffer',
   'FS_stdin_getChar',
   'FS_createDevice',
@@ -8090,6 +8202,7 @@ missingLibrarySymbols.forEach(missingLibrarySymbol)
   'colorChannelsInGlTextureFormat',
   'emscriptenWebGLGetTexPixelData',
   'emscriptenWebGLGetUniform',
+  'webglGetProgramUniformLocation',
   'webglGetUniformLocation',
   'webglPrepareUniformLocationsBeforeFirstUse',
   'webglGetLeftBracePos',
@@ -8173,76 +8286,100 @@ function checkIncomingModuleAPI() {
   ignoredModuleProp('fetchSettings');
   ignoredModuleProp('logReadFiles');
   ignoredModuleProp('loadSplitModule');
+  ignoredModuleProp('onMalloc');
+  ignoredModuleProp('onRealloc');
+  ignoredModuleProp('onFree');
+  ignoredModuleProp('onSbrkGrow');
+  ignoredModuleProp('onCOSCacheHit');
+  ignoredModuleProp('onCOSCacheMiss');
+  ignoredModuleProp('onCOSStore');
+  ignoredModuleProp('GL_MAX_TEXTURE_IMAGE_UNITS');
+  ignoredModuleProp('SDL_canPlayWithWebAudio');
+  ignoredModuleProp('SDL_numSimultaneouslyQueuedBuffers');
+  ignoredModuleProp('freePreloadedMediaOnUse');
+  ignoredModuleProp('preinitializedWebGLContext');
+  ignoredModuleProp('keyboardListeningElement');
+  ignoredModuleProp('doNotCaptureKeyboard');
+  ignoredModuleProp('extraStackTrace');
+  ignoredModuleProp('preloadPlugins');
+  ignoredModuleProp('preMainLoop');
+  ignoredModuleProp('postMainLoop');
+  ignoredModuleProp('forcedAspectRatio');
+  ignoredModuleProp('mainScriptUrlOrBlob');
+  ignoredModuleProp('onFullScreen');
+  ignoredModuleProp('INITIAL_MEMORY');
+  ignoredModuleProp('wasmMemory');
+  ignoredModuleProp('wasmBinary');
 }
 var ASM_CONSTS = {
-  211500: ($0, $1) => { window.dispatchEvent(new CustomEvent('geo-event', { detail: { data: [$0, $1] } })); },  
- 211588: () => { if (typeof(Module['SDL3']) === 'undefined') { Module['SDL3'] = {}; } var SDL3 = Module['SDL3']; if (typeof(SDL3.JSVarToCPtr) === 'undefined') { SDL3.JSVarToCPtr = function(v) { return v; }; } if (typeof(SDL3.CPtrToHeap32Index) === 'undefined') { SDL3.CPtrToHeap32Index = function(ptr) { return ptr >>> 2; }; } },  
- 211902: ($0) => { var str = UTF8ToString($0) + '\n\n' + 'Abort/Retry/Ignore/AlwaysIgnore? [ariA] :'; var reply = window.prompt(str, "i"); if (reply === null) { reply = "i"; } return reply.length === 1 ? reply.charCodeAt(0) : -1; },  
- 212117: () => { Module['SDL3'].dummy_audio = {}; Module['SDL3'].dummy_audio.timers = []; Module['SDL3'].dummy_audio.timers[0] = undefined; Module['SDL3'].dummy_audio.timers[1] = undefined; },  
- 212294: ($0, $1, $2, $3, $4) => { var a = Module['SDL3'].dummy_audio; if (a.timers[$0] !== undefined) { clearInterval(a.timers[$0]); } a.timers[$0] = setInterval(function() { dynCall('vi', $3, [$4]); }, ($1 / $2) * 1000); },  
- 212486: ($0) => { var a = Module['SDL3'].dummy_audio; if (a.timers[$0] !== undefined) { clearInterval(a.timers[$0]); } a.timers[$0] = undefined; },  
- 212617: ($0) => { var parms = new URLSearchParams(window.location.search); for (const [key, value] of parms) { if (key.startsWith("SDL_")) { var ckey = stringToNewUTF8(key); var cvalue = stringToNewUTF8(value); if ((ckey != 0) && (cvalue != 0)) { dynCall('iiii', $0, [ckey, cvalue, 1]); } _Emscripten_force_free(ckey); _Emscripten_force_free(cvalue); } } },  
- 212958: () => { if (typeof(AudioContext) !== 'undefined') { return true; } else if (typeof(webkitAudioContext) !== 'undefined') { return true; } return false; },  
- 213105: () => { if ((typeof(navigator.mediaDevices) !== 'undefined') && (typeof(navigator.mediaDevices.getUserMedia) !== 'undefined')) { return true; } else if (typeof(navigator.webkitGetUserMedia) !== 'undefined') { return true; } return false; },  
- 213339: () => { var SDL3 = Module['SDL3']; if (typeof(SDL3.audio_playback) === 'undefined') { SDL3.audio_playback = {}; } if (typeof(SDL3.audio_recording) === 'undefined') { SDL3.audio_recording = {}; } if (!SDL3.audioContext) { if (typeof(AudioContext) !== 'undefined') { SDL3.audioContext = new AudioContext(); } else if (typeof(webkitAudioContext) !== 'undefined') { SDL3.audioContext = new webkitAudioContext(); } if (SDL3.audioContext) { if ((typeof navigator.userActivation) === 'undefined') { autoResumeAudioContext(SDL3.audioContext); } } } return (SDL3.audioContext !== undefined); },  
- 213918: () => { return Module['SDL3'].audioContext.sampleRate; },  
- 213969: ($0, $1, $2, $3) => { var SDL3 = Module['SDL3']; var have_microphone = function(stream) { if (SDL3.audio_recording.silenceTimer !== undefined) { clearInterval(SDL3.audio_recording.silenceTimer); SDL3.audio_recording.silenceTimer = undefined; SDL3.audio_recording.silenceBuffer = undefined } SDL3.audio_recording.mediaStreamNode = SDL3.audioContext.createMediaStreamSource(stream); SDL3.audio_recording.scriptProcessorNode = SDL3.audioContext.createScriptProcessor($1, $0, 1); SDL3.audio_recording.scriptProcessorNode.onaudioprocess = function(audioProcessingEvent) { if ((SDL3 === undefined) || (SDL3.audio_recording === undefined)) { return; } audioProcessingEvent.outputBuffer.getChannelData(0).fill(0.0); SDL3.audio_recording.currentRecordingBuffer = audioProcessingEvent.inputBuffer; dynCall('ip', $2, [$3]); }; SDL3.audio_recording.mediaStreamNode.connect(SDL3.audio_recording.scriptProcessorNode); SDL3.audio_recording.scriptProcessorNode.connect(SDL3.audioContext.destination); SDL3.audio_recording.stream = stream; }; var no_microphone = function(error) { }; SDL3.audio_recording.silenceBuffer = SDL3.audioContext.createBuffer($0, $1, SDL3.audioContext.sampleRate); SDL3.audio_recording.silenceBuffer.getChannelData(0).fill(0.0); var silence_callback = function() { SDL3.audio_recording.currentRecordingBuffer = SDL3.audio_recording.silenceBuffer; dynCall('ip', $2, [$3]); }; SDL3.audio_recording.silenceTimer = setInterval(silence_callback, ($1 / SDL3.audioContext.sampleRate) * 1000); if ((navigator.mediaDevices !== undefined) && (navigator.mediaDevices.getUserMedia !== undefined)) { navigator.mediaDevices.getUserMedia({ audio: true, video: false }).then(have_microphone).catch(no_microphone); } else if (navigator.webkitGetUserMedia !== undefined) { navigator.webkitGetUserMedia({ audio: true, video: false }, have_microphone, no_microphone); } },  
- 215810: ($0, $1, $2, $3) => { var SDL3 = Module['SDL3']; SDL3.audio_playback.scriptProcessorNode = SDL3.audioContext['createScriptProcessor']($1, 0, $0); SDL3.audio_playback.scriptProcessorNode['onaudioprocess'] = function (e) { if ((SDL3 === undefined) || (SDL3.audio_playback === undefined)) { return; } if (SDL3.audio_playback.silenceTimer !== undefined) { clearInterval(SDL3.audio_playback.silenceTimer); SDL3.audio_playback.silenceTimer = undefined; SDL3.audio_playback.silenceBuffer = undefined; } SDL3.audio_playback.currentPlaybackBuffer = e['outputBuffer']; dynCall('ip', $2, [$3]); }; SDL3.audio_playback.scriptProcessorNode['connect'](SDL3.audioContext['destination']); if (SDL3.audioContext.state === 'suspended') { SDL3.audio_playback.silenceBuffer = SDL3.audioContext.createBuffer($0, $1, SDL3.audioContext.sampleRate); SDL3.audio_playback.silenceBuffer.getChannelData(0).fill(0.0); var silence_callback = function() { if ((typeof navigator.userActivation) !== 'undefined') { if (navigator.userActivation.hasBeenActive) { SDL3.audioContext.resume(); } } SDL3.audio_playback.currentPlaybackBuffer = SDL3.audio_playback.silenceBuffer; dynCall('ip', $2, [$3]); SDL3.audio_playback.currentPlaybackBuffer = undefined; }; SDL3.audio_playback.silenceTimer = setInterval(silence_callback, ($1 / SDL3.audioContext.sampleRate) * 1000); } },  
- 217126: ($0) => { var SDL3 = Module['SDL3']; if ($0) { if (SDL3.audio_recording.silenceTimer !== undefined) { clearInterval(SDL3.audio_recording.silenceTimer); } if (SDL3.audio_recording.stream !== undefined) { var tracks = SDL3.audio_recording.stream.getAudioTracks(); for (var i = 0; i < tracks.length; i++) { SDL3.audio_recording.stream.removeTrack(tracks[i]); } } if (SDL3.audio_recording.scriptProcessorNode !== undefined) { SDL3.audio_recording.scriptProcessorNode.onaudioprocess = function(audioProcessingEvent) {}; SDL3.audio_recording.scriptProcessorNode.disconnect(); } if (SDL3.audio_recording.mediaStreamNode !== undefined) { SDL3.audio_recording.mediaStreamNode.disconnect(); } SDL3.audio_recording = undefined; } else { if (SDL3.audio_playback.scriptProcessorNode != undefined) { SDL3.audio_playback.scriptProcessorNode.disconnect(); } if (SDL3.audio_playback.silenceTimer !== undefined) { clearInterval(SDL3.audio_playback.silenceTimer); } SDL3.audio_playback = undefined; } if ((SDL3.audioContext !== undefined) && (SDL3.audio_playback === undefined) && (SDL3.audio_recording === undefined)) { SDL3.audioContext.close(); SDL3.audioContext = undefined; } },  
- 218282: ($0, $1) => { var SDL3 = Module['SDL3']; var buf = SDL3.CPtrToHeap32Index($0); var numChannels = SDL3.audio_playback.currentPlaybackBuffer['numberOfChannels']; for (var c = 0; c < numChannels; ++c) { var channelData = SDL3.audio_playback.currentPlaybackBuffer['getChannelData'](c); if (channelData.length != $1) { throw 'Web Audio playback buffer length mismatch! Destination size: ' + channelData.length + ' samples vs expected ' + $1 + ' samples!'; } for (var j = 0; j < $1; ++j) { channelData[j] = HEAPF32[buf + (j * numChannels + c)]; } } },  
- 218815: ($0, $1) => { var SDL3 = Module['SDL3']; var numChannels = SDL3.audio_recording.currentRecordingBuffer.numberOfChannels; for (var c = 0; c < numChannels; ++c) { var channelData = SDL3.audio_recording.currentRecordingBuffer.getChannelData(c); if (channelData.length != $1) { throw 'Web Audio recording buffer length mismatch! Destination size: ' + channelData.length + ' samples vs expected ' + $1 + ' samples!'; } if (numChannels == 1) { for (var j = 0; j < $1; ++j) { setValue($0 + (j * 4), channelData[j], 'float'); } } else { for (var j = 0; j < $1; ++j) { setValue($0 + (((j * numChannels) + c) * 4), channelData[j], 'float'); } } } },  
- 219442: () => { Module['SDL3'].camera = {}; },  
- 219474: () => { return (navigator.mediaDevices === undefined) ? 0 : 1; },  
- 219533: ($0, $1, $2, $3, $4) => { const device = $0; const w = $1; const h = $2; const framerate_numerator = $3; const framerate_denominator = $4; const outcome = Module._SDLEmscriptenCameraPermissionOutcome; const iterate = Module._SDLEmscriptenThreadIterate; const constraints = {}; if ((w <= 0) || (h <= 0)) { constraints.video = true; } else { constraints.video = {}; constraints.video.width = w; constraints.video.height = h; } if ((framerate_numerator > 0) && (framerate_denominator > 0)) { var fps = framerate_numerator / framerate_denominator; constraints.video.frameRate = { ideal: fps }; } function grabNextCameraFrame() { const SDL3 = Module['SDL3']; if ((typeof(SDL3) === 'undefined') || (typeof(SDL3.camera) === 'undefined') || (typeof(SDL3.camera.stream) === 'undefined')) { return; } const nextframems = SDL3.camera.next_frame_time; const now = performance.now(); if (now >= nextframems) { iterate(device); while (SDL3.camera.next_frame_time < now) { SDL3.camera.next_frame_time += SDL3.camera.fpsincrms; } } requestAnimationFrame(grabNextCameraFrame); } navigator.mediaDevices.getUserMedia(constraints) .then((stream) => { const settings = stream.getVideoTracks()[0].getSettings(); const actualw = settings.width; const actualh = settings.height; const actualfps = settings.frameRate; console.log("Camera is opened! Actual spec: (" + actualw + "x" + actualh + "), fps=" + actualfps); if (outcome(device, 1, actualw, actualh, actualfps)) { const video = document.createElement("video"); video.width = actualw; video.height = actualh; video.style.display = 'none'; video.srcObject = stream; const canvas = document.createElement("canvas"); canvas.width = actualw; canvas.height = actualh; canvas.style.display = 'none'; const ctx2d = canvas.getContext('2d'); const SDL3 = Module['SDL3']; SDL3.camera.width = actualw; SDL3.camera.height = actualh; SDL3.camera.fps = actualfps; SDL3.camera.fpsincrms = 1000.0 / actualfps; SDL3.camera.stream = stream; SDL3.camera.video = video; SDL3.camera.canvas = canvas; SDL3.camera.ctx2d = ctx2d; SDL3.camera.next_frame_time = performance.now(); video.play(); video.addEventListener('loadedmetadata', () => { grabNextCameraFrame(); }); } }) .catch((err) => { console.error("Tried to open camera but it threw an error! " + err.name + ": " + err.message); outcome(device, 0, 0, 0, 0); }); },  
- 221839: () => { const SDL3 = Module['SDL3']; if ((typeof(SDL3) === 'undefined') || (typeof(SDL3.camera) === 'undefined') || (typeof(SDL3.camera.stream) === 'undefined')) { return; } SDL3.camera.stream.getTracks().forEach(track => track.stop()); SDL3.camera = {}; },  
- 222090: ($0, $1, $2) => { const w = $0; const h = $1; const rgba = $2; const SDL3 = Module['SDL3']; if ((typeof(SDL3) === 'undefined') || (typeof(SDL3.camera) === 'undefined') || (typeof(SDL3.camera.ctx2d) === 'undefined')) { return 0; } SDL3.camera.ctx2d.drawImage(SDL3.camera.video, 0, 0, w, h); const imgrgba = SDL3.camera.ctx2d.getImageData(0, 0, w, h).data; HEAPU8.set(imgrgba, rgba); return 1; },  
- 222468: () => { if (typeof(Module['SDL3']) !== 'undefined') { Module['SDL3'].camera = undefined; } },  
- 222555: ($0) => { let gamepads = navigator['getGamepads'](); if (!gamepads) { return 0; } let gamepad = gamepads[$0]; if (!gamepad || !gamepad['vibrationActuator']) { return 0; } return 1; },  
- 222730: ($0, $1, $2) => { let gamepads = navigator['getGamepads'](); if (!gamepads) { return 0; } let gamepad = gamepads[$0]; if (!gamepad || !gamepad['vibrationActuator']) { return 0; } gamepad['vibrationActuator']['playEffect']('dual-rumble', { 'startDelay': 0, 'duration': 3000, 'weakMagnitude': $2 / 0xFFFF, 'strongMagnitude': $1 / 0xFFFF, }); return 1; },  
- 223066: ($0, $1, $2, $3) => { var w = $0; var h = $1; var pixels = $2; var canvasId = UTF8ToString($3); var canvas = document.querySelector(canvasId); var SDL3 = Module['SDL3']; if (SDL3.ctxCanvas !== canvas) { SDL3.ctx = Browser.createContext(canvas, false, true); if (!SDL3.ctx) { return false; } SDL3.ctxCanvas = canvas; } if (SDL3.w !== w || SDL3.h !== h || SDL3.imageCtx !== SDL3.ctx) { SDL3.image = SDL3.ctx.createImageData(w, h); SDL3.w = w; SDL3.h = h; SDL3.imageCtx = SDL3.ctx; } var data = SDL3.image.data; var src = pixels / 4; if (SDL3.data32Data !== data) { SDL3.data32 = new Int32Array(data.buffer); SDL3.data32Data = data; } var data32 = SDL3.data32; data32.set(HEAP32.subarray(src, src + data32.length)); SDL3.ctx.putImageData(SDL3.image, 0, 0); return true; },  
- 223815: () => { var SDL3 = Module['SDL3']; SDL3['mouse_x'] = 0; SDL3['mouse_y'] = 0; SDL3['mouse_buttons'] = []; for (var i = 0; i < 5; ++i) { SDL3['mouse_buttons'][i] = false; } document.addEventListener('mousemove', function(e) { var SDL3 = Module['SDL3']; SDL3['mouse_x'] = e.clientX; SDL3['mouse_y'] = e.clientY; }); document.addEventListener('mousedown', function(e) { var SDL3 = Module['SDL3']; if (0 <= e.button && e.button < SDL3['mouse_buttons'].length) { SDL3['mouse_buttons'][e.button] = true; } }); document.addEventListener('mouseup', function(e) { var SDL3 = Module['SDL3']; if (0 <= e.button && e.button < SDL3['mouse_buttons'].length) { SDL3['mouse_buttons'][e.button] = false; } }); },  
- 224503: ($0, $1, $2, $3, $4) => { var w = $0; var h = $1; var hot_x = $2; var hot_y = $3; var pixels = $4; var canvas = document.createElement("canvas"); canvas.width = w; canvas.height = h; var ctx = canvas.getContext("2d"); var image = ctx.createImageData(w, h); var data = image.data; var src = pixels / 4; var data32 = new Int32Array(data.buffer); data32.set(HEAP32.subarray(src, src + data32.length)); ctx.putImageData(image, 0, 0); var url = hot_x === 0 && hot_y === 0 ? "url(" + canvas.toDataURL() + "), auto" : "url(" + canvas.toDataURL() + ") " + hot_x + " " + hot_y + ", auto"; var urlBuf = _SDL_malloc(url.length + 1); stringToUTF8(url, urlBuf, url.length + 1); return urlBuf; },  
- 225161: ($0) => { if (Module['canvas']) { Module['canvas'].style['cursor'] = UTF8ToString($0); } },  
- 225244: () => { if (Module['canvas']) { Module['canvas'].style['cursor'] = 'none'; } },  
- 225313: () => { return Module['SDL3']['mouse_x']; },  
- 225351: () => { return Module['SDL3']['mouse_y']; },  
- 225389: ($0) => { return Module['SDL3']['mouse_buttons'][$0]; },  
- 225437: ($0) => { var data = $0; document.sdlEventHandlerLockKeysCheck = function(event) { if ((event.key != "CapsLock") && (event.key != "NumLock") && (event.key != "ScrollLock")) { _Emscripten_HandleLockKeysCheck(Module['SDL3'].JSVarToCPtr(data), event.getModifierState("CapsLock"), event.getModifierState("NumLock"), event.getModifierState("ScrollLock")); } }; document.addEventListener("keydown", document.sdlEventHandlerLockKeysCheck); },  
- 225864: () => { document.removeEventListener("keydown", document.sdlEventHandlerLockKeysCheck); },  
- 225948: ($0) => { var target = document; if (target) { target.sdlEventHandlerMouseButtonUpGlobal = function(event) { var SDL3 = Module['SDL3']; var d = SDL3.makePointerEventCStruct(0, 0, event); if (d != 0) { _Emscripten_HandleMouseButtonUpGlobal(SDL3.JSVarToCPtr($0), d); _SDL_free(d); } }; target.addEventListener("pointerup", target.sdlEventHandlerMouseButtonUpGlobal); } },  
- 226309: ($0) => { var SDL3 = Module['SDL3']; if (SDL3.makePointerEventCStruct === undefined) { SDL3.makePointerEventCStruct = function(left, top, event) { var ptrtype = 0; if (event.pointerType == "mouse") { ptrtype = 1; } else if (event.pointerType == "touch") { ptrtype = 2; } else if (event.pointerType == "pen") { ptrtype = 3; } else { return 0; } var ptr = _SDL_malloc($0); if (ptr != 0) { var idx = SDL3.CPtrToHeap32Index(ptr); HEAP32[idx++] = ptrtype; HEAP32[idx++] = event.pointerId; HEAP32[idx++] = (typeof(event.button) !== "undefined") ? event.button : -1; HEAP32[idx++] = event.buttons; HEAP32[idx++] = (event.type == "pointerdown") ? 1 : 0; HEAPF32[idx++] = event.movementX; HEAPF32[idx++] = event.movementY; HEAPF32[idx++] = event.clientX - left; HEAPF32[idx++] = event.clientY - top; if (ptrtype == 3) { HEAPF32[idx++] = event.pressure; HEAPF32[idx++] = event.tangentialPressure; HEAPF32[idx++] = event.tiltX; HEAPF32[idx++] = event.tiltY; HEAPF32[idx++] = event.twist; } } return ptr; }; } },  
- 227301: ($0) => { var id = UTF8ToString($0); try { var canvas = document.querySelector(id); if (canvas) { return canvas === document.activeElement; } } catch (e) { } return false; },  
- 227467: () => { return document.hasFocus(); },  
- 227499: () => { var target = document; if (target) { target.removeEventListener("pointerup", target.sdlEventHandlerMouseButtonUpGlobal); target.sdlEventHandlerMouseButtonUpGlobal = undefined; } },  
- 227681: () => { return document.body.clientWidth; },  
- 227719: () => { return document.body.clientHeight; },  
- 227758: () => { return window.innerWidth; },  
- 227788: () => { return window.innerHeight; },  
- 227819: () => { return window.outerWidth; },  
- 227849: () => { return window.outerHeight; },  
- 227880: () => { return window.pageXOffset; },  
- 227911: () => { return window.pageYOffset; },  
- 227942: ($0, $1) => { var target = document.querySelector(UTF8ToString($1)); if (target) { var SDL3 = Module['SDL3']; var data = $0; target.sdlEventHandlerPointerEnter = function(event) { var rect = target.getBoundingClientRect(); var d = SDL3.makePointerEventCStruct(rect.left, rect.top, event); if (d != 0) { _Emscripten_HandlePointerEnter(SDL3.JSVarToCPtr(data), d); _SDL_free(d); } }; target.sdlEventHandlerPointerLeave = function(event) { var rect = target.getBoundingClientRect(); var d = SDL3.makePointerEventCStruct(rect.left, rect.top, event); if (d != 0) { _Emscripten_HandlePointerLeave(SDL3.JSVarToCPtr(data), d); _SDL_free(d); } }; target.sdlEventHandlerPointerGeneric = function(event) { var rect = target.getBoundingClientRect(); var d = SDL3.makePointerEventCStruct(rect.left, rect.top, event); if (d != 0) { _Emscripten_HandlePointerGeneric(SDL3.JSVarToCPtr(data), d); _SDL_free(d); } }; target.style.touchAction = "none"; target.addEventListener("pointerenter", target.sdlEventHandlerPointerEnter); target.addEventListener("pointerleave", target.sdlEventHandlerPointerLeave); target.addEventListener("pointercancel", target.sdlEventHandlerPointerLeave); target.addEventListener("pointerdown", target.sdlEventHandlerPointerGeneric); target.addEventListener("pointermove", target.sdlEventHandlerPointerGeneric); target.addEventListener("pointerup", target.sdlEventHandlerPointerGeneric); } },  
- 229330: ($0, $1, $2) => { var target = document.querySelector(UTF8ToString($1)); if (target) { var data = $0; var SDL3 = Module['SDL3']; var makeDropEventCStruct = function(event) { var ptr = 0; ptr = _SDL_malloc($2); if (ptr != 0) { var idx = ptr >> 2; var rect = target.getBoundingClientRect(); HEAP32[idx++] = event.clientX - rect.left; HEAP32[idx++] = event.clientY - rect.top; } return ptr; }; SDL3.eventHandlerDropDragover = function(event) { event.preventDefault(); var d = makeDropEventCStruct(event); if (d != 0) { _Emscripten_SendDragEvent(data, d); _SDL_free(d); } }; target.addEventListener("dragover", SDL3.eventHandlerDropDragover); SDL3.drop_count = 0; try { FS.mkdir("/tmp/filedrop"); } catch (e) {} SDL3.eventHandlerDropDrop = function(event) { event.preventDefault(); if (event.dataTransfer.types.includes("text/plain")) { let plain_text = stringToNewUTF8(event.dataTransfer.getData("text/plain")); _Emscripten_SendDragTextEvent(data, plain_text); _Emscripten_force_free(plain_text); } else if (event.dataTransfer.types.includes("Files")) { let files_read = 0; const files_to_read = event.dataTransfer.files.length; for (let i = 0; i < files_to_read; i++) { const file = event.dataTransfer.files.item(i); const file_reader = new FileReader(); file_reader.readAsArrayBuffer(file); file_reader.onload = function(event) { const fs_dropdir = `/tmp/filedrop/${SDL3.drop_count}`; SDL3.drop_count += 1; const fs_filepath = `${fs_dropdir}/${file.name}`; const c_fs_filepath = stringToNewUTF8(fs_filepath); const contents_array8 = new Uint8Array(event.target.result); try { FS.mkdir(fs_dropdir); var stream = FS.open(fs_filepath, "w"); FS.write(stream, contents_array8, 0, contents_array8.length, 0); FS.close(stream); _Emscripten_SendDragFileEvent(data, c_fs_filepath); } catch (e) { } _Emscripten_force_free(c_fs_filepath); onFileRead(); }; file_reader.onerror = function(event) { onFileRead(); }; } function onFileRead() { ++files_read; if (files_read === files_to_read) { _Emscripten_SendDragCompleteEvent(data); } } } _Emscripten_SendDragCompleteEvent(data); }; target.addEventListener("drop", SDL3.eventHandlerDropDrop); SDL3.eventHandlerDropDragend = function(event) { event.preventDefault(); _Emscripten_SendDragCompleteEvent(data); }; target.addEventListener("dragend", SDL3.eventHandlerDropDragend); target.addEventListener("dragleave", SDL3.eventHandlerDropDragend); } },  
- 231697: ($0) => { var target = document.querySelector(UTF8ToString($0)); if (target) { var SDL3 = Module['SDL3']; target.removeEventListener("dragleave", SDL3.eventHandlerDropDragend); target.removeEventListener("dragend", SDL3.eventHandlerDropDragend); target.removeEventListener("drop", SDL3.eventHandlerDropDrop); SDL3.drop_count = undefined; function recursive_remove(dirpath) { FS.readdir(dirpath).forEach((filename) => { const p = `${dirpath}/${filename}`; const p_s = FS.stat(p); if (FS.isFile(p_s.mode)) { FS.unlink(p); } else if (FS.isDir(p)) { recursive_remove(p); } }); FS.rmdir(dirpath); }("/tmp/filedrop"); FS.rmdir("/tmp/filedrop"); target.removeEventListener("dragover", SDL3.eventHandlerDropDragover); SDL3.eventHandlerDropDragover = undefined; SDL3.eventHandlerDropDrop = undefined; SDL3.eventHandlerDropDragend = undefined; } },  
- 232527: ($0) => { var target = document.querySelector(UTF8ToString($0)); if (target) { target.removeEventListener("pointerenter", target.sdlEventHandlerPointerEnter); target.removeEventListener("pointerleave", target.sdlEventHandlerPointerLeave); target.removeEventListener("pointercancel", target.sdlEventHandlerPointerLeave); target.removeEventListener("pointerdown", target.sdlEventHandlerPointerGeneric); target.removeEventListener("pointermove", target.sdlEventHandlerPointerGeneric); target.removeEventListener("pointerup", target.sdlEventHandlerPointerGeneric); target.style.touchAction = ""; target.sdlEventHandlerPointerEnter = undefined; target.sdlEventHandlerPointerLeave = undefined; target.sdlEventHandlerPointerGeneric = undefined; } },  
- 233261: () => { if (!window.matchMedia) { return -1; } if (window.matchMedia('(prefers-color-scheme: light)').matches) { return 0; } if (window.matchMedia('(prefers-color-scheme: dark)').matches) { return 1; } return -1; },  
- 233470: () => { if (typeof(Module['SDL3']) !== 'undefined') { var SDL3 = Module['SDL3']; SDL3.themeChangedMatchMedia.removeEventListener('change', SDL3.eventHandlerThemeChanged); SDL3.themeChangedMatchMedia = undefined; SDL3.eventHandlerThemeChanged = undefined; } },  
- 233723: () => { return window.innerWidth; },  
- 233753: () => { return window.innerHeight; },  
- 233784: ($0) => { Module['requestFullscreen'] = function(lockPointer, resizeCanvas) { _requestFullscreenThroughSDL($0); }; },  
- 233893: ($0, $1) => { var pngData = HEAPU8.buffer instanceof ArrayBuffer ? HEAPU8.subarray($0, $0 + $1) : HEAPU8.slice($0, $0 + $1); var blob = new Blob([pngData], {type: 'image/png'}); var url = URL.createObjectURL(blob); var link = document.querySelector("link[rel~='icon']"); if (!link) { link = document.createElement('link'); link.rel = 'icon'; link.type = 'image/png'; document.head.appendChild(link); } if (link.href && link.href.startsWith('blob:')) { URL.revokeObjectURL(link.href); } link.href = url; },  
- 234386: () => { Module['requestFullscreen'] = function(lockPointer, resizeCanvas) {}; },  
- 234460: () => { return window.innerWidth; },  
- 234490: () => { return window.innerHeight; },  
- 234521: ($0) => { var canvas = document.querySelector(UTF8ToString($0)); canvas.SDL3_original_position = canvas.style.position; canvas.SDL3_original_top = canvas.style.top; canvas.SDL3_original_left = canvas.style.left; var div = document.createElement('div'); div.id = 'SDL3_fill_document_background_elements'; div.SDL3_canvas = canvas; div.SDL3_canvas_parent = canvas.parentNode; div.SDL3_canvas_nextsib = canvas.nextSibling; var children = Array.from(document.body.children); for (var child of children) { div.appendChild(child); } document.body.appendChild(div); div.style.display = 'none'; document.body.appendChild(canvas); canvas.style.position = 'fixed'; canvas.style.top = '0'; canvas.style.left = '0'; },  
- 235219: () => { var div = document.getElementById('SDL3_fill_document_background_elements'); if (div) { if (div.SDL3_canvas_nextsib) { div.SDL3_canvas_parent.insertBefore(div.SDL3_canvas, div.SDL3_canvas_nextsib); } else { div.SDL3_canvas_parent.appendChild(div.SDL3_canvas); } while (div.firstChild) { document.body.insertBefore(div.firstChild, div); } div.SDL3_canvas.style.position = div.SDL3_canvas.SDL3_original_position; div.SDL3_canvas.style.top = div.SDL3_canvas.SDL3_original_top; div.SDL3_canvas.style.left = div.SDL3_canvas.SDL3_original_left; div.remove(); } },  
- 235778: () => { if (window.matchMedia) { var SDL3 = Module['SDL3']; SDL3.eventHandlerThemeChanged = function(event) { _Emscripten_SendSystemThemeChangedEvent(); }; SDL3.themeChangedMatchMedia = window.matchMedia('(prefers-color-scheme: dark)'); SDL3.themeChangedMatchMedia.addEventListener('change', SDL3.eventHandlerThemeChanged); } },  
- 236100: ($0, $1, $2, $3, $4) => { var title = UTF8ToString($0); var message = UTF8ToString($1); var background = UTF8ToString($2); var color = UTF8ToString($3); var id = UTF8ToString($4); var dialog = document.createElement("dialog"); dialog.classList.add("SDL3_messagebox"); dialog.id = id; dialog.style.color = color; dialog.style.backgroundColor = background; document.body.append(dialog); var h1 = document.createElement("h1"); h1.innerText = title; dialog.append(h1); var p = document.createElement("p"); p.innerText = message; dialog.append(p); dialog.showModal(); },  
- 236641: ($0, $1, $2, $3, $4, $5, $6, $7) => { var dialog_id = UTF8ToString($0); var text = UTF8ToString($1); var responseId = $2; var clickOnReturn = $3; var clickOnEscape = $4; var border = UTF8ToString($5); var background = UTF8ToString($6); var hovered = UTF8ToString($7); var dialog = document.getElementById(dialog_id); if (!dialog) { return false; } var button = document.createElement("button"); button.innerText = text; button.style.borderColor = border; button.style.backgroundColor = background; dialog.addEventListener('keydown', function(e) { if (clickOnReturn && e.key === "Enter") { e.preventDefault(); button.click(); } else if (clickOnEscape && e.key === "Escape") { e.preventDefault(); button.click(); } }); dialog.addEventListener('cancel', function(e){ e.preventDefault(); }); button.onmouseenter = function(e){ button.style.backgroundColor = hovered; }; button.onmouseleave = function(e){ button.style.backgroundColor = background; }; button.onclick = function(e) { dialog.close(responseId); }; dialog.append(button); return true; },  
- 237650: ($0) => { var dialog_id = UTF8ToString($0); var dialog = document.getElementById(dialog_id); if (!dialog) { return false; } return dialog.open; },  
- 237788: ($0) => { var dialog_id = UTF8ToString($0); var dialog = document.getElementById(dialog_id); if (!dialog) { return 0; } try { return parseInt(dialog.returnValue); } catch(e) { return 0; } },  
- 237970: ($0, $1) => { alert(UTF8ToString($0) + "\n\n" + UTF8ToString($1)); }
+  211868: ($0, $1) => { window.dispatchEvent(new CustomEvent('geo-event', { detail: { data: [$0, $1] } })); },  
+ 211956: () => { if (typeof(Module['SDL3']) === 'undefined') { Module['SDL3'] = {}; } var SDL3 = Module['SDL3']; if (typeof(SDL3.JSVarToCPtr) === 'undefined') { SDL3.JSVarToCPtr = function(v) { return v; }; } if (typeof(SDL3.CPtrToHeap32Index) === 'undefined') { SDL3.CPtrToHeap32Index = function(ptr) { return ptr >>> 2; }; } },  
+ 212270: ($0) => { var str = UTF8ToString($0) + '\n\n' + 'Abort/Retry/Ignore/AlwaysIgnore? [ariA] :'; var reply = window.prompt(str, "i"); if (reply === null) { reply = "i"; } return reply.length === 1 ? reply.charCodeAt(0) : -1; },  
+ 212485: () => { Module['SDL3'].dummy_audio = {}; Module['SDL3'].dummy_audio.timers = []; Module['SDL3'].dummy_audio.timers[0] = undefined; Module['SDL3'].dummy_audio.timers[1] = undefined; },  
+ 212662: ($0, $1, $2, $3, $4) => { var a = Module['SDL3'].dummy_audio; if (a.timers[$0] !== undefined) { clearInterval(a.timers[$0]); } a.timers[$0] = setInterval(function() { dynCall('vi', $3, [$4]); }, ($1 / $2) * 1000); },  
+ 212854: ($0) => { var a = Module['SDL3'].dummy_audio; if (a.timers[$0] !== undefined) { clearInterval(a.timers[$0]); } a.timers[$0] = undefined; },  
+ 212985: ($0) => { var parms = new URLSearchParams(window.location.search); for (const [key, value] of parms) { if (key.startsWith("SDL_")) { var ckey = stringToNewUTF8(key); var cvalue = stringToNewUTF8(value); if ((ckey != 0) && (cvalue != 0)) { dynCall('iiii', $0, [ckey, cvalue, 1]); } _Emscripten_force_free(ckey); _Emscripten_force_free(cvalue); } } },  
+ 213326: () => { if (typeof(AudioContext) !== 'undefined') { return true; } else if (typeof(webkitAudioContext) !== 'undefined') { return true; } return false; },  
+ 213473: () => { if ((typeof(navigator.mediaDevices) !== 'undefined') && (typeof(navigator.mediaDevices.getUserMedia) !== 'undefined')) { return true; } else if (typeof(navigator.webkitGetUserMedia) !== 'undefined') { return true; } return false; },  
+ 213707: () => { var SDL3 = Module['SDL3']; if (typeof(SDL3.audio_playback) === 'undefined') { SDL3.audio_playback = {}; } if (typeof(SDL3.audio_recording) === 'undefined') { SDL3.audio_recording = {}; } if (!SDL3.audioContext) { if (typeof(AudioContext) !== 'undefined') { SDL3.audioContext = new AudioContext(); } else if (typeof(webkitAudioContext) !== 'undefined') { SDL3.audioContext = new webkitAudioContext(); } if (SDL3.audioContext) { if ((typeof navigator.userActivation) === 'undefined') { autoResumeAudioContext(SDL3.audioContext); } } } return (SDL3.audioContext !== undefined); },  
+ 214286: () => { return Module['SDL3'].audioContext.sampleRate; },  
+ 214337: ($0, $1, $2, $3) => { var SDL3 = Module['SDL3']; var have_microphone = function(stream) { if (SDL3.audio_recording.silenceTimer !== undefined) { clearInterval(SDL3.audio_recording.silenceTimer); SDL3.audio_recording.silenceTimer = undefined; SDL3.audio_recording.silenceBuffer = undefined } SDL3.audio_recording.mediaStreamNode = SDL3.audioContext.createMediaStreamSource(stream); SDL3.audio_recording.scriptProcessorNode = SDL3.audioContext.createScriptProcessor($1, $0, 1); SDL3.audio_recording.scriptProcessorNode.onaudioprocess = function(audioProcessingEvent) { if ((SDL3 === undefined) || (SDL3.audio_recording === undefined)) { return; } audioProcessingEvent.outputBuffer.getChannelData(0).fill(0.0); SDL3.audio_recording.currentRecordingBuffer = audioProcessingEvent.inputBuffer; dynCall('ip', $2, [$3]); }; SDL3.audio_recording.mediaStreamNode.connect(SDL3.audio_recording.scriptProcessorNode); SDL3.audio_recording.scriptProcessorNode.connect(SDL3.audioContext.destination); SDL3.audio_recording.stream = stream; }; var no_microphone = function(error) { }; SDL3.audio_recording.silenceBuffer = SDL3.audioContext.createBuffer($0, $1, SDL3.audioContext.sampleRate); SDL3.audio_recording.silenceBuffer.getChannelData(0).fill(0.0); var silence_callback = function() { SDL3.audio_recording.currentRecordingBuffer = SDL3.audio_recording.silenceBuffer; dynCall('ip', $2, [$3]); }; SDL3.audio_recording.silenceTimer = setInterval(silence_callback, ($1 / SDL3.audioContext.sampleRate) * 1000); if ((navigator.mediaDevices !== undefined) && (navigator.mediaDevices.getUserMedia !== undefined)) { navigator.mediaDevices.getUserMedia({ audio: true, video: false }).then(have_microphone).catch(no_microphone); } else if (navigator.webkitGetUserMedia !== undefined) { navigator.webkitGetUserMedia({ audio: true, video: false }, have_microphone, no_microphone); } },  
+ 216178: ($0, $1, $2, $3) => { var SDL3 = Module['SDL3']; SDL3.audio_playback.scriptProcessorNode = SDL3.audioContext['createScriptProcessor']($1, 0, $0); SDL3.audio_playback.scriptProcessorNode['onaudioprocess'] = function (e) { if ((SDL3 === undefined) || (SDL3.audio_playback === undefined)) { return; } if (SDL3.audio_playback.silenceTimer !== undefined) { clearInterval(SDL3.audio_playback.silenceTimer); SDL3.audio_playback.silenceTimer = undefined; SDL3.audio_playback.silenceBuffer = undefined; } SDL3.audio_playback.currentPlaybackBuffer = e['outputBuffer']; dynCall('ip', $2, [$3]); }; SDL3.audio_playback.scriptProcessorNode['connect'](SDL3.audioContext['destination']); if (SDL3.audioContext.state === 'suspended') { SDL3.audio_playback.silenceBuffer = SDL3.audioContext.createBuffer($0, $1, SDL3.audioContext.sampleRate); SDL3.audio_playback.silenceBuffer.getChannelData(0).fill(0.0); var silence_callback = function() { if ((typeof navigator.userActivation) !== 'undefined') { if (navigator.userActivation.hasBeenActive) { SDL3.audioContext.resume(); } } SDL3.audio_playback.currentPlaybackBuffer = SDL3.audio_playback.silenceBuffer; dynCall('ip', $2, [$3]); SDL3.audio_playback.currentPlaybackBuffer = undefined; }; SDL3.audio_playback.silenceTimer = setInterval(silence_callback, ($1 / SDL3.audioContext.sampleRate) * 1000); } },  
+ 217494: ($0) => { var SDL3 = Module['SDL3']; if ($0) { if (SDL3.audio_recording.silenceTimer !== undefined) { clearInterval(SDL3.audio_recording.silenceTimer); } if (SDL3.audio_recording.stream !== undefined) { var tracks = SDL3.audio_recording.stream.getAudioTracks(); for (var i = 0; i < tracks.length; i++) { SDL3.audio_recording.stream.removeTrack(tracks[i]); } } if (SDL3.audio_recording.scriptProcessorNode !== undefined) { SDL3.audio_recording.scriptProcessorNode.onaudioprocess = function(audioProcessingEvent) {}; SDL3.audio_recording.scriptProcessorNode.disconnect(); } if (SDL3.audio_recording.mediaStreamNode !== undefined) { SDL3.audio_recording.mediaStreamNode.disconnect(); } SDL3.audio_recording = undefined; } else { if (SDL3.audio_playback.scriptProcessorNode != undefined) { SDL3.audio_playback.scriptProcessorNode.disconnect(); } if (SDL3.audio_playback.silenceTimer !== undefined) { clearInterval(SDL3.audio_playback.silenceTimer); } SDL3.audio_playback = undefined; } if ((SDL3.audioContext !== undefined) && (SDL3.audio_playback === undefined) && (SDL3.audio_recording === undefined)) { SDL3.audioContext.close(); SDL3.audioContext = undefined; } },  
+ 218650: ($0, $1) => { var SDL3 = Module['SDL3']; var buf = SDL3.CPtrToHeap32Index($0); var numChannels = SDL3.audio_playback.currentPlaybackBuffer['numberOfChannels']; for (var c = 0; c < numChannels; ++c) { var channelData = SDL3.audio_playback.currentPlaybackBuffer['getChannelData'](c); if (channelData.length != $1) { throw 'Web Audio playback buffer length mismatch! Destination size: ' + channelData.length + ' samples vs expected ' + $1 + ' samples!'; } for (var j = 0; j < $1; ++j) { channelData[j] = HEAPF32[buf + (j * numChannels + c)]; } } },  
+ 219183: ($0, $1) => { var SDL3 = Module['SDL3']; var numChannels = SDL3.audio_recording.currentRecordingBuffer.numberOfChannels; for (var c = 0; c < numChannels; ++c) { var channelData = SDL3.audio_recording.currentRecordingBuffer.getChannelData(c); if (channelData.length != $1) { throw 'Web Audio recording buffer length mismatch! Destination size: ' + channelData.length + ' samples vs expected ' + $1 + ' samples!'; } if (numChannels == 1) { for (var j = 0; j < $1; ++j) { setValue($0 + (j * 4), channelData[j], 'float'); } } else { for (var j = 0; j < $1; ++j) { setValue($0 + (((j * numChannels) + c) * 4), channelData[j], 'float'); } } } },  
+ 219810: () => { Module['SDL3'].camera = {}; },  
+ 219842: () => { return (navigator.mediaDevices === undefined) ? 0 : 1; },  
+ 219901: ($0, $1, $2, $3, $4) => { const device = $0; const w = $1; const h = $2; const framerate_numerator = $3; const framerate_denominator = $4; const outcome = Module._SDLEmscriptenCameraPermissionOutcome; const iterate = Module._SDLEmscriptenThreadIterate; const constraints = {}; if ((w <= 0) || (h <= 0)) { constraints.video = true; } else { constraints.video = {}; constraints.video.width = w; constraints.video.height = h; } if ((framerate_numerator > 0) && (framerate_denominator > 0)) { var fps = framerate_numerator / framerate_denominator; constraints.video.frameRate = { ideal: fps }; } function grabNextCameraFrame() { const SDL3 = Module['SDL3']; if ((typeof(SDL3) === 'undefined') || (typeof(SDL3.camera) === 'undefined') || (typeof(SDL3.camera.stream) === 'undefined')) { return; } const nextframems = SDL3.camera.next_frame_time; const now = performance.now(); if (now >= nextframems) { iterate(device); while (SDL3.camera.next_frame_time < now) { SDL3.camera.next_frame_time += SDL3.camera.fpsincrms; } } requestAnimationFrame(grabNextCameraFrame); } navigator.mediaDevices.getUserMedia(constraints) .then((stream) => { const settings = stream.getVideoTracks()[0].getSettings(); const actualw = settings.width; const actualh = settings.height; const actualfps = settings.frameRate; console.log("Camera is opened! Actual spec: (" + actualw + "x" + actualh + "), fps=" + actualfps); if (outcome(device, 1, actualw, actualh, actualfps)) { const video = document.createElement("video"); video.width = actualw; video.height = actualh; video.style.display = 'none'; video.srcObject = stream; const canvas = document.createElement("canvas"); canvas.width = actualw; canvas.height = actualh; canvas.style.display = 'none'; const ctx2d = canvas.getContext('2d'); const SDL3 = Module['SDL3']; SDL3.camera.width = actualw; SDL3.camera.height = actualh; SDL3.camera.fps = actualfps; SDL3.camera.fpsincrms = 1000.0 / actualfps; SDL3.camera.stream = stream; SDL3.camera.video = video; SDL3.camera.canvas = canvas; SDL3.camera.ctx2d = ctx2d; SDL3.camera.next_frame_time = performance.now(); video.play(); video.addEventListener('loadedmetadata', () => { grabNextCameraFrame(); }); } }) .catch((err) => { console.error("Tried to open camera but it threw an error! " + err.name + ": " + err.message); outcome(device, 0, 0, 0, 0); }); },  
+ 222207: () => { const SDL3 = Module['SDL3']; if ((typeof(SDL3) === 'undefined') || (typeof(SDL3.camera) === 'undefined') || (typeof(SDL3.camera.stream) === 'undefined')) { return; } SDL3.camera.stream.getTracks().forEach(track => track.stop()); SDL3.camera = {}; },  
+ 222458: ($0, $1, $2) => { const w = $0; const h = $1; const rgba = $2; const SDL3 = Module['SDL3']; if ((typeof(SDL3) === 'undefined') || (typeof(SDL3.camera) === 'undefined') || (typeof(SDL3.camera.ctx2d) === 'undefined')) { return 0; } SDL3.camera.ctx2d.drawImage(SDL3.camera.video, 0, 0, w, h); const imgrgba = SDL3.camera.ctx2d.getImageData(0, 0, w, h).data; HEAPU8.set(imgrgba, rgba); return 1; },  
+ 222836: () => { if (typeof(Module['SDL3']) !== 'undefined') { Module['SDL3'].camera = undefined; } },  
+ 222923: ($0) => { let gamepads = navigator['getGamepads'](); if (!gamepads) { return 0; } let gamepad = gamepads[$0]; if (!gamepad || !gamepad['vibrationActuator']) { return 0; } return 1; },  
+ 223098: ($0, $1, $2) => { let gamepads = navigator['getGamepads'](); if (!gamepads) { return 0; } let gamepad = gamepads[$0]; if (!gamepad || !gamepad['vibrationActuator']) { return 0; } gamepad['vibrationActuator']['playEffect']('dual-rumble', { 'startDelay': 0, 'duration': 3000, 'weakMagnitude': $2 / 0xFFFF, 'strongMagnitude': $1 / 0xFFFF, }); return 1; },  
+ 223434: ($0, $1, $2, $3) => { var w = $0; var h = $1; var pixels = $2; var canvasId = UTF8ToString($3); var canvas = document.querySelector(canvasId); var SDL3 = Module['SDL3']; if (SDL3.ctxCanvas !== canvas) { SDL3.ctx = Browser.createContext(canvas, false, true); if (!SDL3.ctx) { return false; } SDL3.ctxCanvas = canvas; } if (SDL3.w !== w || SDL3.h !== h || SDL3.imageCtx !== SDL3.ctx) { SDL3.image = SDL3.ctx.createImageData(w, h); SDL3.w = w; SDL3.h = h; SDL3.imageCtx = SDL3.ctx; } var data = SDL3.image.data; var src = pixels / 4; if (SDL3.data32Data !== data) { SDL3.data32 = new Int32Array(data.buffer); SDL3.data32Data = data; } var data32 = SDL3.data32; data32.set(HEAP32.subarray(src, src + data32.length)); SDL3.ctx.putImageData(SDL3.image, 0, 0); return true; },  
+ 224183: () => { var SDL3 = Module['SDL3']; SDL3['mouse_x'] = 0; SDL3['mouse_y'] = 0; SDL3['mouse_buttons'] = []; for (var i = 0; i < 5; ++i) { SDL3['mouse_buttons'][i] = false; } document.addEventListener('mousemove', function(e) { var SDL3 = Module['SDL3']; SDL3['mouse_x'] = e.clientX; SDL3['mouse_y'] = e.clientY; }); document.addEventListener('mousedown', function(e) { var SDL3 = Module['SDL3']; if (0 <= e.button && e.button < SDL3['mouse_buttons'].length) { SDL3['mouse_buttons'][e.button] = true; } }); document.addEventListener('mouseup', function(e) { var SDL3 = Module['SDL3']; if (0 <= e.button && e.button < SDL3['mouse_buttons'].length) { SDL3['mouse_buttons'][e.button] = false; } }); },  
+ 224871: ($0, $1, $2, $3, $4) => { var w = $0; var h = $1; var hot_x = $2; var hot_y = $3; var pixels = $4; var canvas = document.createElement("canvas"); canvas.width = w; canvas.height = h; var ctx = canvas.getContext("2d"); var image = ctx.createImageData(w, h); var data = image.data; var src = pixels / 4; var data32 = new Int32Array(data.buffer); data32.set(HEAP32.subarray(src, src + data32.length)); ctx.putImageData(image, 0, 0); var url = hot_x === 0 && hot_y === 0 ? "url(" + canvas.toDataURL() + "), auto" : "url(" + canvas.toDataURL() + ") " + hot_x + " " + hot_y + ", auto"; var urlBuf = _SDL_malloc(url.length + 1); stringToUTF8(url, urlBuf, url.length + 1); return urlBuf; },  
+ 225529: ($0) => { if (Module['canvas']) { Module['canvas'].style['cursor'] = UTF8ToString($0); } },  
+ 225612: () => { if (Module['canvas']) { Module['canvas'].style['cursor'] = 'none'; } },  
+ 225681: () => { return Module['SDL3']['mouse_x']; },  
+ 225719: () => { return Module['SDL3']['mouse_y']; },  
+ 225757: ($0) => { return Module['SDL3']['mouse_buttons'][$0]; },  
+ 225805: ($0) => { var data = $0; document.sdlEventHandlerLockKeysCheck = function(event) { if ((event.key != "CapsLock") && (event.key != "NumLock") && (event.key != "ScrollLock")) { _Emscripten_HandleLockKeysCheck(Module['SDL3'].JSVarToCPtr(data), event.getModifierState("CapsLock"), event.getModifierState("NumLock"), event.getModifierState("ScrollLock")); } }; document.addEventListener("keydown", document.sdlEventHandlerLockKeysCheck); },  
+ 226232: () => { document.removeEventListener("keydown", document.sdlEventHandlerLockKeysCheck); },  
+ 226316: ($0) => { var target = document; if (target) { target.sdlEventHandlerMouseButtonUpGlobal = function(event) { var SDL3 = Module['SDL3']; var d = SDL3.makePointerEventCStruct(0, 0, event); if (d != 0) { _Emscripten_HandleMouseButtonUpGlobal(SDL3.JSVarToCPtr($0), d); _SDL_free(d); } }; target.addEventListener("pointerup", target.sdlEventHandlerMouseButtonUpGlobal); } },  
+ 226677: ($0) => { var SDL3 = Module['SDL3']; if (SDL3.makePointerEventCStruct === undefined) { SDL3.makePointerEventCStruct = function(left, top, event) { var ptrtype = 0; if (event.pointerType == "mouse") { ptrtype = 1; } else if (event.pointerType == "touch") { ptrtype = 2; } else if (event.pointerType == "pen") { ptrtype = 3; } else { return 0; } var ptr = _SDL_malloc($0); if (ptr != 0) { var idx = SDL3.CPtrToHeap32Index(ptr); HEAP32[idx++] = ptrtype; HEAP32[idx++] = event.pointerId; HEAP32[idx++] = (typeof(event.button) !== "undefined") ? event.button : -1; HEAP32[idx++] = event.buttons; HEAP32[idx++] = (event.type == "pointerdown") ? 1 : 0; HEAPF32[idx++] = event.movementX; HEAPF32[idx++] = event.movementY; HEAPF32[idx++] = event.clientX - left; HEAPF32[idx++] = event.clientY - top; if (ptrtype == 3) { HEAPF32[idx++] = event.pressure; HEAPF32[idx++] = event.tangentialPressure; HEAPF32[idx++] = event.tiltX; HEAPF32[idx++] = event.tiltY; HEAPF32[idx++] = event.twist; } } return ptr; }; } },  
+ 227669: ($0) => { var id = UTF8ToString($0); try { var canvas = document.querySelector(id); if (canvas) { return canvas === document.activeElement; } } catch (e) { } return false; },  
+ 227835: () => { return document.hasFocus(); },  
+ 227867: () => { var target = document; if (target) { target.removeEventListener("pointerup", target.sdlEventHandlerMouseButtonUpGlobal); target.sdlEventHandlerMouseButtonUpGlobal = undefined; } },  
+ 228049: () => { return document.body.clientWidth; },  
+ 228087: () => { return document.body.clientHeight; },  
+ 228126: () => { return window.innerWidth; },  
+ 228156: () => { return window.innerHeight; },  
+ 228187: () => { return window.outerWidth; },  
+ 228217: () => { return window.outerHeight; },  
+ 228248: () => { return window.pageXOffset; },  
+ 228279: () => { return window.pageYOffset; },  
+ 228310: ($0, $1) => { var target = document.querySelector(UTF8ToString($1)); if (target) { var SDL3 = Module['SDL3']; var data = $0; target.sdlEventHandlerPointerEnter = function(event) { var rect = target.getBoundingClientRect(); var d = SDL3.makePointerEventCStruct(rect.left, rect.top, event); if (d != 0) { _Emscripten_HandlePointerEnter(SDL3.JSVarToCPtr(data), d); _SDL_free(d); } }; target.sdlEventHandlerPointerLeave = function(event) { var rect = target.getBoundingClientRect(); var d = SDL3.makePointerEventCStruct(rect.left, rect.top, event); if (d != 0) { _Emscripten_HandlePointerLeave(SDL3.JSVarToCPtr(data), d); _SDL_free(d); } }; target.sdlEventHandlerPointerGeneric = function(event) { var rect = target.getBoundingClientRect(); var d = SDL3.makePointerEventCStruct(rect.left, rect.top, event); if (d != 0) { _Emscripten_HandlePointerGeneric(SDL3.JSVarToCPtr(data), d); _SDL_free(d); } }; target.style.touchAction = "none"; target.addEventListener("pointerenter", target.sdlEventHandlerPointerEnter); target.addEventListener("pointerleave", target.sdlEventHandlerPointerLeave); target.addEventListener("pointercancel", target.sdlEventHandlerPointerLeave); target.addEventListener("pointerdown", target.sdlEventHandlerPointerGeneric); target.addEventListener("pointermove", target.sdlEventHandlerPointerGeneric); target.addEventListener("pointerup", target.sdlEventHandlerPointerGeneric); } },  
+ 229698: ($0, $1, $2) => { var target = document.querySelector(UTF8ToString($1)); if (target) { var data = $0; var SDL3 = Module['SDL3']; var makeDropEventCStruct = function(event) { var ptr = 0; ptr = _SDL_malloc($2); if (ptr != 0) { var idx = ptr >> 2; var rect = target.getBoundingClientRect(); HEAP32[idx++] = event.clientX - rect.left; HEAP32[idx++] = event.clientY - rect.top; } return ptr; }; SDL3.eventHandlerDropDragover = function(event) { event.preventDefault(); var d = makeDropEventCStruct(event); if (d != 0) { _Emscripten_SendDragEvent(data, d); _SDL_free(d); } }; target.addEventListener("dragover", SDL3.eventHandlerDropDragover); SDL3.drop_count = 0; try { FS.mkdir("/tmp/filedrop"); } catch (e) {} SDL3.eventHandlerDropDrop = function(event) { event.preventDefault(); if (event.dataTransfer.types.includes("text/plain")) { let plain_text = stringToNewUTF8(event.dataTransfer.getData("text/plain")); _Emscripten_SendDragTextEvent(data, plain_text); _Emscripten_force_free(plain_text); } else if (event.dataTransfer.types.includes("Files")) { let files_read = 0; const files_to_read = event.dataTransfer.files.length; for (let i = 0; i < files_to_read; i++) { const file = event.dataTransfer.files.item(i); const file_reader = new FileReader(); file_reader.readAsArrayBuffer(file); file_reader.onload = function(event) { const fs_dropdir = `/tmp/filedrop/${SDL3.drop_count}`; SDL3.drop_count += 1; const fs_filepath = `${fs_dropdir}/${file.name}`; const c_fs_filepath = stringToNewUTF8(fs_filepath); const contents_array8 = new Uint8Array(event.target.result); try { FS.mkdir(fs_dropdir); var stream = FS.open(fs_filepath, "w"); FS.write(stream, contents_array8, 0, contents_array8.length, 0); FS.close(stream); _Emscripten_SendDragFileEvent(data, c_fs_filepath); } catch (e) { } _Emscripten_force_free(c_fs_filepath); onFileRead(); }; file_reader.onerror = function(event) { onFileRead(); }; } function onFileRead() { ++files_read; if (files_read === files_to_read) { _Emscripten_SendDragCompleteEvent(data); } } } _Emscripten_SendDragCompleteEvent(data); }; target.addEventListener("drop", SDL3.eventHandlerDropDrop); SDL3.eventHandlerDropDragend = function(event) { event.preventDefault(); _Emscripten_SendDragCompleteEvent(data); }; target.addEventListener("dragend", SDL3.eventHandlerDropDragend); target.addEventListener("dragleave", SDL3.eventHandlerDropDragend); } },  
+ 232065: ($0) => { var target = document.querySelector(UTF8ToString($0)); if (target) { var SDL3 = Module['SDL3']; target.removeEventListener("dragleave", SDL3.eventHandlerDropDragend); target.removeEventListener("dragend", SDL3.eventHandlerDropDragend); target.removeEventListener("drop", SDL3.eventHandlerDropDrop); SDL3.drop_count = undefined; function recursive_remove(dirpath) { FS.readdir(dirpath).forEach((filename) => { const p = `${dirpath}/${filename}`; const p_s = FS.stat(p); if (FS.isFile(p_s.mode)) { FS.unlink(p); } else if (FS.isDir(p)) { recursive_remove(p); } }); FS.rmdir(dirpath); }("/tmp/filedrop"); FS.rmdir("/tmp/filedrop"); target.removeEventListener("dragover", SDL3.eventHandlerDropDragover); SDL3.eventHandlerDropDragover = undefined; SDL3.eventHandlerDropDrop = undefined; SDL3.eventHandlerDropDragend = undefined; } },  
+ 232895: ($0) => { var target = document.querySelector(UTF8ToString($0)); if (target) { target.removeEventListener("pointerenter", target.sdlEventHandlerPointerEnter); target.removeEventListener("pointerleave", target.sdlEventHandlerPointerLeave); target.removeEventListener("pointercancel", target.sdlEventHandlerPointerLeave); target.removeEventListener("pointerdown", target.sdlEventHandlerPointerGeneric); target.removeEventListener("pointermove", target.sdlEventHandlerPointerGeneric); target.removeEventListener("pointerup", target.sdlEventHandlerPointerGeneric); target.style.touchAction = ""; target.sdlEventHandlerPointerEnter = undefined; target.sdlEventHandlerPointerLeave = undefined; target.sdlEventHandlerPointerGeneric = undefined; } },  
+ 233629: () => { if (!window.matchMedia) { return -1; } if (window.matchMedia('(prefers-color-scheme: light)').matches) { return 0; } if (window.matchMedia('(prefers-color-scheme: dark)').matches) { return 1; } return -1; },  
+ 233838: () => { if (typeof(Module['SDL3']) !== 'undefined') { var SDL3 = Module['SDL3']; SDL3.themeChangedMatchMedia.removeEventListener('change', SDL3.eventHandlerThemeChanged); SDL3.themeChangedMatchMedia = undefined; SDL3.eventHandlerThemeChanged = undefined; } },  
+ 234091: () => { return window.innerWidth; },  
+ 234121: () => { return window.innerHeight; },  
+ 234152: ($0) => { Module['requestFullscreen'] = function(lockPointer, resizeCanvas) { _requestFullscreenThroughSDL($0); }; },  
+ 234261: ($0, $1) => { var pngData = HEAPU8.buffer instanceof ArrayBuffer ? HEAPU8.subarray($0, $0 + $1) : HEAPU8.slice($0, $0 + $1); var blob = new Blob([pngData], {type: 'image/png'}); var url = URL.createObjectURL(blob); var link = document.querySelector("link[rel~='icon']"); if (!link) { link = document.createElement('link'); link.rel = 'icon'; link.type = 'image/png'; document.head.appendChild(link); } if (link.href && link.href.startsWith('blob:')) { URL.revokeObjectURL(link.href); } link.href = url; },  
+ 234754: () => { Module['requestFullscreen'] = function(lockPointer, resizeCanvas) {}; },  
+ 234828: () => { return window.innerWidth; },  
+ 234858: () => { return window.innerHeight; },  
+ 234889: ($0) => { var canvas = document.querySelector(UTF8ToString($0)); canvas.SDL3_original_position = canvas.style.position; canvas.SDL3_original_top = canvas.style.top; canvas.SDL3_original_left = canvas.style.left; var div = document.createElement('div'); div.id = 'SDL3_fill_document_background_elements'; div.SDL3_canvas = canvas; div.SDL3_canvas_parent = canvas.parentNode; div.SDL3_canvas_nextsib = canvas.nextSibling; var children = Array.from(document.body.children); for (var child of children) { div.appendChild(child); } document.body.appendChild(div); div.style.display = 'none'; document.body.appendChild(canvas); canvas.style.position = 'fixed'; canvas.style.top = '0'; canvas.style.left = '0'; },  
+ 235587: () => { var div = document.getElementById('SDL3_fill_document_background_elements'); if (div) { if (div.SDL3_canvas_nextsib) { div.SDL3_canvas_parent.insertBefore(div.SDL3_canvas, div.SDL3_canvas_nextsib); } else { div.SDL3_canvas_parent.appendChild(div.SDL3_canvas); } while (div.firstChild) { document.body.insertBefore(div.firstChild, div); } div.SDL3_canvas.style.position = div.SDL3_canvas.SDL3_original_position; div.SDL3_canvas.style.top = div.SDL3_canvas.SDL3_original_top; div.SDL3_canvas.style.left = div.SDL3_canvas.SDL3_original_left; div.remove(); } },  
+ 236146: () => { if (window.matchMedia) { var SDL3 = Module['SDL3']; SDL3.eventHandlerThemeChanged = function(event) { _Emscripten_SendSystemThemeChangedEvent(); }; SDL3.themeChangedMatchMedia = window.matchMedia('(prefers-color-scheme: dark)'); SDL3.themeChangedMatchMedia.addEventListener('change', SDL3.eventHandlerThemeChanged); } },  
+ 236468: ($0, $1, $2, $3, $4) => { var title = UTF8ToString($0); var message = UTF8ToString($1); var background = UTF8ToString($2); var color = UTF8ToString($3); var id = UTF8ToString($4); var dialog = document.createElement("dialog"); dialog.classList.add("SDL3_messagebox"); dialog.id = id; dialog.style.color = color; dialog.style.backgroundColor = background; document.body.append(dialog); var h1 = document.createElement("h1"); h1.innerText = title; dialog.append(h1); var p = document.createElement("p"); p.innerText = message; dialog.append(p); dialog.showModal(); },  
+ 237009: ($0, $1, $2, $3, $4, $5, $6, $7) => { var dialog_id = UTF8ToString($0); var text = UTF8ToString($1); var responseId = $2; var clickOnReturn = $3; var clickOnEscape = $4; var border = UTF8ToString($5); var background = UTF8ToString($6); var hovered = UTF8ToString($7); var dialog = document.getElementById(dialog_id); if (!dialog) { return false; } var button = document.createElement("button"); button.innerText = text; button.style.borderColor = border; button.style.backgroundColor = background; dialog.addEventListener('keydown', function(e) { if (clickOnReturn && e.key === "Enter") { e.preventDefault(); button.click(); } else if (clickOnEscape && e.key === "Escape") { e.preventDefault(); button.click(); } }); dialog.addEventListener('cancel', function(e){ e.preventDefault(); }); button.onmouseenter = function(e){ button.style.backgroundColor = hovered; }; button.onmouseleave = function(e){ button.style.backgroundColor = background; }; button.onclick = function(e) { dialog.close(responseId); }; dialog.append(button); return true; },  
+ 238018: ($0) => { var dialog_id = UTF8ToString($0); var dialog = document.getElementById(dialog_id); if (!dialog) { return false; } return dialog.open; },  
+ 238156: ($0) => { var dialog_id = UTF8ToString($0); var dialog = document.getElementById(dialog_id); if (!dialog) { return 0; } try { return parseInt(dialog.returnValue); } catch(e) { return 0; } },  
+ 238338: ($0, $1) => { alert(UTF8ToString($0) + "\n\n" + UTF8ToString($1)); }
 };
 function SDL_GetEmscriptenJoystickVendor(device_index) { let gamepad = navigator['getGamepads']()[device_index]; let vendor_str = 'Vendor: '; if (gamepad['id']['indexOf'](vendor_str) > 0) { let vendor_str_index = gamepad['id']['indexOf'](vendor_str) + vendor_str['length']; return parseInt(gamepad['id']['substr'](vendor_str_index, 4), 16); } let id_split = gamepad['id']['split']('-'); if (id_split['length'] > 1 && !isNaN(parseInt(id_split[0], 16))) { return parseInt(id_split[0], 16); } return 0; }
 function SDL_GetEmscriptenJoystickProduct(device_index) { let gamepad = navigator['getGamepads']()[device_index]; let product_str = 'Product: '; if (gamepad['id']['indexOf'](product_str) > 0) { let product_str_index = gamepad['id']['indexOf'](product_str) + product_str['length']; return parseInt(gamepad['id']['substr'](product_str_index, 4), 16); } let id_split = gamepad['id']['split']('-'); if (id_split['length'] > 1 && !isNaN(parseInt(id_split[1], 16))) { return parseInt(id_split[1], 16); } return 0; }
@@ -8253,10 +8390,16 @@ var _main = Module['_main'] = makeInvalidEarlyAccess('_main');
 var _malloc = Module['_malloc'] = makeInvalidEarlyAccess('_malloc');
 var _free = Module['_free'] = makeInvalidEarlyAccess('_free');
 var _geo_sync_position = Module['_geo_sync_position'] = makeInvalidEarlyAccess('_geo_sync_position');
+var _fastcoord_get = Module['_fastcoord_get'] = makeInvalidEarlyAccess('_fastcoord_get');
 var _geo_lock = Module['_geo_lock'] = makeInvalidEarlyAccess('_geo_lock');
 var _geo_unlock = Module['_geo_unlock'] = makeInvalidEarlyAccess('_geo_unlock');
+var _geo_point_insert = Module['_geo_point_insert'] = makeInvalidEarlyAccess('_geo_point_insert');
+var _geo_point_update = Module['_geo_point_update'] = makeInvalidEarlyAccess('_geo_point_update');
+var _geo_point_update_simple = Module['_geo_point_update_simple'] = makeInvalidEarlyAccess('_geo_point_update_simple');
+var _geo_point_queue = Module['_geo_point_queue'] = makeInvalidEarlyAccess('_geo_point_queue');
 var _geo_add_tile = Module['_geo_add_tile'] = makeInvalidEarlyAccess('_geo_add_tile');
 var _geo_add_tile_simple = Module['_geo_add_tile_simple'] = makeInvalidEarlyAccess('_geo_add_tile_simple');
+var _geo_point_insert_simple = Module['_geo_point_insert_simple'] = makeInvalidEarlyAccess('_geo_point_insert_simple');
 var _geo_get_tiles = Module['_geo_get_tiles'] = makeInvalidEarlyAccess('_geo_get_tiles');
 var _geo_get_free = Module['_geo_get_free'] = makeInvalidEarlyAccess('_geo_get_free');
 var _geo_get_tiles_free = Module['_geo_get_tiles_free'] = makeInvalidEarlyAccess('_geo_get_tiles_free');
@@ -8292,6 +8435,7 @@ var _geo_get_integrity = Module['_geo_get_integrity'] = makeInvalidEarlyAccess('
 var _geo_get_integrity_free = Module['_geo_get_integrity_free'] = makeInvalidEarlyAccess('_geo_get_integrity_free');
 var _geo_get_integrity_next = Module['_geo_get_integrity_next'] = makeInvalidEarlyAccess('_geo_get_integrity_next');
 var _geo_get_integrity_get_text = Module['_geo_get_integrity_get_text'] = makeInvalidEarlyAccess('_geo_get_integrity_get_text');
+var _geo_sqlite3_nuke = Module['_geo_sqlite3_nuke'] = makeInvalidEarlyAccess('_geo_sqlite3_nuke');
 var _geo_sqlite3_media_get = Module['_geo_sqlite3_media_get'] = makeInvalidEarlyAccess('_geo_sqlite3_media_get');
 var _geo_sqlite3_media_update = Module['_geo_sqlite3_media_update'] = makeInvalidEarlyAccess('_geo_sqlite3_media_update');
 var _geo_sqlite3_media_delete = Module['_geo_sqlite3_media_delete'] = makeInvalidEarlyAccess('_geo_sqlite3_media_delete');
@@ -8302,6 +8446,9 @@ var _geo_sqlite3_rollback = Module['_geo_sqlite3_rollback'] = makeInvalidEarlyAc
 var _geo_sqlite3_errmsg = Module['_geo_sqlite3_errmsg'] = makeInvalidEarlyAccess('_geo_sqlite3_errmsg');
 var _geosdl_media_reload = Module['_geosdl_media_reload'] = makeInvalidEarlyAccess('_geosdl_media_reload');
 var _geosdl_media_set_png = Module['_geosdl_media_set_png'] = makeInvalidEarlyAccess('_geosdl_media_set_png');
+var _geo_create_spline = Module['_geo_create_spline'] = makeInvalidEarlyAccess('_geo_create_spline');
+var _geo_spline_at = Module['_geo_spline_at'] = makeInvalidEarlyAccess('_geo_spline_at');
+var _geo_spline_free = Module['_geo_spline_free'] = makeInvalidEarlyAccess('_geo_spline_free');
 var _SDL_malloc = Module['_SDL_malloc'] = makeInvalidEarlyAccess('_SDL_malloc');
 var _SDL_calloc = Module['_SDL_calloc'] = makeInvalidEarlyAccess('_SDL_calloc');
 var _SDL_free = Module['_SDL_free'] = makeInvalidEarlyAccess('_SDL_free');
@@ -8327,6 +8474,7 @@ var _emscripten_builtin_memalign = makeInvalidEarlyAccess('_emscripten_builtin_m
 var __emscripten_run_callback_on_thread = makeInvalidEarlyAccess('__emscripten_run_callback_on_thread');
 var __emscripten_set_offscreencanvas_size_on_thread = makeInvalidEarlyAccess('__emscripten_set_offscreencanvas_size_on_thread');
 var __emscripten_thread_init = makeInvalidEarlyAccess('__emscripten_thread_init');
+var ___set_thread_state = makeInvalidEarlyAccess('___set_thread_state');
 var __emscripten_thread_crashed = makeInvalidEarlyAccess('__emscripten_thread_crashed');
 var _emscripten_stack_get_end = makeInvalidEarlyAccess('_emscripten_stack_get_end');
 var _emscripten_stack_get_base = makeInvalidEarlyAccess('_emscripten_stack_get_base');
@@ -8383,6 +8531,8 @@ var __wasmfs_opfs_record_entry = makeInvalidEarlyAccess('__wasmfs_opfs_record_en
 var _wasmfs_create_file = makeInvalidEarlyAccess('_wasmfs_create_file');
 var _wasmfs_unmount = makeInvalidEarlyAccess('_wasmfs_unmount');
 var _wasmfs_flush = makeInvalidEarlyAccess('_wasmfs_flush');
+var _geo_scrw = Module['_geo_scrw'] = makeInvalidEarlyAccess('_geo_scrw');
+var _geo_scrh = Module['_geo_scrh'] = makeInvalidEarlyAccess('_geo_scrh');
 var _context = Module['_context'] = makeInvalidEarlyAccess('_context');
 var _position = Module['_position'] = makeInvalidEarlyAccess('_position');
 var _update = Module['_update'] = makeInvalidEarlyAccess('_update');
@@ -8395,10 +8545,16 @@ function assignWasmExports(wasmExports) {
   assert(typeof wasmExports['malloc'] != 'undefined', 'missing Wasm export: malloc');
   assert(typeof wasmExports['free'] != 'undefined', 'missing Wasm export: free');
   assert(typeof wasmExports['geo_sync_position'] != 'undefined', 'missing Wasm export: geo_sync_position');
+  assert(typeof wasmExports['fastcoord_get'] != 'undefined', 'missing Wasm export: fastcoord_get');
   assert(typeof wasmExports['geo_lock'] != 'undefined', 'missing Wasm export: geo_lock');
   assert(typeof wasmExports['geo_unlock'] != 'undefined', 'missing Wasm export: geo_unlock');
+  assert(typeof wasmExports['geo_point_insert'] != 'undefined', 'missing Wasm export: geo_point_insert');
+  assert(typeof wasmExports['geo_point_update'] != 'undefined', 'missing Wasm export: geo_point_update');
+  assert(typeof wasmExports['geo_point_update_simple'] != 'undefined', 'missing Wasm export: geo_point_update_simple');
+  assert(typeof wasmExports['geo_point_queue'] != 'undefined', 'missing Wasm export: geo_point_queue');
   assert(typeof wasmExports['geo_add_tile'] != 'undefined', 'missing Wasm export: geo_add_tile');
   assert(typeof wasmExports['geo_add_tile_simple'] != 'undefined', 'missing Wasm export: geo_add_tile_simple');
+  assert(typeof wasmExports['geo_point_insert_simple'] != 'undefined', 'missing Wasm export: geo_point_insert_simple');
   assert(typeof wasmExports['geo_get_tiles'] != 'undefined', 'missing Wasm export: geo_get_tiles');
   assert(typeof wasmExports['geo_get_free'] != 'undefined', 'missing Wasm export: geo_get_free');
   assert(typeof wasmExports['geo_get_tiles_free'] != 'undefined', 'missing Wasm export: geo_get_tiles_free');
@@ -8434,6 +8590,7 @@ function assignWasmExports(wasmExports) {
   assert(typeof wasmExports['geo_get_integrity_free'] != 'undefined', 'missing Wasm export: geo_get_integrity_free');
   assert(typeof wasmExports['geo_get_integrity_next'] != 'undefined', 'missing Wasm export: geo_get_integrity_next');
   assert(typeof wasmExports['geo_get_integrity_get_text'] != 'undefined', 'missing Wasm export: geo_get_integrity_get_text');
+  assert(typeof wasmExports['geo_sqlite3_nuke'] != 'undefined', 'missing Wasm export: geo_sqlite3_nuke');
   assert(typeof wasmExports['geo_sqlite3_media_get'] != 'undefined', 'missing Wasm export: geo_sqlite3_media_get');
   assert(typeof wasmExports['geo_sqlite3_media_update'] != 'undefined', 'missing Wasm export: geo_sqlite3_media_update');
   assert(typeof wasmExports['geo_sqlite3_media_delete'] != 'undefined', 'missing Wasm export: geo_sqlite3_media_delete');
@@ -8444,6 +8601,9 @@ function assignWasmExports(wasmExports) {
   assert(typeof wasmExports['geo_sqlite3_errmsg'] != 'undefined', 'missing Wasm export: geo_sqlite3_errmsg');
   assert(typeof wasmExports['geosdl_media_reload'] != 'undefined', 'missing Wasm export: geosdl_media_reload');
   assert(typeof wasmExports['geosdl_media_set_png'] != 'undefined', 'missing Wasm export: geosdl_media_set_png');
+  assert(typeof wasmExports['geo_create_spline'] != 'undefined', 'missing Wasm export: geo_create_spline');
+  assert(typeof wasmExports['geo_spline_at'] != 'undefined', 'missing Wasm export: geo_spline_at');
+  assert(typeof wasmExports['geo_spline_free'] != 'undefined', 'missing Wasm export: geo_spline_free');
   assert(typeof wasmExports['SDL_malloc'] != 'undefined', 'missing Wasm export: SDL_malloc');
   assert(typeof wasmExports['SDL_calloc'] != 'undefined', 'missing Wasm export: SDL_calloc');
   assert(typeof wasmExports['SDL_free'] != 'undefined', 'missing Wasm export: SDL_free');
@@ -8469,6 +8629,7 @@ function assignWasmExports(wasmExports) {
   assert(typeof wasmExports['_emscripten_run_callback_on_thread'] != 'undefined', 'missing Wasm export: _emscripten_run_callback_on_thread');
   assert(typeof wasmExports['_emscripten_set_offscreencanvas_size_on_thread'] != 'undefined', 'missing Wasm export: _emscripten_set_offscreencanvas_size_on_thread');
   assert(typeof wasmExports['_emscripten_thread_init'] != 'undefined', 'missing Wasm export: _emscripten_thread_init');
+  assert(typeof wasmExports['__set_thread_state'] != 'undefined', 'missing Wasm export: __set_thread_state');
   assert(typeof wasmExports['_emscripten_thread_crashed'] != 'undefined', 'missing Wasm export: _emscripten_thread_crashed');
   assert(typeof wasmExports['emscripten_stack_get_end'] != 'undefined', 'missing Wasm export: emscripten_stack_get_end');
   assert(typeof wasmExports['emscripten_stack_get_base'] != 'undefined', 'missing Wasm export: emscripten_stack_get_base');
@@ -8525,145 +8686,160 @@ function assignWasmExports(wasmExports) {
   assert(typeof wasmExports['wasmfs_create_file'] != 'undefined', 'missing Wasm export: wasmfs_create_file');
   assert(typeof wasmExports['wasmfs_unmount'] != 'undefined', 'missing Wasm export: wasmfs_unmount');
   assert(typeof wasmExports['wasmfs_flush'] != 'undefined', 'missing Wasm export: wasmfs_flush');
+  assert(typeof wasmExports['geo_scrw'] != 'undefined', 'missing Wasm export: geo_scrw');
+  assert(typeof wasmExports['geo_scrh'] != 'undefined', 'missing Wasm export: geo_scrh');
   assert(typeof wasmExports['context'] != 'undefined', 'missing Wasm export: context');
   assert(typeof wasmExports['position'] != 'undefined', 'missing Wasm export: position');
   assert(typeof wasmExports['update'] != 'undefined', 'missing Wasm export: update');
   assert(typeof wasmExports['shmem'] != 'undefined', 'missing Wasm export: shmem');
   assert(typeof wasmExports['__indirect_function_table'] != 'undefined', 'missing Wasm export: __indirect_function_table');
-  _main = Module['_main'] = createExportWrapper('__main_argc_argv', 2);
-  _malloc = Module['_malloc'] = createExportWrapper('malloc', 1);
-  _free = Module['_free'] = createExportWrapper('free', 1);
-  _geo_sync_position = Module['_geo_sync_position'] = createExportWrapper('geo_sync_position', 1);
-  _geo_lock = Module['_geo_lock'] = createExportWrapper('geo_lock', 1);
-  _geo_unlock = Module['_geo_unlock'] = createExportWrapper('geo_unlock', 1);
-  _geo_add_tile = Module['_geo_add_tile'] = createExportWrapper('geo_add_tile', 7);
-  _geo_add_tile_simple = Module['_geo_add_tile_simple'] = createExportWrapper('geo_add_tile_simple', 9);
-  _geo_get_tiles = Module['_geo_get_tiles'] = createExportWrapper('geo_get_tiles', 1);
-  _geo_get_free = Module['_geo_get_free'] = createExportWrapper('geo_get_free', 1);
-  _geo_get_tiles_free = Module['_geo_get_tiles_free'] = createExportWrapper('geo_get_tiles_free', 1);
-  _geo_get_tiles_next = Module['_geo_get_tiles_next'] = createExportWrapper('geo_get_tiles_next', 1);
-  _geo_tile_set_image = Module['_geo_tile_set_image'] = createExportWrapper('geo_tile_set_image', 2);
-  _geo_tile_set_color = Module['_geo_tile_set_color'] = createExportWrapper('geo_tile_set_color', 2);
-  _geo_tile_set_type = Module['_geo_tile_set_type'] = createExportWrapper('geo_tile_set_type', 2);
-  _geo_tile_set_data = Module['_geo_tile_set_data'] = createExportWrapper('geo_tile_set_data', 3);
-  _geo_get_tiles_set_image = Module['_geo_get_tiles_set_image'] = createExportWrapper('geo_get_tiles_set_image', 2);
-  _geo_get_tiles_set_color = Module['_geo_get_tiles_set_color'] = createExportWrapper('geo_get_tiles_set_color', 2);
-  _geo_get_tiles_set_type = Module['_geo_get_tiles_set_type'] = createExportWrapper('geo_get_tiles_set_type', 2);
-  _geo_get_tiles_set_data = Module['_geo_get_tiles_set_data'] = createExportWrapper('geo_get_tiles_set_data', 3);
-  _geo_tile_get_image = Module['_geo_tile_get_image'] = createExportWrapper('geo_tile_get_image', 1);
-  _geo_tile_get_color = Module['_geo_tile_get_color'] = createExportWrapper('geo_tile_get_color', 1);
-  _geo_tile_get_type = Module['_geo_tile_get_type'] = createExportWrapper('geo_tile_get_type', 1);
-  _geo_tile_get_data = Module['_geo_tile_get_data'] = createExportWrapper('geo_tile_get_data', 1);
-  _geo_tile_get_data_size = Module['_geo_tile_get_data_size'] = createExportWrapper('geo_tile_get_data_size', 1);
-  _geo_get_tiles_get_image = Module['_geo_get_tiles_get_image'] = createExportWrapper('geo_get_tiles_get_image', 1);
-  _geo_get_tiles_get_color = Module['_geo_get_tiles_get_color'] = createExportWrapper('geo_get_tiles_get_color', 1);
-  _geo_get_tiles_get_type = Module['_geo_get_tiles_get_type'] = createExportWrapper('geo_get_tiles_get_type', 1);
-  _geo_get_tiles_get_data = Module['_geo_get_tiles_get_data'] = createExportWrapper('geo_get_tiles_get_data', 1);
-  _geo_get_tiles_get_data_size = Module['_geo_get_tiles_get_data_size'] = createExportWrapper('geo_get_tiles_get_data_size', 1);
-  _geo_get_tiles_get_x = Module['_geo_get_tiles_get_x'] = createExportWrapper('geo_get_tiles_get_x', 1);
-  _geo_get_tiles_get_y = Module['_geo_get_tiles_get_y'] = createExportWrapper('geo_get_tiles_get_y', 1);
-  _geo_get_tiles_get_z = Module['_geo_get_tiles_get_z'] = createExportWrapper('geo_get_tiles_get_z', 1);
-  _geo_get_tiles_get_width = Module['_geo_get_tiles_get_width'] = createExportWrapper('geo_get_tiles_get_width', 1);
-  _geo_get_tiles_get_height = Module['_geo_get_tiles_get_height'] = createExportWrapper('geo_get_tiles_get_height', 1);
-  _geo_get_tiles_getstr_id = Module['_geo_get_tiles_getstr_id'] = createExportWrapper('geo_get_tiles_getstr_id', 1);
-  _geo_strdelete_tile = Module['_geo_strdelete_tile'] = createExportWrapper('geo_strdelete_tile', 2);
-  _geo_delete_tile = Module['_geo_delete_tile'] = createExportWrapper('geo_delete_tile', 2);
-  _geo_get_tiles_delete = Module['_geo_get_tiles_delete'] = createExportWrapper('geo_get_tiles_delete', 2);
-  _geo_get_integrity = Module['_geo_get_integrity'] = createExportWrapper('geo_get_integrity', 1);
-  _geo_get_integrity_free = Module['_geo_get_integrity_free'] = createExportWrapper('geo_get_integrity_free', 1);
-  _geo_get_integrity_next = Module['_geo_get_integrity_next'] = createExportWrapper('geo_get_integrity_next', 1);
-  _geo_get_integrity_get_text = Module['_geo_get_integrity_get_text'] = createExportWrapper('geo_get_integrity_get_text', 1);
-  _geo_sqlite3_media_get = Module['_geo_sqlite3_media_get'] = createExportWrapper('geo_sqlite3_media_get', 5);
-  _geo_sqlite3_media_update = Module['_geo_sqlite3_media_update'] = createExportWrapper('geo_sqlite3_media_update', 5);
-  _geo_sqlite3_media_delete = Module['_geo_sqlite3_media_delete'] = createExportWrapper('geo_sqlite3_media_delete', 2);
-  _geo_sqlite3_media_insert = Module['_geo_sqlite3_media_insert'] = createExportWrapper('geo_sqlite3_media_insert', 5);
-  _geo_sqlite3_begin = Module['_geo_sqlite3_begin'] = createExportWrapper('geo_sqlite3_begin', 1);
-  _geo_sqlite3_commit = Module['_geo_sqlite3_commit'] = createExportWrapper('geo_sqlite3_commit', 1);
-  _geo_sqlite3_rollback = Module['_geo_sqlite3_rollback'] = createExportWrapper('geo_sqlite3_rollback', 1);
-  _geo_sqlite3_errmsg = Module['_geo_sqlite3_errmsg'] = createExportWrapper('geo_sqlite3_errmsg', 1);
-  _geosdl_media_reload = Module['_geosdl_media_reload'] = createExportWrapper('geosdl_media_reload', 1);
-  _geosdl_media_set_png = Module['_geosdl_media_set_png'] = createExportWrapper('geosdl_media_set_png', 5);
-  _SDL_malloc = Module['_SDL_malloc'] = createExportWrapper('SDL_malloc', 1);
-  _SDL_calloc = Module['_SDL_calloc'] = createExportWrapper('SDL_calloc', 2);
-  _SDL_free = Module['_SDL_free'] = createExportWrapper('SDL_free', 1);
-  _SDL_realloc = Module['_SDL_realloc'] = createExportWrapper('SDL_realloc', 2);
-  _Emscripten_force_free = Module['_Emscripten_force_free'] = createExportWrapper('Emscripten_force_free', 1);
-  _fflush = createExportWrapper('fflush', 1);
-  _SDLEmscriptenCameraPermissionOutcome = Module['_SDLEmscriptenCameraPermissionOutcome'] = createExportWrapper('SDLEmscriptenCameraPermissionOutcome', 5);
-  _SDLEmscriptenThreadIterate = Module['_SDLEmscriptenThreadIterate'] = createExportWrapper('SDLEmscriptenThreadIterate', 1);
-  _Emscripten_HandlePointerEnter = Module['_Emscripten_HandlePointerEnter'] = createExportWrapper('Emscripten_HandlePointerEnter', 2);
-  _Emscripten_HandlePointerLeave = Module['_Emscripten_HandlePointerLeave'] = createExportWrapper('Emscripten_HandlePointerLeave', 2);
-  _Emscripten_HandlePointerGeneric = Module['_Emscripten_HandlePointerGeneric'] = createExportWrapper('Emscripten_HandlePointerGeneric', 2);
-  _Emscripten_HandleMouseButtonUpGlobal = Module['_Emscripten_HandleMouseButtonUpGlobal'] = createExportWrapper('Emscripten_HandleMouseButtonUpGlobal', 2);
-  _Emscripten_SendDragEvent = Module['_Emscripten_SendDragEvent'] = createExportWrapper('Emscripten_SendDragEvent', 2);
-  _Emscripten_SendDragCompleteEvent = Module['_Emscripten_SendDragCompleteEvent'] = createExportWrapper('Emscripten_SendDragCompleteEvent', 1);
-  _Emscripten_SendDragTextEvent = Module['_Emscripten_SendDragTextEvent'] = createExportWrapper('Emscripten_SendDragTextEvent', 2);
-  _Emscripten_SendDragFileEvent = Module['_Emscripten_SendDragFileEvent'] = createExportWrapper('Emscripten_SendDragFileEvent', 2);
-  _Emscripten_HandleLockKeysCheck = Module['_Emscripten_HandleLockKeysCheck'] = createExportWrapper('Emscripten_HandleLockKeysCheck', 4);
-  _Emscripten_SendSystemThemeChangedEvent = Module['_Emscripten_SendSystemThemeChangedEvent'] = createExportWrapper('Emscripten_SendSystemThemeChangedEvent', 0);
-  _requestFullscreenThroughSDL = Module['_requestFullscreenThroughSDL'] = createExportWrapper('requestFullscreenThroughSDL', 1);
-  _pthread_self = createExportWrapper('pthread_self', 0);
-  __emscripten_tls_init = createExportWrapper('_emscripten_tls_init', 0);
-  _emscripten_builtin_memalign = createExportWrapper('emscripten_builtin_memalign', 2);
-  __emscripten_run_callback_on_thread = createExportWrapper('_emscripten_run_callback_on_thread', 6);
-  __emscripten_set_offscreencanvas_size_on_thread = createExportWrapper('_emscripten_set_offscreencanvas_size_on_thread', 4);
-  __emscripten_thread_init = createExportWrapper('_emscripten_thread_init', 6);
-  __emscripten_thread_crashed = createExportWrapper('_emscripten_thread_crashed', 0);
+  _main = Module['_main'] = createExportWrapper('__main_argc_argv', wasmExports['__main_argc_argv'], 2);
+  _malloc = Module['_malloc'] = createExportWrapper('malloc', wasmExports['malloc'], 1);
+  _free = Module['_free'] = createExportWrapper('free', wasmExports['free'], 1);
+  _geo_sync_position = Module['_geo_sync_position'] = createExportWrapper('geo_sync_position', wasmExports['geo_sync_position'], 1);
+  _fastcoord_get = Module['_fastcoord_get'] = createExportWrapper('fastcoord_get', wasmExports['fastcoord_get'], 1);
+  _geo_lock = Module['_geo_lock'] = createExportWrapper('geo_lock', wasmExports['geo_lock'], 1);
+  _geo_unlock = Module['_geo_unlock'] = createExportWrapper('geo_unlock', wasmExports['geo_unlock'], 1);
+  _geo_point_insert = Module['_geo_point_insert'] = createExportWrapper('geo_point_insert', wasmExports['geo_point_insert'], 11);
+  _geo_point_update = Module['_geo_point_update'] = createExportWrapper('geo_point_update', wasmExports['geo_point_update'], 8);
+  _geo_point_update_simple = Module['_geo_point_update_simple'] = createExportWrapper('geo_point_update_simple', wasmExports['geo_point_update_simple'], 8);
+  _geo_point_queue = Module['_geo_point_queue'] = createExportWrapper('geo_point_queue', wasmExports['geo_point_queue'], 11);
+  _geo_add_tile = Module['_geo_add_tile'] = createExportWrapper('geo_add_tile', wasmExports['geo_add_tile'], 7);
+  _geo_add_tile_simple = Module['_geo_add_tile_simple'] = createExportWrapper('geo_add_tile_simple', wasmExports['geo_add_tile_simple'], 9);
+  _geo_point_insert_simple = Module['_geo_point_insert_simple'] = createExportWrapper('geo_point_insert_simple', wasmExports['geo_point_insert_simple'], 13);
+  _geo_get_tiles = Module['_geo_get_tiles'] = createExportWrapper('geo_get_tiles', wasmExports['geo_get_tiles'], 1);
+  _geo_get_free = Module['_geo_get_free'] = createExportWrapper('geo_get_free', wasmExports['geo_get_free'], 1);
+  _geo_get_tiles_free = Module['_geo_get_tiles_free'] = createExportWrapper('geo_get_tiles_free', wasmExports['geo_get_tiles_free'], 1);
+  _geo_get_tiles_next = Module['_geo_get_tiles_next'] = createExportWrapper('geo_get_tiles_next', wasmExports['geo_get_tiles_next'], 1);
+  _geo_tile_set_image = Module['_geo_tile_set_image'] = createExportWrapper('geo_tile_set_image', wasmExports['geo_tile_set_image'], 2);
+  _geo_tile_set_color = Module['_geo_tile_set_color'] = createExportWrapper('geo_tile_set_color', wasmExports['geo_tile_set_color'], 2);
+  _geo_tile_set_type = Module['_geo_tile_set_type'] = createExportWrapper('geo_tile_set_type', wasmExports['geo_tile_set_type'], 2);
+  _geo_tile_set_data = Module['_geo_tile_set_data'] = createExportWrapper('geo_tile_set_data', wasmExports['geo_tile_set_data'], 3);
+  _geo_get_tiles_set_image = Module['_geo_get_tiles_set_image'] = createExportWrapper('geo_get_tiles_set_image', wasmExports['geo_get_tiles_set_image'], 2);
+  _geo_get_tiles_set_color = Module['_geo_get_tiles_set_color'] = createExportWrapper('geo_get_tiles_set_color', wasmExports['geo_get_tiles_set_color'], 2);
+  _geo_get_tiles_set_type = Module['_geo_get_tiles_set_type'] = createExportWrapper('geo_get_tiles_set_type', wasmExports['geo_get_tiles_set_type'], 2);
+  _geo_get_tiles_set_data = Module['_geo_get_tiles_set_data'] = createExportWrapper('geo_get_tiles_set_data', wasmExports['geo_get_tiles_set_data'], 3);
+  _geo_tile_get_image = Module['_geo_tile_get_image'] = createExportWrapper('geo_tile_get_image', wasmExports['geo_tile_get_image'], 1);
+  _geo_tile_get_color = Module['_geo_tile_get_color'] = createExportWrapper('geo_tile_get_color', wasmExports['geo_tile_get_color'], 1);
+  _geo_tile_get_type = Module['_geo_tile_get_type'] = createExportWrapper('geo_tile_get_type', wasmExports['geo_tile_get_type'], 1);
+  _geo_tile_get_data = Module['_geo_tile_get_data'] = createExportWrapper('geo_tile_get_data', wasmExports['geo_tile_get_data'], 1);
+  _geo_tile_get_data_size = Module['_geo_tile_get_data_size'] = createExportWrapper('geo_tile_get_data_size', wasmExports['geo_tile_get_data_size'], 1);
+  _geo_get_tiles_get_image = Module['_geo_get_tiles_get_image'] = createExportWrapper('geo_get_tiles_get_image', wasmExports['geo_get_tiles_get_image'], 1);
+  _geo_get_tiles_get_color = Module['_geo_get_tiles_get_color'] = createExportWrapper('geo_get_tiles_get_color', wasmExports['geo_get_tiles_get_color'], 1);
+  _geo_get_tiles_get_type = Module['_geo_get_tiles_get_type'] = createExportWrapper('geo_get_tiles_get_type', wasmExports['geo_get_tiles_get_type'], 1);
+  _geo_get_tiles_get_data = Module['_geo_get_tiles_get_data'] = createExportWrapper('geo_get_tiles_get_data', wasmExports['geo_get_tiles_get_data'], 1);
+  _geo_get_tiles_get_data_size = Module['_geo_get_tiles_get_data_size'] = createExportWrapper('geo_get_tiles_get_data_size', wasmExports['geo_get_tiles_get_data_size'], 1);
+  _geo_get_tiles_get_x = Module['_geo_get_tiles_get_x'] = createExportWrapper('geo_get_tiles_get_x', wasmExports['geo_get_tiles_get_x'], 1);
+  _geo_get_tiles_get_y = Module['_geo_get_tiles_get_y'] = createExportWrapper('geo_get_tiles_get_y', wasmExports['geo_get_tiles_get_y'], 1);
+  _geo_get_tiles_get_z = Module['_geo_get_tiles_get_z'] = createExportWrapper('geo_get_tiles_get_z', wasmExports['geo_get_tiles_get_z'], 1);
+  _geo_get_tiles_get_width = Module['_geo_get_tiles_get_width'] = createExportWrapper('geo_get_tiles_get_width', wasmExports['geo_get_tiles_get_width'], 1);
+  _geo_get_tiles_get_height = Module['_geo_get_tiles_get_height'] = createExportWrapper('geo_get_tiles_get_height', wasmExports['geo_get_tiles_get_height'], 1);
+  _geo_get_tiles_getstr_id = Module['_geo_get_tiles_getstr_id'] = createExportWrapper('geo_get_tiles_getstr_id', wasmExports['geo_get_tiles_getstr_id'], 1);
+  _geo_strdelete_tile = Module['_geo_strdelete_tile'] = createExportWrapper('geo_strdelete_tile', wasmExports['geo_strdelete_tile'], 2);
+  _geo_delete_tile = Module['_geo_delete_tile'] = createExportWrapper('geo_delete_tile', wasmExports['geo_delete_tile'], 2);
+  _geo_get_tiles_delete = Module['_geo_get_tiles_delete'] = createExportWrapper('geo_get_tiles_delete', wasmExports['geo_get_tiles_delete'], 2);
+  _geo_get_integrity = Module['_geo_get_integrity'] = createExportWrapper('geo_get_integrity', wasmExports['geo_get_integrity'], 1);
+  _geo_get_integrity_free = Module['_geo_get_integrity_free'] = createExportWrapper('geo_get_integrity_free', wasmExports['geo_get_integrity_free'], 1);
+  _geo_get_integrity_next = Module['_geo_get_integrity_next'] = createExportWrapper('geo_get_integrity_next', wasmExports['geo_get_integrity_next'], 1);
+  _geo_get_integrity_get_text = Module['_geo_get_integrity_get_text'] = createExportWrapper('geo_get_integrity_get_text', wasmExports['geo_get_integrity_get_text'], 1);
+  _geo_sqlite3_nuke = Module['_geo_sqlite3_nuke'] = createExportWrapper('geo_sqlite3_nuke', wasmExports['geo_sqlite3_nuke'], 1);
+  _geo_sqlite3_media_get = Module['_geo_sqlite3_media_get'] = createExportWrapper('geo_sqlite3_media_get', wasmExports['geo_sqlite3_media_get'], 5);
+  _geo_sqlite3_media_update = Module['_geo_sqlite3_media_update'] = createExportWrapper('geo_sqlite3_media_update', wasmExports['geo_sqlite3_media_update'], 5);
+  _geo_sqlite3_media_delete = Module['_geo_sqlite3_media_delete'] = createExportWrapper('geo_sqlite3_media_delete', wasmExports['geo_sqlite3_media_delete'], 2);
+  _geo_sqlite3_media_insert = Module['_geo_sqlite3_media_insert'] = createExportWrapper('geo_sqlite3_media_insert', wasmExports['geo_sqlite3_media_insert'], 5);
+  _geo_sqlite3_begin = Module['_geo_sqlite3_begin'] = createExportWrapper('geo_sqlite3_begin', wasmExports['geo_sqlite3_begin'], 1);
+  _geo_sqlite3_commit = Module['_geo_sqlite3_commit'] = createExportWrapper('geo_sqlite3_commit', wasmExports['geo_sqlite3_commit'], 1);
+  _geo_sqlite3_rollback = Module['_geo_sqlite3_rollback'] = createExportWrapper('geo_sqlite3_rollback', wasmExports['geo_sqlite3_rollback'], 1);
+  _geo_sqlite3_errmsg = Module['_geo_sqlite3_errmsg'] = createExportWrapper('geo_sqlite3_errmsg', wasmExports['geo_sqlite3_errmsg'], 1);
+  _geosdl_media_reload = Module['_geosdl_media_reload'] = createExportWrapper('geosdl_media_reload', wasmExports['geosdl_media_reload'], 1);
+  _geosdl_media_set_png = Module['_geosdl_media_set_png'] = createExportWrapper('geosdl_media_set_png', wasmExports['geosdl_media_set_png'], 5);
+  _geo_create_spline = Module['_geo_create_spline'] = createExportWrapper('geo_create_spline', wasmExports['geo_create_spline'], 2);
+  _geo_spline_at = Module['_geo_spline_at'] = createExportWrapper('geo_spline_at', wasmExports['geo_spline_at'], 4);
+  _geo_spline_free = Module['_geo_spline_free'] = createExportWrapper('geo_spline_free', wasmExports['geo_spline_free'], 1);
+  _SDL_malloc = Module['_SDL_malloc'] = createExportWrapper('SDL_malloc', wasmExports['SDL_malloc'], 1);
+  _SDL_calloc = Module['_SDL_calloc'] = createExportWrapper('SDL_calloc', wasmExports['SDL_calloc'], 2);
+  _SDL_free = Module['_SDL_free'] = createExportWrapper('SDL_free', wasmExports['SDL_free'], 1);
+  _SDL_realloc = Module['_SDL_realloc'] = createExportWrapper('SDL_realloc', wasmExports['SDL_realloc'], 2);
+  _Emscripten_force_free = Module['_Emscripten_force_free'] = createExportWrapper('Emscripten_force_free', wasmExports['Emscripten_force_free'], 1);
+  _fflush = createExportWrapper('fflush', wasmExports['fflush'], 1);
+  _SDLEmscriptenCameraPermissionOutcome = Module['_SDLEmscriptenCameraPermissionOutcome'] = createExportWrapper('SDLEmscriptenCameraPermissionOutcome', wasmExports['SDLEmscriptenCameraPermissionOutcome'], 5);
+  _SDLEmscriptenThreadIterate = Module['_SDLEmscriptenThreadIterate'] = createExportWrapper('SDLEmscriptenThreadIterate', wasmExports['SDLEmscriptenThreadIterate'], 1);
+  _Emscripten_HandlePointerEnter = Module['_Emscripten_HandlePointerEnter'] = createExportWrapper('Emscripten_HandlePointerEnter', wasmExports['Emscripten_HandlePointerEnter'], 2);
+  _Emscripten_HandlePointerLeave = Module['_Emscripten_HandlePointerLeave'] = createExportWrapper('Emscripten_HandlePointerLeave', wasmExports['Emscripten_HandlePointerLeave'], 2);
+  _Emscripten_HandlePointerGeneric = Module['_Emscripten_HandlePointerGeneric'] = createExportWrapper('Emscripten_HandlePointerGeneric', wasmExports['Emscripten_HandlePointerGeneric'], 2);
+  _Emscripten_HandleMouseButtonUpGlobal = Module['_Emscripten_HandleMouseButtonUpGlobal'] = createExportWrapper('Emscripten_HandleMouseButtonUpGlobal', wasmExports['Emscripten_HandleMouseButtonUpGlobal'], 2);
+  _Emscripten_SendDragEvent = Module['_Emscripten_SendDragEvent'] = createExportWrapper('Emscripten_SendDragEvent', wasmExports['Emscripten_SendDragEvent'], 2);
+  _Emscripten_SendDragCompleteEvent = Module['_Emscripten_SendDragCompleteEvent'] = createExportWrapper('Emscripten_SendDragCompleteEvent', wasmExports['Emscripten_SendDragCompleteEvent'], 1);
+  _Emscripten_SendDragTextEvent = Module['_Emscripten_SendDragTextEvent'] = createExportWrapper('Emscripten_SendDragTextEvent', wasmExports['Emscripten_SendDragTextEvent'], 2);
+  _Emscripten_SendDragFileEvent = Module['_Emscripten_SendDragFileEvent'] = createExportWrapper('Emscripten_SendDragFileEvent', wasmExports['Emscripten_SendDragFileEvent'], 2);
+  _Emscripten_HandleLockKeysCheck = Module['_Emscripten_HandleLockKeysCheck'] = createExportWrapper('Emscripten_HandleLockKeysCheck', wasmExports['Emscripten_HandleLockKeysCheck'], 4);
+  _Emscripten_SendSystemThemeChangedEvent = Module['_Emscripten_SendSystemThemeChangedEvent'] = createExportWrapper('Emscripten_SendSystemThemeChangedEvent', wasmExports['Emscripten_SendSystemThemeChangedEvent'], 0);
+  _requestFullscreenThroughSDL = Module['_requestFullscreenThroughSDL'] = createExportWrapper('requestFullscreenThroughSDL', wasmExports['requestFullscreenThroughSDL'], 1);
+  _pthread_self = wasmExports['pthread_self'];
+  __emscripten_tls_init = createExportWrapper('_emscripten_tls_init', wasmExports['_emscripten_tls_init'], 0);
+  _emscripten_builtin_memalign = createExportWrapper('emscripten_builtin_memalign', wasmExports['emscripten_builtin_memalign'], 2);
+  __emscripten_run_callback_on_thread = createExportWrapper('_emscripten_run_callback_on_thread', wasmExports['_emscripten_run_callback_on_thread'], 6);
+  __emscripten_set_offscreencanvas_size_on_thread = createExportWrapper('_emscripten_set_offscreencanvas_size_on_thread', wasmExports['_emscripten_set_offscreencanvas_size_on_thread'], 4);
+  __emscripten_thread_init = createExportWrapper('_emscripten_thread_init', wasmExports['_emscripten_thread_init'], 6);
+  ___set_thread_state = createExportWrapper('__set_thread_state', wasmExports['__set_thread_state'], 4);
+  __emscripten_thread_crashed = createExportWrapper('_emscripten_thread_crashed', wasmExports['_emscripten_thread_crashed'], 0);
   _emscripten_stack_get_end = wasmExports['emscripten_stack_get_end'];
   _emscripten_stack_get_base = wasmExports['emscripten_stack_get_base'];
-  _emscripten_proxy_execute_queue = createExportWrapper('emscripten_proxy_execute_queue', 1);
-  _emscripten_proxy_finish = createExportWrapper('emscripten_proxy_finish', 1);
-  __emscripten_run_js_on_main_thread_done = createExportWrapper('_emscripten_run_js_on_main_thread_done', 3);
-  __emscripten_run_js_on_main_thread = createExportWrapper('_emscripten_run_js_on_main_thread', 5);
-  __emscripten_thread_free_data = createExportWrapper('_emscripten_thread_free_data', 1);
-  __emscripten_thread_exit = createExportWrapper('_emscripten_thread_exit', 1);
-  __emscripten_check_mailbox = createExportWrapper('_emscripten_check_mailbox', 0);
+  _emscripten_proxy_execute_queue = createExportWrapper('emscripten_proxy_execute_queue', wasmExports['emscripten_proxy_execute_queue'], 1);
+  _emscripten_proxy_finish = createExportWrapper('emscripten_proxy_finish', wasmExports['emscripten_proxy_finish'], 1);
+  __emscripten_run_js_on_main_thread_done = createExportWrapper('_emscripten_run_js_on_main_thread_done', wasmExports['_emscripten_run_js_on_main_thread_done'], 3);
+  __emscripten_run_js_on_main_thread = createExportWrapper('_emscripten_run_js_on_main_thread', wasmExports['_emscripten_run_js_on_main_thread'], 5);
+  __emscripten_thread_free_data = createExportWrapper('_emscripten_thread_free_data', wasmExports['_emscripten_thread_free_data'], 1);
+  __emscripten_thread_exit = createExportWrapper('_emscripten_thread_exit', wasmExports['_emscripten_thread_exit'], 1);
+  __emscripten_check_mailbox = createExportWrapper('_emscripten_check_mailbox', wasmExports['_emscripten_check_mailbox'], 0);
   _emscripten_stack_init = wasmExports['emscripten_stack_init'];
   _emscripten_stack_set_limits = wasmExports['emscripten_stack_set_limits'];
   _emscripten_stack_get_free = wasmExports['emscripten_stack_get_free'];
   __emscripten_stack_restore = wasmExports['_emscripten_stack_restore'];
   __emscripten_stack_alloc = wasmExports['_emscripten_stack_alloc'];
   _emscripten_stack_get_current = wasmExports['emscripten_stack_get_current'];
-  __wasmfs_read_file = createExportWrapper('_wasmfs_read_file', 3);
-  __wasmfs_write_file = createExportWrapper('_wasmfs_write_file', 3);
-  __wasmfs_mkdir = createExportWrapper('_wasmfs_mkdir', 2);
-  __wasmfs_rmdir = createExportWrapper('_wasmfs_rmdir', 1);
-  __wasmfs_open = createExportWrapper('_wasmfs_open', 3);
-  __wasmfs_mknod = createExportWrapper('_wasmfs_mknod', 3);
-  __wasmfs_unlink = createExportWrapper('_wasmfs_unlink', 1);
-  __wasmfs_chdir = createExportWrapper('_wasmfs_chdir', 1);
-  __wasmfs_symlink = createExportWrapper('_wasmfs_symlink', 2);
-  __wasmfs_readlink = createExportWrapper('_wasmfs_readlink', 2);
-  __wasmfs_write = createExportWrapper('_wasmfs_write', 3);
-  __wasmfs_pwrite = createExportWrapper('_wasmfs_pwrite', 4);
-  __wasmfs_chmod = createExportWrapper('_wasmfs_chmod', 2);
-  __wasmfs_fchmod = createExportWrapper('_wasmfs_fchmod', 2);
-  __wasmfs_lchmod = createExportWrapper('_wasmfs_lchmod', 2);
-  __wasmfs_llseek = createExportWrapper('_wasmfs_llseek', 3);
-  __wasmfs_rename = createExportWrapper('_wasmfs_rename', 2);
-  __wasmfs_read = createExportWrapper('_wasmfs_read', 3);
-  __wasmfs_pread = createExportWrapper('_wasmfs_pread', 4);
-  __wasmfs_truncate = createExportWrapper('_wasmfs_truncate', 2);
-  __wasmfs_ftruncate = createExportWrapper('_wasmfs_ftruncate', 2);
-  __wasmfs_close = createExportWrapper('_wasmfs_close', 1);
-  __wasmfs_mmap = createExportWrapper('_wasmfs_mmap', 5);
-  __wasmfs_msync = createExportWrapper('_wasmfs_msync', 3);
-  __wasmfs_munmap = createExportWrapper('_wasmfs_munmap', 2);
-  __wasmfs_utime = createExportWrapper('_wasmfs_utime', 3);
-  __wasmfs_stat = createExportWrapper('_wasmfs_stat', 2);
-  __wasmfs_lstat = createExportWrapper('_wasmfs_lstat', 2);
-  __wasmfs_mount = createExportWrapper('_wasmfs_mount', 2);
-  __wasmfs_identify = createExportWrapper('_wasmfs_identify', 1);
-  __wasmfs_readdir_start = createExportWrapper('_wasmfs_readdir_start', 1);
-  __wasmfs_readdir_get = createExportWrapper('_wasmfs_readdir_get', 1);
-  __wasmfs_readdir_finish = createExportWrapper('_wasmfs_readdir_finish', 1);
-  __wasmfs_get_cwd = createExportWrapper('_wasmfs_get_cwd', 0);
-  _wasmfs_create_jsimpl_backend = createExportWrapper('wasmfs_create_jsimpl_backend', 0);
-  _wasmfs_create_memory_backend = createExportWrapper('wasmfs_create_memory_backend', 0);
-  __wasmfs_opfs_record_entry = createExportWrapper('_wasmfs_opfs_record_entry', 3);
-  _wasmfs_create_file = createExportWrapper('wasmfs_create_file', 3);
-  _wasmfs_unmount = createExportWrapper('wasmfs_unmount', 1);
-  _wasmfs_flush = createExportWrapper('wasmfs_flush', 0);
+  __wasmfs_read_file = createExportWrapper('_wasmfs_read_file', wasmExports['_wasmfs_read_file'], 3);
+  __wasmfs_write_file = createExportWrapper('_wasmfs_write_file', wasmExports['_wasmfs_write_file'], 3);
+  __wasmfs_mkdir = createExportWrapper('_wasmfs_mkdir', wasmExports['_wasmfs_mkdir'], 2);
+  __wasmfs_rmdir = createExportWrapper('_wasmfs_rmdir', wasmExports['_wasmfs_rmdir'], 1);
+  __wasmfs_open = createExportWrapper('_wasmfs_open', wasmExports['_wasmfs_open'], 3);
+  __wasmfs_mknod = createExportWrapper('_wasmfs_mknod', wasmExports['_wasmfs_mknod'], 3);
+  __wasmfs_unlink = createExportWrapper('_wasmfs_unlink', wasmExports['_wasmfs_unlink'], 1);
+  __wasmfs_chdir = createExportWrapper('_wasmfs_chdir', wasmExports['_wasmfs_chdir'], 1);
+  __wasmfs_symlink = createExportWrapper('_wasmfs_symlink', wasmExports['_wasmfs_symlink'], 2);
+  __wasmfs_readlink = createExportWrapper('_wasmfs_readlink', wasmExports['_wasmfs_readlink'], 2);
+  __wasmfs_write = createExportWrapper('_wasmfs_write', wasmExports['_wasmfs_write'], 3);
+  __wasmfs_pwrite = createExportWrapper('_wasmfs_pwrite', wasmExports['_wasmfs_pwrite'], 4);
+  __wasmfs_chmod = createExportWrapper('_wasmfs_chmod', wasmExports['_wasmfs_chmod'], 2);
+  __wasmfs_fchmod = createExportWrapper('_wasmfs_fchmod', wasmExports['_wasmfs_fchmod'], 2);
+  __wasmfs_lchmod = createExportWrapper('_wasmfs_lchmod', wasmExports['_wasmfs_lchmod'], 2);
+  __wasmfs_llseek = createExportWrapper('_wasmfs_llseek', wasmExports['_wasmfs_llseek'], 3);
+  __wasmfs_rename = createExportWrapper('_wasmfs_rename', wasmExports['_wasmfs_rename'], 2);
+  __wasmfs_read = createExportWrapper('_wasmfs_read', wasmExports['_wasmfs_read'], 3);
+  __wasmfs_pread = createExportWrapper('_wasmfs_pread', wasmExports['_wasmfs_pread'], 4);
+  __wasmfs_truncate = createExportWrapper('_wasmfs_truncate', wasmExports['_wasmfs_truncate'], 2);
+  __wasmfs_ftruncate = createExportWrapper('_wasmfs_ftruncate', wasmExports['_wasmfs_ftruncate'], 2);
+  __wasmfs_close = createExportWrapper('_wasmfs_close', wasmExports['_wasmfs_close'], 1);
+  __wasmfs_mmap = createExportWrapper('_wasmfs_mmap', wasmExports['_wasmfs_mmap'], 5);
+  __wasmfs_msync = createExportWrapper('_wasmfs_msync', wasmExports['_wasmfs_msync'], 3);
+  __wasmfs_munmap = createExportWrapper('_wasmfs_munmap', wasmExports['_wasmfs_munmap'], 2);
+  __wasmfs_utime = createExportWrapper('_wasmfs_utime', wasmExports['_wasmfs_utime'], 3);
+  __wasmfs_stat = createExportWrapper('_wasmfs_stat', wasmExports['_wasmfs_stat'], 2);
+  __wasmfs_lstat = createExportWrapper('_wasmfs_lstat', wasmExports['_wasmfs_lstat'], 2);
+  __wasmfs_mount = createExportWrapper('_wasmfs_mount', wasmExports['_wasmfs_mount'], 2);
+  __wasmfs_identify = createExportWrapper('_wasmfs_identify', wasmExports['_wasmfs_identify'], 1);
+  __wasmfs_readdir_start = createExportWrapper('_wasmfs_readdir_start', wasmExports['_wasmfs_readdir_start'], 1);
+  __wasmfs_readdir_get = createExportWrapper('_wasmfs_readdir_get', wasmExports['_wasmfs_readdir_get'], 1);
+  __wasmfs_readdir_finish = createExportWrapper('_wasmfs_readdir_finish', wasmExports['_wasmfs_readdir_finish'], 1);
+  __wasmfs_get_cwd = createExportWrapper('_wasmfs_get_cwd', wasmExports['_wasmfs_get_cwd'], 0);
+  _wasmfs_create_jsimpl_backend = createExportWrapper('wasmfs_create_jsimpl_backend', wasmExports['wasmfs_create_jsimpl_backend'], 0);
+  _wasmfs_create_memory_backend = createExportWrapper('wasmfs_create_memory_backend', wasmExports['wasmfs_create_memory_backend'], 0);
+  __wasmfs_opfs_record_entry = createExportWrapper('_wasmfs_opfs_record_entry', wasmExports['_wasmfs_opfs_record_entry'], 3);
+  _wasmfs_create_file = createExportWrapper('wasmfs_create_file', wasmExports['wasmfs_create_file'], 3);
+  _wasmfs_unmount = createExportWrapper('wasmfs_unmount', wasmExports['wasmfs_unmount'], 1);
+  _wasmfs_flush = createExportWrapper('wasmfs_flush', wasmExports['wasmfs_flush'], 0);
+  _geo_scrw = Module['_geo_scrw'] = wasmExports['geo_scrw'].value;
+  _geo_scrh = Module['_geo_scrh'] = wasmExports['geo_scrh'].value;
   _context = Module['_context'] = wasmExports['context'].value;
   _position = Module['_position'] = wasmExports['position'].value;
   _update = Module['_update'] = wasmExports['update'].value;
@@ -9277,15 +9453,11 @@ function stackCheckInit() {
   writeStackCookie();
 }
 
-function run(args = arguments_) {
-
-  if (runDependencies > 0) {
-    dependenciesFulfilled = run;
-    return;
-  }
+async function run(args = programArgs) {
+  assert(!calledRun);
+  calledRun = true;
 
   if ((ENVIRONMENT_IS_PTHREAD)) {
-    readyPromiseResolve?.(Module);
     initRuntime();
     return;
   }
@@ -9294,46 +9466,32 @@ function run(args = arguments_) {
 
   preRun();
 
-  // a preRun added a dependency, run will be called later
-  if (runDependencies > 0) {
-    dependenciesFulfilled = run;
-    return;
+  if (runDependencies) {
+    await resolveRunDependencies();
   }
 
-  function doRun() {
-    // run may have just been called through dependencies being fulfilled just in this very frame,
-    // or while the async setStatus time below was happening
-    assert(!calledRun);
-    calledRun = true;
-    Module['calledRun'] = true;
-
-    if (ABORT) return;
-
-    initRuntime();
-
-    preMain();
-
-    readyPromiseResolve?.(Module);
-    Module['onRuntimeInitialized']?.();
-    consumedModuleProp('onRuntimeInitialized');
-
-    var noInitialRun = Module['noInitialRun'] || false;
-    if (!noInitialRun) callMain(args);
-
-    postRun();
+  var setStatus = Module['setStatus'];
+  if (setStatus) {
+    setStatus('Running...');
+    // Yield to the event loop to allow the browser to paint "Running..."
+    await new Promise((resolve) => setTimeout(resolve, 1));
+    // Then we want to clear the status text, but only after the rest of this function runs.
+    setTimeout(setStatus, 1, '');
   }
 
-  if (Module['setStatus']) {
-    Module['setStatus']('Running...');
-    setTimeout(() => {
-      setTimeout(() => Module['setStatus'](''), 1);
-      doRun();
-    }, 1);
-  } else
-  {
-    doRun();
-  }
-  checkStackCookie();
+  if (ABORT) return;
+
+  initRuntime();
+
+  // No ATMAINS hooks
+
+  Module['onRuntimeInitialized']?.();
+  consumedModuleProp('onRuntimeInitialized');
+
+  var noInitialRun = Module['noInitialRun'] || false;
+  if (!noInitialRun) callMain(args);
+
+  postRun();
 }
 
 function checkUnflushedContent() {
@@ -9375,9 +9533,8 @@ if ((!(ENVIRONMENT_IS_PTHREAD))) {
 
 // In modularize mode the generated code is within a factory function so we
 // can use await here (since it's not top-level-await).
-wasmExports = await (createWasm());
-
-run();
+wasmExports = await createWasm();
+await run();
 
 }
 
@@ -9386,19 +9543,6 @@ run();
 // include: postamble_modularize.js
 // In MODULARIZE mode we wrap the generated code in a factory function
 // and return either the Module itself, or a promise of the module.
-//
-// We assign to the `moduleRtn` global here and configure closure to see
-// this as an extern so it won't get minified.
-
-if (runtimeInitialized)  {
-  moduleRtn = Module;
-} else {
-  // Set up the promise that indicates the Module is initialized
-  moduleRtn = new Promise((resolve, reject) => {
-    readyPromiseResolve = resolve;
-    readyPromiseReject = reject;
-  });
-}
 
 // Assertion for attempting to access module properties on the incoming
 // moduleArg.  In the past we used this object as the prototype of the module
@@ -9419,7 +9563,7 @@ for (const prop of Object.keys(Module)) {
 
 
 
-    return moduleRtn;
+    return Module;
   };
 })();
 
@@ -9436,7 +9580,7 @@ if (typeof exports === 'object' && typeof module === 'object') {
 // Normally this detection is done when the module is itself run but
 // when running in MODULARIZE mode we need use this to know if we should
 // run the module constructor on startup (true only for pthreads).
-var isPthread = globalThis.self?.name?.startsWith('em-pthread');
+var isPthread = globalThis.name?.startsWith('em-pthread');
 
 isPthread && GEOMANCY();
 

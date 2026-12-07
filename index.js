@@ -1,9 +1,12 @@
 function GEOMANCY_JS(Geomancy){
 const timer = (ms) => new Promise(res => setTimeout(res, ms));
 class Geo extends EventSystem {
-	constructor(){
+	constructor(Geomancy){
 		super();
-
+		
+		if(!Geomancy._context)
+			throw new Error("CONTEXT IS NULL");
+			
 		this.ctxp = Geomancy._context;
 		this.media = new GeoMedia(this);
 		this.position = new GeoPosition(this);
@@ -20,7 +23,7 @@ Geo.rgba = function(r, g, b, a) {
 	return ((r << 24) | (g << 16) | (b << 8) | a) >>> 0;
 }
 
-Geo.prototype.insert = function(
+Geo.prototype.insertLegacy = function(
 	x, y,
 	image,
 	color,
@@ -50,6 +53,47 @@ Geo.prototype.insert = function(
 	Geomancy._free(ptr);
 	return code;
 }
+
+Geo.prototype.insert = function(
+	x, y,
+	w, h,
+	rotation,
+	invert,
+	image,
+	color,
+	type,
+	layer,
+	data
+){
+	//data = new Uint8Array(data);
+	const memsize = data.length * data.BYTES_PER_ELEMENT;
+	const ptr = Geomancy._malloc(memsize);
+
+	console.log("IDATA", data);
+
+	//console.log("LAYER: ", layer);
+
+	Geomancy.HEAPU8.set(data, ptr);
+	const code = (Geomancy._geo_point_insert_simple(
+		this.ctxp,
+		x,
+		y,
+		w,
+		h,
+		rotation,
+		invert,
+		image,
+		color,
+		0,
+		layer,
+		ptr,
+		memsize
+	));
+
+	Geomancy._free(ptr);
+	return code;
+}
+
 
 Geo.prototype.read = function(){
 	return new GeoGetsTile(this.ctxp);
@@ -164,22 +208,36 @@ class GeoMedia {
 	}
 }
 
-GeoMedia.prototype.setPNG = async function(url, id, type){
+GeoMedia.prototype.setPNG = async function setPNG(url, id, type, source){
+	let uint8View;
 	let buffer;
+	//console.log(url, id, type, source);
 	if(typeof url == "string"){
-		const response = await fetch(url);
-		buffer = await response.arrayBuffer();
+		if(source && source[url]){
+			url = source[url]
+			//console.log("Found ", url);
+			return await setPNG.call(this, url, id, type, source);
+		} else {
+			const response = await fetch(url);
+			buffer = await response.arrayBuffer();
+		}
 	} else {
 		if(url instanceof ArrayBuffer)
 			buffer = url;
+			
+		else if(url instanceof Uint8Array){
+			uint8View = url;
+		}
 	}
 
-	if(!buffer)
+	if(!buffer && !uint8View)
 		throw new Error("setPNG: url is neither a "
 			+ "string nor ArrayBuffer"
 		);
-
-	const uint8View = new Uint8Array(buffer);
+		
+	
+	if(!uint8View)
+		uint8View = new Uint8Array(buffer);
 	const ptr = Geomancy._malloc(uint8View.length);
 
 	Geomancy.HEAPU8.set(uint8View, ptr);
@@ -305,7 +363,7 @@ GeoGetsIntegrity.prototype.clean = function(){
 }
 
 class GeoGetsTile {
-	constructor(ctxp){
+	constructor(ctxp, Geomancy){
 		Geomancy._geo_sync_position(ctxp);
 		this.ggptr = Geomancy._geo_get_tiles(
 			this.ctxp = ctxp
@@ -594,12 +652,49 @@ Object.defineProperties(GeoPosition.prototype, {
 	}
 });
 
+class GeoSpline {
+	constructor(coords){
+		coords = new Float64Array(coords);
+		const n = coords.length * coords.BYTES_PER_ELEMENT;
+		this.cptr = Geomancy._malloc(n);
+		Geomancy.HEAPF64.set(coords, this.cptr >> 3);
+
+		this.spline = Geomancy._geo_create_spline(
+			this.cptr,
+			coords.length
+		);
+	}
+}
+
+GeoSpline.prototype.at = function(pos){
+	const xPtr = Geomancy._malloc(8);
+	const yPtr = Geomancy._malloc(8);
+
+	Geomancy._geo_spline_at(this.spline, pos, xPtr, yPtr);
+
+	const x = Geomancy.HEAPF64[xPtr >> 3];
+	const y = Geomancy.HEAPF64[yPtr >> 3];
+
+	Geomancy._free(xPtr);
+	Geomancy._free(yPtr);
+
+	return [ x, y ];
+}
+
+GeoSpline.prototype.destroy = function(){
+	Geomancy._free(this.cptr);
+	Geomancy._geo_spline_free(this.spline);
+}
+
+
 return {
 	Geo,
 	GeoGetsTile,
 	GeoMedia,
 	GeoPosition,
-	Geomancy
+	Geomancy,
+	GeoOPFS,
+	GeoSpline
 } };
 
 if(typeof module == "object"){

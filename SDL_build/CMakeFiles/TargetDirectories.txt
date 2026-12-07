@@ -1,0 +1,10 @@
+/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/SDL3-static.dir
+/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/uninstall.dir
+/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/package.dir
+/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/package_source.dir
+/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/edit_cache.dir
+/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/rebuild_cache.dir
+/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/list_install_components.dir
+/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/install.dir
+/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/install/local.dir
+/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/install/strip.dir

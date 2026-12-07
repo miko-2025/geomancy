@@ -62,6 +62,148 @@ void geo_unlock(struct geoctx * restrict context){
 	SDL_UnlockMutex(context->media_mutex);
 }
 
+
+
+int geo_point_insert(struct geoctx * restrict context,
+	float x,
+	float y,
+	float w,
+	float h,
+	float rotation,
+	char invert,
+	
+	uint32_t layer,
+	struct geotile *data,
+	unknown_type restrict value,
+	size_t value_size
+){
+	//SDL_LockMutex(context->media_mutex);
+	size_t geotile_size = sizeof(struct geotile);
+	struct geotile *tile = (struct geotile *)
+		malloc(geotile_size + value_size)
+	;
+	memcpy(tile, data, sizeof(struct geotile));
+	tile->data = (unknown_type) GEO_DATA_ADJACENT;
+	tile->data_size = value_size;
+	memcpy(((char *)tile) + geotile_size, value, value_size);
+
+	struct georect rect = {
+		.x = (float) x,
+		.y = (float) y,
+		.w = (float) w,
+		.h = (float) h,
+		.z = layer,
+		
+		.rotation = rotation,
+		.invert = invert
+	};
+
+	struct geodata point = {
+		.rect = &rect,
+		.value = tile,
+		.value_size = geotile_size + value_size
+	};
+
+	int code = geo_sqlite3_add_point(context, &point);
+	free(tile);
+
+
+	//SDL_UnlockMutex(context->media_mutex);
+	return code;
+}
+
+int geo_point_update(struct geoctx * restrict context,
+	int64_t id,
+	float x,
+	float y,
+	float w,
+	float h,
+	float rotation,
+	char invert
+){
+	struct georect rect = {
+		.x = (float) x,
+		.y = (float) y,
+		.w = (float) w,
+		.h = (float) h,
+		//.z = layer,
+		
+		.rotation = rotation,
+		.invert = invert
+	};
+
+	struct geodata point = {
+		.id = id,
+		.rect = &rect
+	};
+
+	int code = geo_sqlite3_update_point(context, &point);
+
+
+	//SDL_UnlockMutex(context->media_mutex);
+	return code;
+}
+
+int geo_point_update_simple(struct geoctx * restrict context,
+	int64_t id,
+	float x,
+	float y,
+	float w,
+	float h,
+	float rotation,
+	char invert
+){
+	return geo_point_update(context, id, x, y, w, h, rotation, invert);
+}
+
+int geo_point_queue(struct geoctx * restrict context,
+	float x,
+	float y,
+	float w,
+	float h,
+	float rotation,
+	char invert,
+	
+	uint32_t layer,
+	struct geotile *data,
+	unknown_type restrict value,
+	size_t value_size
+){
+	//SDL_LockMutex(context->media_mutex);
+	size_t geotile_size = sizeof(struct geotile);
+	struct geotile *tile = (struct geotile *)
+		malloc(geotile_size + value_size)
+	;
+	memcpy(tile, data, sizeof(struct geotile));
+	tile->data = (unknown_type) GEO_DATA_ADJACENT;
+	tile->data_size = value_size;
+	memcpy(((char *)tile) + geotile_size, value, value_size);
+
+	struct georect rect = {
+		.x = (float) x,
+		.y = (float) y,
+		.w = (float) w,
+		.h = (float) h,
+		.z = layer,
+		
+		.rotation = rotation,
+		.invert = invert
+	};
+
+	struct geodata point = {
+		.rect = &rect,
+		.value = tile,
+		.value_size = geotile_size + value_size
+	};
+
+	struct geo_array *queue = context->queue;
+	geo_array_push(queue, &point);
+
+	return 0;
+}
+
+
+
 int geo_add_tile(struct geoctx * restrict context,
 	float x,
 	float y,
@@ -161,6 +303,33 @@ int geo_add_tile_simple(struct geoctx * restrict context,
 	return geo_add_tile(context, x, y, layer, &tile, value, value_size);
 }
 
+int geo_point_insert_simple(struct geoctx * restrict context,
+	float x,
+	float y,
+	float w,
+	float h,
+	float rotation,
+	float invert,
+	uint32_t image,
+	uint32_t color,
+	uint32_t type,
+	uint32_t layer,
+	unknown_type restrict value,
+	size_t value_size
+){
+	struct geotile tile = {
+		.image = image,
+		.color = color,
+		.type = type,
+		.layer = layer
+	};
+
+	return geo_point_insert(context, x, y, w, h, rotation, invert,
+		layer, &tile, value, value_size
+	);
+}
+
+
 int geo_remove_tile(struct geoctx * restrict geoctx,
 	int64_t id
 ){
@@ -222,6 +391,7 @@ struct geogets *geo_get_tiles(struct geoctx * restrict context){
 	geo_get_tiles_stmt = (uintptr_t) stmt;
 	sqlite3_reset(stmt);
 
+	printf(PRIu64"\n", &rect);
 	sqlite3_bind_double(stmt, 1, (double) rect->x);
 	sqlite3_bind_double(stmt, 2, (double) rect->x + rect->w);
 	sqlite3_bind_double(stmt, 3, (double) rect->y);

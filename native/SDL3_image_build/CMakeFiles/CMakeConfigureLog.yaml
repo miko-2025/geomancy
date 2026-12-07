@@ -1,0 +1,3842 @@
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/CMakeDetermineSystem.cmake:12 (find_program)"
+      - "CMakeLists.txt:15 (project)"
+    mode: "program"
+    variable: "CMAKE_UNAME"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "uname"
+    candidate_directories:
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+    searched_directories:
+      - "/usr/local/sbin/uname"
+      - "/usr/local/bin/uname"
+    found: "/usr/bin/uname"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/lib/jvm/default-jdk/bin"
+        - "/usr/lib/jvm/default-jre/bin"
+        - "/home/miko/.local/bin"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/CMakeDetermineSystem.cmake:212 (message)"
+      - "CMakeLists.txt:15 (project)"
+    message: |
+      The system is: Linux - 6.18.49_1 - x86_64
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/CMakeUnixFindMake.cmake:5 (find_program)"
+      - "CMakeLists.txt:15 (project)"
+    mode: "program"
+    variable: "CMAKE_MAKE_PROGRAM"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "gmake"
+      - "make"
+      - "smake"
+    candidate_directories:
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+    searched_directories:
+      - "/usr/local/sbin/gmake"
+      - "/usr/local/bin/gmake"
+      - "/usr/bin/gmake"
+      - "/usr/sbin/gmake"
+      - "/sbin/gmake"
+      - "/bin/gmake"
+      - "/usr/lib/jvm/default-jdk/bin/gmake"
+      - "/usr/lib/jvm/default-jre/bin/gmake"
+      - "/home/miko/.local/bin/gmake"
+      - "/usr/local/sbin/make"
+      - "/usr/local/bin/make"
+    found: "/usr/bin/make"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/lib/jvm/default-jdk/bin"
+        - "/usr/lib/jvm/default-jre/bin"
+        - "/home/miko/.local/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/CMakeDetermineCompiler.cmake:73 (find_program)"
+      - "/usr/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:64 (_cmake_find_compiler)"
+      - "CMakeLists.txt:15 (project)"
+    mode: "program"
+    variable: "CMAKE_C_COMPILER"
+    description: "C compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "cc"
+      - "gcc"
+      - "cl"
+      - "bcc"
+      - "xlc"
+      - "icx"
+      - "clang"
+    candidate_directories:
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+    searched_directories:
+      - "/usr/local/sbin/cc"
+      - "/usr/local/bin/cc"
+    found: "/usr/bin/cc"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/lib/jvm/default-jdk/bin"
+        - "/usr/lib/jvm/default-jre/bin"
+        - "/home/miko/.local/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/CMakeDetermineCompilerId.cmake:462 (find_file)"
+      - "/usr/share/cmake-4.2/Modules/CMakeDetermineCompilerId.cmake:500 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/usr/share/cmake-4.2/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/usr/share/cmake-4.2/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/usr/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:15 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCCompilerId.c.in"
+    candidate_directories:
+      - "/usr/share/cmake-4.2/Modules/"
+      - "/home/miko/projects/wabbit/client/geomancy/native/SDL3_image/cmake/"
+    found: "/usr/share/cmake-4.2/Modules/CMakeCCompilerId.c.in"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/lib/jvm/default-jdk/bin"
+        - "/usr/lib/jvm/default-jre/bin"
+        - "/home/miko/.local/bin"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/usr/share/cmake-4.2/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/usr/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:15 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: /usr/bin/cc 
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "a.out"
+      
+      The C compiler identification is GNU, found in:
+        /home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/4.2.2/CompilerIdC/a.out
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/usr/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:15 (project)"
+    mode: "program"
+    variable: "CMAKE_AR"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "ar"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+    found: "/usr/bin/ar"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/lib/jvm/default-jdk/bin"
+        - "/usr/lib/jvm/default-jre/bin"
+        - "/home/miko/.local/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/usr/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:15 (project)"
+    mode: "program"
+    variable: "CMAKE_RANLIB"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "ranlib"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+    found: "/usr/bin/ranlib"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/lib/jvm/default-jdk/bin"
+        - "/usr/lib/jvm/default-jre/bin"
+        - "/home/miko/.local/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/usr/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:15 (project)"
+    mode: "program"
+    variable: "CMAKE_STRIP"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "strip"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+    found: "/usr/bin/strip"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/lib/jvm/default-jdk/bin"
+        - "/usr/lib/jvm/default-jre/bin"
+        - "/home/miko/.local/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/usr/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:15 (project)"
+    mode: "program"
+    variable: "CMAKE_LINKER"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "ld"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+    found: "/usr/bin/ld"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/lib/jvm/default-jdk/bin"
+        - "/usr/lib/jvm/default-jre/bin"
+        - "/home/miko/.local/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/usr/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:15 (project)"
+    mode: "program"
+    variable: "CMAKE_NM"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "nm"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+    found: "/usr/bin/nm"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/lib/jvm/default-jdk/bin"
+        - "/usr/lib/jvm/default-jre/bin"
+        - "/home/miko/.local/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/usr/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:15 (project)"
+    mode: "program"
+    variable: "CMAKE_OBJDUMP"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "objdump"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+    found: "/usr/bin/objdump"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/lib/jvm/default-jdk/bin"
+        - "/usr/lib/jvm/default-jre/bin"
+        - "/home/miko/.local/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/usr/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:15 (project)"
+    mode: "program"
+    variable: "CMAKE_OBJCOPY"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "objcopy"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+    found: "/usr/bin/objcopy"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/lib/jvm/default-jdk/bin"
+        - "/usr/lib/jvm/default-jre/bin"
+        - "/home/miko/.local/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/usr/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:15 (project)"
+    mode: "program"
+    variable: "CMAKE_READELF"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "readelf"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+    found: "/usr/bin/readelf"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/lib/jvm/default-jdk/bin"
+        - "/usr/lib/jvm/default-jre/bin"
+        - "/home/miko/.local/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/usr/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:15 (project)"
+    mode: "program"
+    variable: "CMAKE_DLLTOOL"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "dlltool"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+    searched_directories:
+      - "/usr/bin/dlltool"
+      - "/usr/local/sbin/dlltool"
+      - "/usr/local/bin/dlltool"
+      - "/usr/sbin/dlltool"
+      - "/sbin/dlltool"
+      - "/bin/dlltool"
+      - "/usr/lib/jvm/default-jdk/bin/dlltool"
+      - "/usr/lib/jvm/default-jre/bin/dlltool"
+      - "/home/miko/.local/bin/dlltool"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/lib/jvm/default-jdk/bin"
+        - "/usr/lib/jvm/default-jre/bin"
+        - "/home/miko/.local/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/usr/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:15 (project)"
+    mode: "program"
+    variable: "CMAKE_ADDR2LINE"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "addr2line"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+    found: "/usr/bin/addr2line"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/lib/jvm/default-jdk/bin"
+        - "/usr/lib/jvm/default-jre/bin"
+        - "/home/miko/.local/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/usr/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:15 (project)"
+    mode: "program"
+    variable: "CMAKE_TAPI"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "tapi"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+    searched_directories:
+      - "/usr/bin/tapi"
+      - "/usr/local/sbin/tapi"
+      - "/usr/local/bin/tapi"
+      - "/usr/sbin/tapi"
+      - "/sbin/tapi"
+      - "/bin/tapi"
+      - "/usr/lib/jvm/default-jdk/bin/tapi"
+      - "/usr/lib/jvm/default-jre/bin/tapi"
+      - "/home/miko/.local/bin/tapi"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/lib/jvm/default-jdk/bin"
+        - "/usr/lib/jvm/default-jre/bin"
+        - "/home/miko/.local/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/Compiler/GNU-FindBinUtils.cmake:18 (find_program)"
+      - "/usr/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:201 (include)"
+      - "CMakeLists.txt:15 (project)"
+    mode: "program"
+    variable: "CMAKE_C_COMPILER_AR"
+    description: "A wrapper around 'ar' adding the appropriate '--plugin' option for the GCC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "gcc-ar-14.2"
+      - "gcc-ar-14"
+      - "gcc-ar14"
+      - "gcc-ar"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+    searched_directories:
+      - "/usr/bin/gcc-ar-14.2"
+      - "/usr/local/sbin/gcc-ar-14.2"
+      - "/usr/local/bin/gcc-ar-14.2"
+      - "/usr/sbin/gcc-ar-14.2"
+      - "/sbin/gcc-ar-14.2"
+      - "/bin/gcc-ar-14.2"
+      - "/usr/lib/jvm/default-jdk/bin/gcc-ar-14.2"
+      - "/usr/lib/jvm/default-jre/bin/gcc-ar-14.2"
+      - "/home/miko/.local/bin/gcc-ar-14.2"
+      - "/usr/bin/gcc-ar-14"
+      - "/usr/local/sbin/gcc-ar-14"
+      - "/usr/local/bin/gcc-ar-14"
+      - "/usr/sbin/gcc-ar-14"
+      - "/sbin/gcc-ar-14"
+      - "/bin/gcc-ar-14"
+      - "/usr/lib/jvm/default-jdk/bin/gcc-ar-14"
+      - "/usr/lib/jvm/default-jre/bin/gcc-ar-14"
+      - "/home/miko/.local/bin/gcc-ar-14"
+      - "/usr/bin/gcc-ar14"
+      - "/usr/local/sbin/gcc-ar14"
+      - "/usr/local/bin/gcc-ar14"
+      - "/usr/sbin/gcc-ar14"
+      - "/sbin/gcc-ar14"
+      - "/bin/gcc-ar14"
+      - "/usr/lib/jvm/default-jdk/bin/gcc-ar14"
+      - "/usr/lib/jvm/default-jre/bin/gcc-ar14"
+      - "/home/miko/.local/bin/gcc-ar14"
+    found: "/usr/bin/gcc-ar"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/lib/jvm/default-jdk/bin"
+        - "/usr/lib/jvm/default-jre/bin"
+        - "/home/miko/.local/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/Compiler/GNU-FindBinUtils.cmake:30 (find_program)"
+      - "/usr/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:201 (include)"
+      - "CMakeLists.txt:15 (project)"
+    mode: "program"
+    variable: "CMAKE_C_COMPILER_RANLIB"
+    description: "A wrapper around 'ranlib' adding the appropriate '--plugin' option for the GCC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "gcc-ranlib-14.2"
+      - "gcc-ranlib-14"
+      - "gcc-ranlib14"
+      - "gcc-ranlib"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+    searched_directories:
+      - "/usr/bin/gcc-ranlib-14.2"
+      - "/usr/local/sbin/gcc-ranlib-14.2"
+      - "/usr/local/bin/gcc-ranlib-14.2"
+      - "/usr/sbin/gcc-ranlib-14.2"
+      - "/sbin/gcc-ranlib-14.2"
+      - "/bin/gcc-ranlib-14.2"
+      - "/usr/lib/jvm/default-jdk/bin/gcc-ranlib-14.2"
+      - "/usr/lib/jvm/default-jre/bin/gcc-ranlib-14.2"
+      - "/home/miko/.local/bin/gcc-ranlib-14.2"
+      - "/usr/bin/gcc-ranlib-14"
+      - "/usr/local/sbin/gcc-ranlib-14"
+      - "/usr/local/bin/gcc-ranlib-14"
+      - "/usr/sbin/gcc-ranlib-14"
+      - "/sbin/gcc-ranlib-14"
+      - "/bin/gcc-ranlib-14"
+      - "/usr/lib/jvm/default-jdk/bin/gcc-ranlib-14"
+      - "/usr/lib/jvm/default-jre/bin/gcc-ranlib-14"
+      - "/home/miko/.local/bin/gcc-ranlib-14"
+      - "/usr/bin/gcc-ranlib14"
+      - "/usr/local/sbin/gcc-ranlib14"
+      - "/usr/local/bin/gcc-ranlib14"
+      - "/usr/sbin/gcc-ranlib14"
+      - "/sbin/gcc-ranlib14"
+      - "/bin/gcc-ranlib14"
+      - "/usr/lib/jvm/default-jdk/bin/gcc-ranlib14"
+      - "/usr/lib/jvm/default-jre/bin/gcc-ranlib14"
+      - "/home/miko/.local/bin/gcc-ranlib14"
+    found: "/usr/bin/gcc-ranlib"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/lib/jvm/default-jdk/bin"
+        - "/usr/lib/jvm/default-jre/bin"
+        - "/home/miko/.local/bin"
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/CMakeDetermineCompilerABI.cmake:83 (try_compile)"
+      - "/usr/share/cmake-4.2/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:15 (project)"
+    checks:
+      - "Detecting C compiler ABI info"
+    directories:
+      source: "/home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/CMakeScratch/TryCompile-nW6Gxq"
+      binary: "/home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/CMakeScratch/TryCompile-nW6Gxq"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/miko/projects/wabbit/client/geomancy/native/SDL3_image/cmake"
+    buildResult:
+      variable: "CMAKE_C_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: '/home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/CMakeScratch/TryCompile-nW6Gxq'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_acc44/fast
+        /usr/bin/make  -f CMakeFiles/cmTC_acc44.dir/build.make CMakeFiles/cmTC_acc44.dir/build
+        make[1]: Entering directory '/home/miko/projects/geomancy/native/SDL3_image_build/CMakeFiles/CMakeScratch/TryCompile-nW6Gxq'
+        Building C object CMakeFiles/cmTC_acc44.dir/CMakeCCompilerABI.c.o
+        /usr/bin/cc   -v -o CMakeFiles/cmTC_acc44.dir/CMakeCCompilerABI.c.o -c /usr/share/cmake-4.2/Modules/CMakeCCompilerABI.c
+        Using built-in specs.
+        COLLECT_GCC=/usr/bin/cc
+        Target: x86_64-unknown-linux-gnu
+        Configured with: /builddir/gcc-14.2.1+20250405/configure --build=x86_64-unknown-linux-gnu --enable-gnu-unique-object --enable-vtable-verify --prefix=/usr --mandir=/usr/share/man --infodir=/usr/share/info --libexecdir=/usr/lib64 --libdir=/usr/lib64 --enable-threads=posix --enable-__cxa_atexit --disable-multilib --with-system-zlib --enable-shared --enable-lto --enable-plugins --enable-linker-build-id --disable-werror --disable-nls --enable-default-pie --enable-default-ssp --enable-checking=release --disable-libstdcxx-pch --with-isl --with-linker-hash-style=gnu --disable-sjlj-exceptions --disable-target-libiberty --disable-libssp --enable-languages=c,c++,objc,obj-c++,fortran,lto,go,d,ada
+        Thread model: posix
+        Supported LTO compression algorithms: zlib zstd
+        gcc version 14.2.1 20250405 (GCC) 
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_acc44.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_acc44.dir/'
+         /usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/cc1 -quiet -v /usr/share/cmake-4.2/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_acc44.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mtune=generic -march=x86-64 -version -o /tmp/ccfyfRyh.s
+        GNU C17 (GCC) version 14.2.1 20250405 (x86_64-unknown-linux-gnu)
+        	compiled by GNU C version 14.2.1 20250405, GMP version 6.3.0, MPFR version 4.2.1, MPC version 1.3.1, isl version isl-0.26-GMP
+        
+        GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+        ignoring nonexistent directory "/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../../../x86_64-unknown-linux-gnu/include"
+        #include "..." search starts here:
+        #include <...> search starts here:
+         /usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/include
+         /usr/local/include
+         /usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/include-fixed
+         /usr/include
+        End of search list.
+        Compiler executable checksum: 590ae76a91601c76e0291757def3bbb7
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_acc44.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_acc44.dir/'
+         as -v --64 -o CMakeFiles/cmTC_acc44.dir/CMakeCCompilerABI.c.o /tmp/ccfyfRyh.s
+        GNU assembler version 2.44 (x86_64-unknown-linux-gnu) using BFD version (GNU Binutils) 2.44
+        COMPILER_PATH=/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/:/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/:/usr/lib64/gcc/x86_64-unknown-linux-gnu/:/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/:/usr/lib64/gcc/x86_64-unknown-linux-gnu/
+        LIBRARY_PATH=/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/:/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../../:/lib/:/usr/lib/
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_acc44.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_acc44.dir/CMakeCCompilerABI.c.'
+        Linking C executable cmTC_acc44
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_acc44.dir/link.txt --verbose=1
+        Using built-in specs.
+        COLLECT_GCC=/usr/bin/cc
+        COLLECT_LTO_WRAPPER=/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/lto-wrapper
+        Target: x86_64-unknown-linux-gnu
+        Configured with: /builddir/gcc-14.2.1+20250405/configure --build=x86_64-unknown-linux-gnu --enable-gnu-unique-object --enable-vtable-verify --prefix=/usr --mandir=/usr/share/man --infodir=/usr/share/info --libexecdir=/usr/lib64 --libdir=/usr/lib64 --enable-threads=posix --enable-__cxa_atexit --disable-multilib --with-system-zlib --enable-shared --enable-lto --enable-plugins --enable-linker-build-id --disable-werror --disable-nls --enable-default-pie --enable-default-ssp --enable-checking=release --disable-libstdcxx-pch --with-isl --with-linker-hash-style=gnu --disable-sjlj-exceptions --disable-target-libiberty --disable-libssp --enable-languages=c,c++,objc,obj-c++,fortran,lto,go,d,ada
+        Thread model: posix
+        Supported LTO compression algorithms: zlib zstd
+        gcc version 14.2.1 20250405 (GCC) 
+        COMPILER_PATH=/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/:/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/:/usr/lib64/gcc/x86_64-unknown-linux-gnu/:/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/:/usr/lib64/gcc/x86_64-unknown-linux-gnu/
+        LIBRARY_PATH=/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/:/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../../:/lib/:/usr/lib/
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_acc44' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_acc44.'
+         /usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/collect2 -plugin /usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/liblto_plugin.so -plugin-opt=/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/lto-wrapper -plugin-opt=-fresolution=/tmp/ccvmeXND.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_acc44 /usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../../../lib64/Scrt1.o /usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../../../lib64/crti.o /usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/crtbeginS.o -L/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1 -L/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../.. -v CMakeFiles/cmTC_acc44.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/crtendS.o /usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../../../lib64/crtn.o
+        collect2 version 14.2.1 20250405
+        /usr/bin/ld -plugin /usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/liblto_plugin.so -plugin-opt=/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/lto-wrapper -plugin-opt=-fresolution=/tmp/ccvmeXND.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_acc44 /usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../../../lib64/Scrt1.o /usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../../../lib64/crti.o /usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/crtbeginS.o -L/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1 -L/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../.. -v CMakeFiles/cmTC_acc44.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/crtendS.o /usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../../../lib64/crtn.o
+        GNU ld (GNU Binutils) 2.44
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_acc44' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_acc44.'
+        /usr/bin/cc -v -Wl,-v CMakeFiles/cmTC_acc44.dir/CMakeCCompilerABI.c.o -o cmTC_acc44
+        make[1]: Leaving directory '/home/miko/projects/geomancy/native/SDL3_image_build/CMakeFiles/CMakeScratch/TryCompile-nW6Gxq'
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/CMakeDetermineCompilerABI.cmake:217 (message)"
+      - "/usr/share/cmake-4.2/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:15 (project)"
+    message: |
+      Parsed C implicit include dir info: rv=done
+        found start of include info
+        found start of implicit include info
+          add: [/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/include]
+          add: [/usr/local/include]
+          add: [/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/include-fixed]
+          add: [/usr/include]
+        end of search list found
+        collapse include dir [/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/include] ==> [/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/include]
+        collapse include dir [/usr/local/include] ==> [/usr/local/include]
+        collapse include dir [/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/include-fixed] ==> [/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/include-fixed]
+        collapse include dir [/usr/include] ==> [/usr/include]
+        implicit include dirs: [/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/include;/usr/local/include;/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/include-fixed;/usr/include]
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/CMakeDetermineCompilerABI.cmake:253 (message)"
+      - "/usr/share/cmake-4.2/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:15 (project)"
+    message: |
+      Parsed C implicit link information:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)))("|,| |$)]
+        ignore line: [Change Dir: '/home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/CMakeScratch/TryCompile-nW6Gxq']
+        ignore line: []
+        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_acc44/fast]
+        ignore line: [/usr/bin/make  -f CMakeFiles/cmTC_acc44.dir/build.make CMakeFiles/cmTC_acc44.dir/build]
+        ignore line: [make[1]: Entering directory '/home/miko/projects/geomancy/native/SDL3_image_build/CMakeFiles/CMakeScratch/TryCompile-nW6Gxq']
+        ignore line: [Building C object CMakeFiles/cmTC_acc44.dir/CMakeCCompilerABI.c.o]
+        ignore line: [/usr/bin/cc   -v -o CMakeFiles/cmTC_acc44.dir/CMakeCCompilerABI.c.o -c /usr/share/cmake-4.2/Modules/CMakeCCompilerABI.c]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/usr/bin/cc]
+        ignore line: [Target: x86_64-unknown-linux-gnu]
+        ignore line: [Configured with: /builddir/gcc-14.2.1+20250405/configure --build=x86_64-unknown-linux-gnu --enable-gnu-unique-object --enable-vtable-verify --prefix=/usr --mandir=/usr/share/man --infodir=/usr/share/info --libexecdir=/usr/lib64 --libdir=/usr/lib64 --enable-threads=posix --enable-__cxa_atexit --disable-multilib --with-system-zlib --enable-shared --enable-lto --enable-plugins --enable-linker-build-id --disable-werror --disable-nls --enable-default-pie --enable-default-ssp --enable-checking=release --disable-libstdcxx-pch --with-isl --with-linker-hash-style=gnu --disable-sjlj-exceptions --disable-target-libiberty --disable-libssp --enable-languages=c c++ objc obj-c++ fortran lto go d ada]
+        ignore line: [Thread model: posix]
+        ignore line: [Supported LTO compression algorithms: zlib zstd]
+        ignore line: [gcc version 14.2.1 20250405 (GCC) ]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_acc44.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_acc44.dir/']
+        ignore line: [ /usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/cc1 -quiet -v /usr/share/cmake-4.2/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_acc44.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mtune=generic -march=x86-64 -version -o /tmp/ccfyfRyh.s]
+        ignore line: [GNU C17 (GCC) version 14.2.1 20250405 (x86_64-unknown-linux-gnu)]
+        ignore line: [	compiled by GNU C version 14.2.1 20250405  GMP version 6.3.0  MPFR version 4.2.1  MPC version 1.3.1  isl version isl-0.26-GMP]
+        ignore line: []
+        ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+        ignore line: [ignoring nonexistent directory "/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../../../x86_64-unknown-linux-gnu/include"]
+        ignore line: [#include "..." search starts here:]
+        ignore line: [#include <...> search starts here:]
+        ignore line: [ /usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/include]
+        ignore line: [ /usr/local/include]
+        ignore line: [ /usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/include-fixed]
+        ignore line: [ /usr/include]
+        ignore line: [End of search list.]
+        ignore line: [Compiler executable checksum: 590ae76a91601c76e0291757def3bbb7]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_acc44.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_acc44.dir/']
+        ignore line: [ as -v --64 -o CMakeFiles/cmTC_acc44.dir/CMakeCCompilerABI.c.o /tmp/ccfyfRyh.s]
+        ignore line: [GNU assembler version 2.44 (x86_64-unknown-linux-gnu) using BFD version (GNU Binutils) 2.44]
+        ignore line: [COMPILER_PATH=/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/:/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/:/usr/lib64/gcc/x86_64-unknown-linux-gnu/:/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/:/usr/lib64/gcc/x86_64-unknown-linux-gnu/]
+        ignore line: [LIBRARY_PATH=/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/:/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../../:/lib/:/usr/lib/]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_acc44.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_acc44.dir/CMakeCCompilerABI.c.']
+        ignore line: [Linking C executable cmTC_acc44]
+        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_acc44.dir/link.txt --verbose=1]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/usr/bin/cc]
+        ignore line: [COLLECT_LTO_WRAPPER=/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/lto-wrapper]
+        ignore line: [Target: x86_64-unknown-linux-gnu]
+        ignore line: [Configured with: /builddir/gcc-14.2.1+20250405/configure --build=x86_64-unknown-linux-gnu --enable-gnu-unique-object --enable-vtable-verify --prefix=/usr --mandir=/usr/share/man --infodir=/usr/share/info --libexecdir=/usr/lib64 --libdir=/usr/lib64 --enable-threads=posix --enable-__cxa_atexit --disable-multilib --with-system-zlib --enable-shared --enable-lto --enable-plugins --enable-linker-build-id --disable-werror --disable-nls --enable-default-pie --enable-default-ssp --enable-checking=release --disable-libstdcxx-pch --with-isl --with-linker-hash-style=gnu --disable-sjlj-exceptions --disable-target-libiberty --disable-libssp --enable-languages=c c++ objc obj-c++ fortran lto go d ada]
+        ignore line: [Thread model: posix]
+        ignore line: [Supported LTO compression algorithms: zlib zstd]
+        ignore line: [gcc version 14.2.1 20250405 (GCC) ]
+        ignore line: [COMPILER_PATH=/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/:/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/:/usr/lib64/gcc/x86_64-unknown-linux-gnu/:/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/:/usr/lib64/gcc/x86_64-unknown-linux-gnu/]
+        ignore line: [LIBRARY_PATH=/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/:/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../../:/lib/:/usr/lib/]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_acc44' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_acc44.']
+        link line: [ /usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/collect2 -plugin /usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/liblto_plugin.so -plugin-opt=/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/lto-wrapper -plugin-opt=-fresolution=/tmp/ccvmeXND.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_acc44 /usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../../../lib64/Scrt1.o /usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../../../lib64/crti.o /usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/crtbeginS.o -L/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1 -L/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../.. -v CMakeFiles/cmTC_acc44.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/crtendS.o /usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../../../lib64/crtn.o]
+          arg [/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/collect2] ==> ignore
+          arg [-plugin] ==> ignore
+          arg [/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/liblto_plugin.so] ==> ignore
+          arg [-plugin-opt=/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/lto-wrapper] ==> ignore
+          arg [-plugin-opt=-fresolution=/tmp/ccvmeXND.res] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
+          arg [-plugin-opt=-pass-through=-lc] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
+          arg [--build-id] ==> ignore
+          arg [--eh-frame-hdr] ==> ignore
+          arg [--hash-style=gnu] ==> ignore
+          arg [-m] ==> ignore
+          arg [elf_x86_64] ==> ignore
+          arg [-dynamic-linker] ==> ignore
+          arg [/lib64/ld-linux-x86-64.so.2] ==> ignore
+          arg [-pie] ==> ignore
+          arg [-o] ==> ignore
+          arg [cmTC_acc44] ==> ignore
+          arg [/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../../../lib64/Scrt1.o] ==> obj [/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../../../lib64/Scrt1.o]
+          arg [/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../../../lib64/crti.o] ==> obj [/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../../../lib64/crti.o]
+          arg [/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/crtbeginS.o] ==> obj [/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/crtbeginS.o]
+          arg [-L/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1] ==> dir [/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1]
+          arg [-L/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../../../lib64] ==> dir [/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../../../lib64]
+          arg [-L/lib/../lib64] ==> dir [/lib/../lib64]
+          arg [-L/usr/lib/../lib64] ==> dir [/usr/lib/../lib64]
+          arg [-L/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../..] ==> dir [/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../..]
+          arg [-v] ==> ignore
+          arg [CMakeFiles/cmTC_acc44.dir/CMakeCCompilerABI.c.o] ==> ignore
+          arg [-lgcc] ==> lib [gcc]
+          arg [--push-state] ==> ignore
+          arg [--as-needed] ==> ignore
+          arg [-lgcc_s] ==> lib [gcc_s]
+          arg [--pop-state] ==> ignore
+          arg [-lc] ==> lib [c]
+          arg [-lgcc] ==> lib [gcc]
+          arg [--push-state] ==> ignore
+          arg [--as-needed] ==> ignore
+          arg [-lgcc_s] ==> lib [gcc_s]
+          arg [--pop-state] ==> ignore
+          arg [/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/crtendS.o] ==> obj [/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/crtendS.o]
+          arg [/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../../../lib64/crtn.o] ==> obj [/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../../../lib64/crtn.o]
+        ignore line: [collect2 version 14.2.1 20250405]
+        ignore line: [/usr/bin/ld -plugin /usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/liblto_plugin.so -plugin-opt=/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/lto-wrapper -plugin-opt=-fresolution=/tmp/ccvmeXND.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_acc44 /usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../../../lib64/Scrt1.o /usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../../../lib64/crti.o /usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/crtbeginS.o -L/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1 -L/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../.. -v CMakeFiles/cmTC_acc44.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/crtendS.o /usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../../../lib64/crtn.o]
+        linker tool for 'C': /usr/bin/ld
+        collapse obj [/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../../../lib64/Scrt1.o] ==> [/usr/lib64/Scrt1.o]
+        collapse obj [/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../../../lib64/crti.o] ==> [/usr/lib64/crti.o]
+        collapse obj [/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../../../lib64/crtn.o] ==> [/usr/lib64/crtn.o]
+        collapse library dir [/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1] ==> [/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1]
+        collapse library dir [/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../../../lib64] ==> [/usr/lib64]
+        collapse library dir [/lib/../lib64] ==> [/lib64]
+        collapse library dir [/usr/lib/../lib64] ==> [/usr/lib64]
+        collapse library dir [/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/../../..] ==> [/usr/lib64]
+        implicit libs: [gcc;gcc_s;c;gcc;gcc_s]
+        implicit objs: [/usr/lib64/Scrt1.o;/usr/lib64/crti.o;/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/crtbeginS.o;/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1/crtendS.o;/usr/lib64/crtn.o]
+        implicit dirs: [/usr/lib64/gcc/x86_64-unknown-linux-gnu/14.2.1;/usr/lib64;/lib64]
+        implicit fwks: []
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/Internal/CMakeDetermineLinkerId.cmake:38 (message)"
+      - "/usr/share/cmake-4.2/Modules/CMakeDetermineCompilerABI.cmake:299 (cmake_determine_linker_id)"
+      - "/usr/share/cmake-4.2/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:15 (project)"
+    message: |
+      Running the C compiler's linker: "/usr/bin/ld" "-v"
+      GNU ld (GNU Binutils) 2.44
+  -
+    kind: "find_package-v1"
+    backtrace:
+      - "CMakeLists.txt:239 (find_package)"
+    name: "SDL3"
+    components:
+      -
+        name: "Headers"
+        required: true
+        found: false
+      -
+        name: "SDL3-shared"
+        required: true
+        found: false
+    configs:
+      -
+        filename: "SDL3Config.cmake"
+        kind: "cmake"
+      -
+        filename: "sdl3-config.cmake"
+        kind: "cmake"
+    version_request:
+      version: "3.4.0"
+      version_complete: "3.4.0"
+      exact: false
+    settings:
+      required: "required_explicit"
+      quiet: false
+      global: false
+      policy_scope: true
+      bypass_provider: false
+      names:
+        - "SDL3"
+      path_suffixes:
+        - ""
+      paths:
+        CMAKE_FIND_USE_CMAKE_PATH: true
+        CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+        CMAKE_FIND_USE_INSTALL_PREFIX: true
+        CMAKE_FIND_USE_PACKAGE_ROOT_PATH: true
+        CMAKE_FIND_USE_CMAKE_PACKAGE_REGISTRY: true
+        CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY: true
+        CMAKE_FIND_ROOT_PATH_MODE: "BOTH"
+    candidates:
+      -
+        path: "/home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/pkgRedirects/SDL3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/pkgRedirects/sdl3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/SDL3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/sdl3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/SDL3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/sdl3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/SDL3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/sdl3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/jvm/default-jdk/SDL3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/jvm/default-jdk/sdl3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/jvm/default-jre/SDL3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/jvm/default-jre/sdl3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/miko/.local/SDL3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/miko/.local/sdl3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/opt/SDL3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/opt/sdl3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/pkgRedirects/SDL3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/pkgRedirects/sdl3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/SDL3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/sdl3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/SDL3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/sdl3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/SDL3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/sdl3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/jvm/default-jdk/SDL3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/jvm/default-jdk/sdl3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/jvm/default-jre/SDL3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/jvm/default-jre/sdl3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/miko/.local/SDL3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/miko/.local/sdl3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/opt/SDL3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/opt/sdl3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+    found: null
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/lib/jvm/default-jdk/bin"
+        - "/usr/lib/jvm/default-jre/bin"
+        - "/home/miko/.local/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_MODULE_PATH:
+        - "/home/miko/projects/wabbit/client/geomancy/native/SDL3_image/cmake"
+...
+
+---
+events:
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "cmake/sdlcpu.cmake:95 (try_compile)"
+      - "CMakeLists.txt:247 (SDL_DetectTargetCPUArchitectures)"
+    directories:
+      source: "/home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/CMakeTmp/SDL_detect_arch/CMakeFiles/CMakeTmp"
+      binary: "/home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/CMakeTmp/SDL_detect_arch/CMakeFiles/CMakeTmp"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/miko/projects/wabbit/client/geomancy/native/SDL3_image/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "SDL_CPU_CHECK_ALL"
+      cached: true
+      stdout: |
+        Change Dir: '/home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/CMakeTmp/SDL_detect_arch/CMakeFiles/CMakeTmp'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_5badd/fast
+        /usr/bin/make  -f CMakeFiles/cmTC_5badd.dir/build.make CMakeFiles/cmTC_5badd.dir/build
+        make[1]: Entering directory '/home/miko/projects/geomancy/native/SDL3_image_build/CMakeFiles/CMakeTmp/SDL_detect_arch/CMakeFiles/CMakeTmp'
+        Building C object CMakeFiles/cmTC_5badd.dir/SDL_detect_arch.c.o
+        /usr/bin/cc   -fPIC -o CMakeFiles/cmTC_5badd.dir/SDL_detect_arch.c.o -c /home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/CMakeTmp/SDL_detect_arch.c
+        Linking C static library libcmTC_5badd.a
+        /usr/bin/cmake -P CMakeFiles/cmTC_5badd.dir/cmake_clean_target.cmake
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_5badd.dir/link.txt --verbose=1
+        /usr/bin/ar qc libcmTC_5badd.a CMakeFiles/cmTC_5badd.dir/SDL_detect_arch.c.o
+        /usr/bin/ranlib libcmTC_5badd.a
+        make[1]: Leaving directory '/home/miko/projects/geomancy/native/SDL3_image_build/CMakeFiles/CMakeTmp/SDL_detect_arch/CMakeFiles/CMakeTmp'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/Internal/CheckSourceCompiles.cmake:104 (try_compile)"
+      - "/usr/share/cmake-4.2/Modules/CheckCSourceCompiles.cmake:103 (cmake_check_source_compiles)"
+      - "cmake/PrivateSdlFunctions.cmake:283 (check_c_source_compiles)"
+      - "cmake/PrivateSdlFunctions.cmake:302 (check_linker_support_version_script)"
+      - "CMakeLists.txt:334 (sdl_target_link_option_version_file)"
+    checks:
+      - "Performing Test LINKER_SUPPORTS_VERSION_SCRIPT"
+    directories:
+      source: "/home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/CMakeScratch/TryCompile-jO5JK2"
+      binary: "/home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/CMakeScratch/TryCompile-jO5JK2"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/miko/projects/wabbit/client/geomancy/native/SDL3_image/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "LINKER_SUPPORTS_VERSION_SCRIPT"
+      cached: true
+      stdout: |
+        Change Dir: '/home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/CMakeScratch/TryCompile-jO5JK2'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_d2a45/fast
+        /usr/bin/make  -f CMakeFiles/cmTC_d2a45.dir/build.make CMakeFiles/cmTC_d2a45.dir/build
+        make[1]: Entering directory '/home/miko/projects/geomancy/native/SDL3_image_build/CMakeFiles/CMakeScratch/TryCompile-jO5JK2'
+        Building C object CMakeFiles/cmTC_d2a45.dir/src.c.o
+        /usr/bin/cc -DLINKER_SUPPORTS_VERSION_SCRIPT  -fPIE -o CMakeFiles/cmTC_d2a45.dir/src.c.o -c /home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/CMakeScratch/TryCompile-jO5JK2/src.c
+        Linking C executable cmTC_d2a45
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_d2a45.dir/link.txt --verbose=1
+        /usr/bin/cc -Wl,--version-script=/home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/dummy.sym CMakeFiles/cmTC_d2a45.dir/src.c.o -o cmTC_d2a45
+        make[1]: Leaving directory '/home/miko/projects/geomancy/native/SDL3_image_build/CMakeFiles/CMakeScratch/TryCompile-jO5JK2'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/Internal/CheckSourceCompiles.cmake:104 (try_compile)"
+      - "/usr/share/cmake-4.2/Modules/Internal/CheckLinkerFlag.cmake:34 (cmake_check_source_compiles)"
+      - "/usr/share/cmake-4.2/Modules/CheckLinkerFlag.cmake:153 (cmake_check_linker_flag)"
+      - "cmake/PrivateSdlFunctions.cmake:248 (check_linker_flag)"
+      - "cmake/PrivateSdlFunctions.cmake:293 (sdl_check_linker_flag)"
+      - "CMakeLists.txt:375 (sdl_target_link_options_no_undefined)"
+    checks:
+      - "Performing Test HAVE_WL_NO_UNDEFINED"
+    directories:
+      source: "/home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/CMakeScratch/TryCompile-FMumee"
+      binary: "/home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/CMakeScratch/TryCompile-FMumee"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/miko/projects/wabbit/client/geomancy/native/SDL3_image/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "HAVE_WL_NO_UNDEFINED"
+      cached: true
+      stdout: |
+        Change Dir: '/home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/CMakeScratch/TryCompile-FMumee'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_30e47/fast
+        /usr/bin/make  -f CMakeFiles/cmTC_30e47.dir/build.make CMakeFiles/cmTC_30e47.dir/build
+        make[1]: Entering directory '/home/miko/projects/geomancy/native/SDL3_image_build/CMakeFiles/CMakeScratch/TryCompile-FMumee'
+        Building C object CMakeFiles/cmTC_30e47.dir/src.c.o
+        /usr/bin/cc -DHAVE_WL_NO_UNDEFINED  -fPIE -o CMakeFiles/cmTC_30e47.dir/src.c.o -c /home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/CMakeScratch/TryCompile-FMumee/src.c
+        Linking C executable cmTC_30e47
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_30e47.dir/link.txt --verbose=1
+        /usr/bin/cc -Wl,--no-undefined CMakeFiles/cmTC_30e47.dir/src.c.o -o cmTC_30e47
+        make[1]: Leaving directory '/home/miko/projects/geomancy/native/SDL3_image_build/CMakeFiles/CMakeScratch/TryCompile-FMumee'
+        
+      exitCode: 0
+  -
+    kind: "find_package-v1"
+    backtrace:
+      - "CMakeLists.txt:580 (find_package)"
+    name: "libavif"
+    configs:
+      -
+        filename: "libavifConfig.cmake"
+        kind: "cmake"
+      -
+        filename: "libavif-config.cmake"
+        kind: "cmake"
+    version_request:
+      version: "1.0"
+      version_complete: "1.0"
+      exact: false
+    settings:
+      required: "optional"
+      quiet: true
+      global: false
+      policy_scope: true
+      bypass_provider: false
+      names:
+        - "libavif"
+      path_suffixes:
+        - ""
+      paths:
+        CMAKE_FIND_USE_CMAKE_PATH: true
+        CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+        CMAKE_FIND_USE_INSTALL_PREFIX: true
+        CMAKE_FIND_USE_PACKAGE_ROOT_PATH: true
+        CMAKE_FIND_USE_CMAKE_PACKAGE_REGISTRY: true
+        CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY: true
+        CMAKE_FIND_ROOT_PATH_MODE: "BOTH"
+    candidates:
+      -
+        path: "/home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/pkgRedirects/libavifConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/pkgRedirects/libavif-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/libavifConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/libavif-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/libavifConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/libavif-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/libavifConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/libavif-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/jvm/default-jdk/libavifConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/jvm/default-jdk/libavif-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/jvm/default-jre/libavifConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/jvm/default-jre/libavif-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/miko/.local/libavifConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/miko/.local/libavif-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/opt/libavifConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/opt/libavif-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/pkgRedirects/libavifConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/pkgRedirects/libavif-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/libavifConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/libavif-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/libavifConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/libavif-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/libavifConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/libavif-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/jvm/default-jdk/libavifConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/jvm/default-jdk/libavif-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/jvm/default-jre/libavifConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/jvm/default-jre/libavif-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/miko/.local/libavifConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/miko/.local/libavif-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/opt/libavifConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/opt/libavif-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+    found: null
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/lib/jvm/default-jdk/bin"
+        - "/usr/lib/jvm/default-jre/bin"
+        - "/home/miko/.local/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_MODULE_PATH:
+        - "/home/miko/projects/wabbit/client/geomancy/native/SDL3_image/cmake"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/FindZLIB.cmake:165 (find_path)"
+      - "/usr/share/cmake-4.2/Modules/FindPNG.cmake:105 (find_package)"
+      - "CMakeLists.txt:877 (find_package)"
+    mode: "path"
+    variable: "ZLIB_INCLUDE_DIR"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "zlib.h"
+    candidate_directories:
+      - "/usr/local/sbin/include/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/include/"
+      - "/usr/local/bin/"
+      - "/usr/bin/include/"
+      - "/usr/bin/"
+      - "/usr/sbin/include/"
+      - "/usr/sbin/"
+      - "/sbin/include/"
+      - "/sbin/"
+      - "/bin/include/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/include/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/include/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/include/"
+      - "/home/miko/.local/bin/"
+      - "/usr/local/include/include/"
+      - "/usr/local/include/"
+      - "/usr/local/include/"
+      - "/usr/local/"
+      - "/usr/include/include/"
+      - "/usr/include/"
+      - "/usr/include/"
+      - "/usr/"
+      - "/include/include/"
+      - "/include/"
+      - "/usr/X11R6/include/include/"
+      - "/usr/X11R6/include/"
+      - "/usr/X11R6/include/"
+      - "/usr/X11R6/"
+      - "/usr/pkg/include/include/"
+      - "/usr/pkg/include/"
+      - "/usr/pkg/include/"
+      - "/usr/pkg/"
+      - "/opt/include/include/"
+      - "/opt/include/"
+      - "/opt/include/"
+      - "/opt/"
+      - "/usr/include/X11/include/"
+      - "/usr/include/X11/"
+      - "/zlib/include/"
+      - "/zlib/"
+    searched_directories:
+      - "/usr/local/sbin/include/zlib.h"
+      - "/usr/local/sbin/zlib.h"
+      - "/usr/local/bin/include/zlib.h"
+      - "/usr/local/bin/zlib.h"
+      - "/usr/bin/include/zlib.h"
+      - "/usr/bin/zlib.h"
+      - "/usr/sbin/include/zlib.h"
+      - "/usr/sbin/zlib.h"
+      - "/sbin/include/zlib.h"
+      - "/sbin/zlib.h"
+      - "/bin/include/zlib.h"
+      - "/bin/zlib.h"
+      - "/usr/lib/jvm/default-jdk/bin/include/zlib.h"
+      - "/usr/lib/jvm/default-jdk/bin/zlib.h"
+      - "/usr/lib/jvm/default-jre/bin/include/zlib.h"
+      - "/usr/lib/jvm/default-jre/bin/zlib.h"
+      - "/home/miko/.local/bin/include/zlib.h"
+      - "/home/miko/.local/bin/zlib.h"
+      - "/usr/local/include/include/zlib.h"
+      - "/usr/local/include/zlib.h"
+      - "/usr/local/include/zlib.h"
+      - "/usr/local/zlib.h"
+      - "/usr/include/include/zlib.h"
+    found: "/usr/include/"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/lib/jvm/default-jdk/bin"
+        - "/usr/lib/jvm/default-jre/bin"
+        - "/home/miko/.local/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_INCLUDE_PATH:
+        - "/usr/include/X11"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/FindZLIB.cmake:195 (find_library)"
+      - "/usr/share/cmake-4.2/Modules/FindPNG.cmake:105 (find_package)"
+      - "CMakeLists.txt:877 (find_package)"
+    mode: "library"
+    variable: "ZLIB_LIBRARY_RELEASE"
+    description: "Path to a library."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "z"
+      - "zlib"
+      - "zdll"
+      - "zlib1"
+      - "zlibstatic"
+      - "zlibwapi"
+      - "zlibvc"
+      - "zlibstat"
+    candidate_directories:
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/lib/"
+      - "/usr/bin/"
+      - "/usr/sbin/lib/"
+      - "/usr/sbin/"
+      - "/sbin/lib/"
+      - "/sbin/"
+      - "/bin/lib/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/"
+      - "/lib/"
+      - "/opt/"
+      - "/usr/lib/X11/"
+    searched_directories:
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/lib/"
+      - "/usr/bin/lib/"
+      - "/usr/bin/lib/"
+      - "/usr/bin/lib/"
+      - "/usr/bin/lib/"
+      - "/usr/bin/lib/"
+      - "/usr/bin/lib/"
+      - "/usr/bin/lib/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/sbin/lib/"
+      - "/usr/sbin/lib/"
+      - "/usr/sbin/lib/"
+      - "/usr/sbin/lib/"
+      - "/usr/sbin/lib/"
+      - "/usr/sbin/lib/"
+      - "/usr/sbin/lib/"
+      - "/usr/sbin/lib/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/sbin/lib/"
+      - "/sbin/lib/"
+      - "/sbin/lib/"
+      - "/sbin/lib/"
+      - "/sbin/lib/"
+      - "/sbin/lib/"
+      - "/sbin/lib/"
+      - "/sbin/lib/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/bin/lib/"
+      - "/bin/lib/"
+      - "/bin/lib/"
+      - "/bin/lib/"
+      - "/bin/lib/"
+      - "/bin/lib/"
+      - "/bin/lib/"
+      - "/bin/lib/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+    found: "/usr/lib/libz.so"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/lib/jvm/default-jdk/bin"
+        - "/usr/lib/jvm/default-jre/bin"
+        - "/home/miko/.local/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_LIBRARY_PATH:
+        - "/usr/lib/X11"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/FindZLIB.cmake:196 (find_library)"
+      - "/usr/share/cmake-4.2/Modules/FindPNG.cmake:105 (find_package)"
+      - "CMakeLists.txt:877 (find_package)"
+    mode: "library"
+    variable: "ZLIB_LIBRARY_DEBUG"
+    description: "Path to a library."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "zd"
+      - "zlibd"
+      - "zdlld"
+      - "zlibd1"
+      - "zlib1d"
+      - "zlibstaticd"
+      - "zlibwapid"
+      - "zlibvcd"
+      - "zlibstatd"
+    candidate_directories:
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/lib/"
+      - "/usr/bin/"
+      - "/usr/sbin/lib/"
+      - "/usr/sbin/"
+      - "/sbin/lib/"
+      - "/sbin/"
+      - "/bin/lib/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/"
+      - "/lib/"
+      - "/opt/"
+      - "/usr/lib/X11/"
+    searched_directories:
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/lib/"
+      - "/usr/bin/lib/"
+      - "/usr/bin/lib/"
+      - "/usr/bin/lib/"
+      - "/usr/bin/lib/"
+      - "/usr/bin/lib/"
+      - "/usr/bin/lib/"
+      - "/usr/bin/lib/"
+      - "/usr/bin/lib/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/sbin/lib/"
+      - "/usr/sbin/lib/"
+      - "/usr/sbin/lib/"
+      - "/usr/sbin/lib/"
+      - "/usr/sbin/lib/"
+      - "/usr/sbin/lib/"
+      - "/usr/sbin/lib/"
+      - "/usr/sbin/lib/"
+      - "/usr/sbin/lib/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/sbin/lib/"
+      - "/sbin/lib/"
+      - "/sbin/lib/"
+      - "/sbin/lib/"
+      - "/sbin/lib/"
+      - "/sbin/lib/"
+      - "/sbin/lib/"
+      - "/sbin/lib/"
+      - "/sbin/lib/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/bin/lib/"
+      - "/bin/lib/"
+      - "/bin/lib/"
+      - "/bin/lib/"
+      - "/bin/lib/"
+      - "/bin/lib/"
+      - "/bin/lib/"
+      - "/bin/lib/"
+      - "/bin/lib/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/"
+      - "/usr/"
+      - "/usr/"
+      - "/usr/"
+      - "/usr/"
+      - "/usr/"
+      - "/usr/"
+      - "/usr/"
+      - "/usr/"
+      - "/lib/"
+      - "/lib/"
+      - "/lib/"
+      - "/lib/"
+      - "/lib/"
+      - "/lib/"
+      - "/lib/"
+      - "/lib/"
+      - "/lib/"
+      - "/opt/"
+      - "/opt/"
+      - "/opt/"
+      - "/opt/"
+      - "/opt/"
+      - "/opt/"
+      - "/opt/"
+      - "/opt/"
+      - "/opt/"
+      - "/usr/lib/X11/"
+      - "/usr/lib/X11/"
+      - "/usr/lib/X11/"
+      - "/usr/lib/X11/"
+      - "/usr/lib/X11/"
+      - "/usr/lib/X11/"
+      - "/usr/lib/X11/"
+      - "/usr/lib/X11/"
+      - "/usr/lib/X11/"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/lib/jvm/default-jdk/bin"
+        - "/usr/lib/jvm/default-jre/bin"
+        - "/home/miko/.local/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_LIBRARY_PATH:
+        - "/usr/lib/X11"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/FindPNG.cmake:115 (find_path)"
+      - "CMakeLists.txt:877 (find_package)"
+    mode: "path"
+    variable: "PNG_PNG_INCLUDE_DIR"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "png.h"
+    candidate_directories:
+      - "/usr/local/sbin/include/libpng/"
+      - "/usr/local/sbin/include/libpng17/"
+      - "/usr/local/sbin/include/libpng16/"
+      - "/usr/local/sbin/include/libpng15/"
+      - "/usr/local/sbin/include/libpng14/"
+      - "/usr/local/sbin/include/libpng12/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/include/libpng/"
+      - "/usr/local/bin/include/libpng17/"
+      - "/usr/local/bin/include/libpng16/"
+      - "/usr/local/bin/include/libpng15/"
+      - "/usr/local/bin/include/libpng14/"
+      - "/usr/local/bin/include/libpng12/"
+      - "/usr/local/bin/"
+      - "/usr/bin/include/libpng/"
+      - "/usr/bin/include/libpng17/"
+      - "/usr/bin/include/libpng16/"
+      - "/usr/bin/include/libpng15/"
+      - "/usr/bin/include/libpng14/"
+      - "/usr/bin/include/libpng12/"
+      - "/usr/bin/"
+      - "/usr/sbin/include/libpng/"
+      - "/usr/sbin/include/libpng17/"
+      - "/usr/sbin/include/libpng16/"
+      - "/usr/sbin/include/libpng15/"
+      - "/usr/sbin/include/libpng14/"
+      - "/usr/sbin/include/libpng12/"
+      - "/usr/sbin/"
+      - "/sbin/include/libpng/"
+      - "/sbin/include/libpng17/"
+      - "/sbin/include/libpng16/"
+      - "/sbin/include/libpng15/"
+      - "/sbin/include/libpng14/"
+      - "/sbin/include/libpng12/"
+      - "/sbin/"
+      - "/bin/include/libpng/"
+      - "/bin/include/libpng17/"
+      - "/bin/include/libpng16/"
+      - "/bin/include/libpng15/"
+      - "/bin/include/libpng14/"
+      - "/bin/include/libpng12/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/include/libpng/"
+      - "/usr/lib/jvm/default-jdk/bin/include/libpng17/"
+      - "/usr/lib/jvm/default-jdk/bin/include/libpng16/"
+      - "/usr/lib/jvm/default-jdk/bin/include/libpng15/"
+      - "/usr/lib/jvm/default-jdk/bin/include/libpng14/"
+      - "/usr/lib/jvm/default-jdk/bin/include/libpng12/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/include/libpng/"
+      - "/usr/lib/jvm/default-jre/bin/include/libpng17/"
+      - "/usr/lib/jvm/default-jre/bin/include/libpng16/"
+      - "/usr/lib/jvm/default-jre/bin/include/libpng15/"
+      - "/usr/lib/jvm/default-jre/bin/include/libpng14/"
+      - "/usr/lib/jvm/default-jre/bin/include/libpng12/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/include/libpng/"
+      - "/home/miko/.local/bin/include/libpng17/"
+      - "/home/miko/.local/bin/include/libpng16/"
+      - "/home/miko/.local/bin/include/libpng15/"
+      - "/home/miko/.local/bin/include/libpng14/"
+      - "/home/miko/.local/bin/include/libpng12/"
+      - "/home/miko/.local/bin/"
+      - "/usr/local/include/include/libpng/"
+      - "/usr/local/include/include/libpng17/"
+      - "/usr/local/include/include/libpng16/"
+      - "/usr/local/include/include/libpng15/"
+      - "/usr/local/include/include/libpng14/"
+      - "/usr/local/include/include/libpng12/"
+      - "/usr/local/include/"
+      - "/usr/local/include/libpng/"
+      - "/usr/local/include/libpng17/"
+      - "/usr/local/include/libpng16/"
+      - "/usr/local/include/libpng15/"
+      - "/usr/local/include/libpng14/"
+      - "/usr/local/include/libpng12/"
+      - "/usr/local/"
+      - "/usr/include/include/libpng/"
+      - "/usr/include/include/libpng17/"
+      - "/usr/include/include/libpng16/"
+      - "/usr/include/include/libpng15/"
+      - "/usr/include/include/libpng14/"
+      - "/usr/include/include/libpng12/"
+      - "/usr/include/"
+      - "/usr/include/libpng/"
+      - "/usr/include/libpng17/"
+      - "/usr/include/libpng16/"
+      - "/usr/include/libpng15/"
+      - "/usr/include/libpng14/"
+      - "/usr/include/libpng12/"
+      - "/usr/"
+      - "/include/include/libpng/"
+      - "/include/include/libpng17/"
+      - "/include/include/libpng16/"
+      - "/include/include/libpng15/"
+      - "/include/include/libpng14/"
+      - "/include/include/libpng12/"
+      - "/include/"
+      - "/usr/X11R6/include/include/libpng/"
+      - "/usr/X11R6/include/include/libpng17/"
+      - "/usr/X11R6/include/include/libpng16/"
+      - "/usr/X11R6/include/include/libpng15/"
+      - "/usr/X11R6/include/include/libpng14/"
+      - "/usr/X11R6/include/include/libpng12/"
+      - "/usr/X11R6/include/"
+      - "/usr/X11R6/include/libpng/"
+      - "/usr/X11R6/include/libpng17/"
+      - "/usr/X11R6/include/libpng16/"
+      - "/usr/X11R6/include/libpng15/"
+      - "/usr/X11R6/include/libpng14/"
+      - "/usr/X11R6/include/libpng12/"
+      - "/usr/X11R6/"
+      - "/usr/pkg/include/include/libpng/"
+      - "/usr/pkg/include/include/libpng17/"
+      - "/usr/pkg/include/include/libpng16/"
+      - "/usr/pkg/include/include/libpng15/"
+      - "/usr/pkg/include/include/libpng14/"
+      - "/usr/pkg/include/include/libpng12/"
+      - "/usr/pkg/include/"
+      - "/usr/pkg/include/libpng/"
+      - "/usr/pkg/include/libpng17/"
+      - "/usr/pkg/include/libpng16/"
+      - "/usr/pkg/include/libpng15/"
+      - "/usr/pkg/include/libpng14/"
+      - "/usr/pkg/include/libpng12/"
+      - "/usr/pkg/"
+      - "/opt/include/include/libpng/"
+      - "/opt/include/include/libpng17/"
+      - "/opt/include/include/libpng16/"
+      - "/opt/include/include/libpng15/"
+      - "/opt/include/include/libpng14/"
+      - "/opt/include/include/libpng12/"
+      - "/opt/include/"
+      - "/opt/include/libpng/"
+      - "/opt/include/libpng17/"
+      - "/opt/include/libpng16/"
+      - "/opt/include/libpng15/"
+      - "/opt/include/libpng14/"
+      - "/opt/include/libpng12/"
+      - "/opt/"
+      - "/usr/include/X11/include/libpng/"
+      - "/usr/include/X11/include/libpng17/"
+      - "/usr/include/X11/include/libpng16/"
+      - "/usr/include/X11/include/libpng15/"
+      - "/usr/include/X11/include/libpng14/"
+      - "/usr/include/X11/include/libpng12/"
+      - "/usr/include/X11/"
+      - "/libpng/include/libpng/"
+      - "/libpng/include/libpng17/"
+      - "/libpng/include/libpng16/"
+      - "/libpng/include/libpng15/"
+      - "/libpng/include/libpng14/"
+      - "/libpng/include/libpng12/"
+      - "/libpng/"
+    searched_directories:
+      - "/usr/local/sbin/include/libpng/png.h"
+      - "/usr/local/sbin/include/libpng17/png.h"
+      - "/usr/local/sbin/include/libpng16/png.h"
+      - "/usr/local/sbin/include/libpng15/png.h"
+      - "/usr/local/sbin/include/libpng14/png.h"
+      - "/usr/local/sbin/include/libpng12/png.h"
+      - "/usr/local/sbin/png.h"
+      - "/usr/local/bin/include/libpng/png.h"
+      - "/usr/local/bin/include/libpng17/png.h"
+      - "/usr/local/bin/include/libpng16/png.h"
+      - "/usr/local/bin/include/libpng15/png.h"
+      - "/usr/local/bin/include/libpng14/png.h"
+      - "/usr/local/bin/include/libpng12/png.h"
+      - "/usr/local/bin/png.h"
+      - "/usr/bin/include/libpng/png.h"
+      - "/usr/bin/include/libpng17/png.h"
+      - "/usr/bin/include/libpng16/png.h"
+      - "/usr/bin/include/libpng15/png.h"
+      - "/usr/bin/include/libpng14/png.h"
+      - "/usr/bin/include/libpng12/png.h"
+      - "/usr/bin/png.h"
+      - "/usr/sbin/include/libpng/png.h"
+      - "/usr/sbin/include/libpng17/png.h"
+      - "/usr/sbin/include/libpng16/png.h"
+      - "/usr/sbin/include/libpng15/png.h"
+      - "/usr/sbin/include/libpng14/png.h"
+      - "/usr/sbin/include/libpng12/png.h"
+      - "/usr/sbin/png.h"
+      - "/sbin/include/libpng/png.h"
+      - "/sbin/include/libpng17/png.h"
+      - "/sbin/include/libpng16/png.h"
+      - "/sbin/include/libpng15/png.h"
+      - "/sbin/include/libpng14/png.h"
+      - "/sbin/include/libpng12/png.h"
+      - "/sbin/png.h"
+      - "/bin/include/libpng/png.h"
+      - "/bin/include/libpng17/png.h"
+      - "/bin/include/libpng16/png.h"
+      - "/bin/include/libpng15/png.h"
+      - "/bin/include/libpng14/png.h"
+      - "/bin/include/libpng12/png.h"
+      - "/bin/png.h"
+      - "/usr/lib/jvm/default-jdk/bin/include/libpng/png.h"
+      - "/usr/lib/jvm/default-jdk/bin/include/libpng17/png.h"
+      - "/usr/lib/jvm/default-jdk/bin/include/libpng16/png.h"
+      - "/usr/lib/jvm/default-jdk/bin/include/libpng15/png.h"
+      - "/usr/lib/jvm/default-jdk/bin/include/libpng14/png.h"
+      - "/usr/lib/jvm/default-jdk/bin/include/libpng12/png.h"
+      - "/usr/lib/jvm/default-jdk/bin/png.h"
+      - "/usr/lib/jvm/default-jre/bin/include/libpng/png.h"
+      - "/usr/lib/jvm/default-jre/bin/include/libpng17/png.h"
+      - "/usr/lib/jvm/default-jre/bin/include/libpng16/png.h"
+      - "/usr/lib/jvm/default-jre/bin/include/libpng15/png.h"
+      - "/usr/lib/jvm/default-jre/bin/include/libpng14/png.h"
+      - "/usr/lib/jvm/default-jre/bin/include/libpng12/png.h"
+      - "/usr/lib/jvm/default-jre/bin/png.h"
+      - "/home/miko/.local/bin/include/libpng/png.h"
+      - "/home/miko/.local/bin/include/libpng17/png.h"
+      - "/home/miko/.local/bin/include/libpng16/png.h"
+      - "/home/miko/.local/bin/include/libpng15/png.h"
+      - "/home/miko/.local/bin/include/libpng14/png.h"
+      - "/home/miko/.local/bin/include/libpng12/png.h"
+      - "/home/miko/.local/bin/png.h"
+      - "/usr/local/include/include/libpng/png.h"
+      - "/usr/local/include/include/libpng17/png.h"
+      - "/usr/local/include/include/libpng16/png.h"
+      - "/usr/local/include/include/libpng15/png.h"
+      - "/usr/local/include/include/libpng14/png.h"
+      - "/usr/local/include/include/libpng12/png.h"
+      - "/usr/local/include/png.h"
+      - "/usr/local/include/libpng/png.h"
+      - "/usr/local/include/libpng17/png.h"
+      - "/usr/local/include/libpng16/png.h"
+      - "/usr/local/include/libpng15/png.h"
+      - "/usr/local/include/libpng14/png.h"
+      - "/usr/local/include/libpng12/png.h"
+      - "/usr/local/png.h"
+      - "/usr/include/include/libpng/png.h"
+      - "/usr/include/include/libpng17/png.h"
+      - "/usr/include/include/libpng16/png.h"
+      - "/usr/include/include/libpng15/png.h"
+      - "/usr/include/include/libpng14/png.h"
+      - "/usr/include/include/libpng12/png.h"
+    found: "/usr/include/"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/lib/jvm/default-jdk/bin"
+        - "/usr/lib/jvm/default-jre/bin"
+        - "/home/miko/.local/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_INCLUDE_PATH:
+        - "/usr/include/X11"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/FindPNG.cmake:139 (find_library)"
+      - "CMakeLists.txt:877 (find_package)"
+    mode: "library"
+    variable: "PNG_LIBRARY_RELEASE"
+    description: "Path to a library."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "png"
+      - "libpng"
+      - "png17"
+      - "libpng17"
+      - "libpng17_static"
+      - "png16"
+      - "libpng16"
+      - "libpng16_static"
+      - "png15"
+      - "libpng15"
+      - "libpng15_static"
+      - "png14"
+      - "libpng14"
+      - "libpng14_static"
+      - "png12"
+      - "libpng12"
+      - "libpng12_static"
+    candidate_directories:
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+      - "/usr/local/lib/"
+      - "/usr/local/"
+      - "/usr/lib/"
+      - "/usr/"
+      - "/lib/"
+      - "/opt/"
+      - "/usr/lib/X11/"
+    searched_directories:
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+    found: "/usr/lib/libpng.so"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/lib/jvm/default-jdk/bin"
+        - "/usr/lib/jvm/default-jre/bin"
+        - "/home/miko/.local/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_LIBRARY_PATH:
+        - "/usr/lib/X11"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/FindPNG.cmake:140 (find_library)"
+      - "CMakeLists.txt:877 (find_package)"
+    mode: "library"
+    variable: "PNG_LIBRARY_DEBUG"
+    description: "Path to a library."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "png17d"
+      - "libpng17d"
+      - "libpng17_staticd"
+      - "png16d"
+      - "libpng16d"
+      - "libpng16_staticd"
+      - "png15d"
+      - "libpng15d"
+      - "libpng15_staticd"
+      - "png14d"
+      - "libpng14d"
+      - "libpng14_staticd"
+      - "png12d"
+      - "libpng12d"
+      - "libpng12_staticd"
+    candidate_directories:
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+      - "/usr/local/lib/"
+      - "/usr/local/"
+      - "/usr/lib/"
+      - "/usr/"
+      - "/lib/"
+      - "/opt/"
+      - "/usr/lib/X11/"
+    searched_directories:
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/home/miko/.local/bin/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/"
+      - "/usr/"
+      - "/usr/"
+      - "/usr/"
+      - "/usr/"
+      - "/usr/"
+      - "/usr/"
+      - "/usr/"
+      - "/usr/"
+      - "/usr/"
+      - "/usr/"
+      - "/usr/"
+      - "/usr/"
+      - "/usr/"
+      - "/usr/"
+      - "/lib/"
+      - "/lib/"
+      - "/lib/"
+      - "/lib/"
+      - "/lib/"
+      - "/lib/"
+      - "/lib/"
+      - "/lib/"
+      - "/lib/"
+      - "/lib/"
+      - "/lib/"
+      - "/lib/"
+      - "/lib/"
+      - "/lib/"
+      - "/lib/"
+      - "/opt/"
+      - "/opt/"
+      - "/opt/"
+      - "/opt/"
+      - "/opt/"
+      - "/opt/"
+      - "/opt/"
+      - "/opt/"
+      - "/opt/"
+      - "/opt/"
+      - "/opt/"
+      - "/opt/"
+      - "/opt/"
+      - "/opt/"
+      - "/opt/"
+      - "/usr/lib/X11/"
+      - "/usr/lib/X11/"
+      - "/usr/lib/X11/"
+      - "/usr/lib/X11/"
+      - "/usr/lib/X11/"
+      - "/usr/lib/X11/"
+      - "/usr/lib/X11/"
+      - "/usr/lib/X11/"
+      - "/usr/lib/X11/"
+      - "/usr/lib/X11/"
+      - "/usr/lib/X11/"
+      - "/usr/lib/X11/"
+      - "/usr/lib/X11/"
+      - "/usr/lib/X11/"
+      - "/usr/lib/X11/"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/lib/jvm/default-jdk/bin"
+        - "/usr/lib/jvm/default-jre/bin"
+        - "/home/miko/.local/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_LIBRARY_PATH:
+        - "/usr/lib/X11"
+  -
+    kind: "find_package-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/FindTIFF.cmake:164 (find_package)"
+      - "CMakeLists.txt:1012 (find_package)"
+    name: "Tiff"
+    configs:
+      -
+        filename: "TiffConfig.cmake"
+        kind: "cmake"
+      -
+        filename: "tiff-config.cmake"
+        kind: "cmake"
+    version_request:
+      exact: false
+    settings:
+      required: "optional"
+      quiet: true
+      global: false
+      policy_scope: true
+      bypass_provider: false
+      names:
+        - "Tiff"
+      path_suffixes:
+        - ""
+      paths:
+        CMAKE_FIND_USE_CMAKE_PATH: true
+        CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+        CMAKE_FIND_USE_INSTALL_PREFIX: true
+        CMAKE_FIND_USE_PACKAGE_ROOT_PATH: true
+        CMAKE_FIND_USE_CMAKE_PACKAGE_REGISTRY: true
+        CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY: true
+        CMAKE_FIND_ROOT_PATH_MODE: "BOTH"
+    candidates:
+      -
+        path: "/home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/pkgRedirects/TiffConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/miko/projects/wabbit/client/geomancy/native/SDL3_image_build/CMakeFiles/pkgRedirects/tiff-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/TiffConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/tiff-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/TiffConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/tiff-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/TiffConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/tiff-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/jvm/default-jdk/TiffConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/jvm/default-jdk/tiff-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/jvm/default-jre/TiffConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/jvm/default-jre/tiff-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/miko/.local/TiffConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/miko/.local/tiff-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/opt/TiffConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/opt/tiff-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+    found: null
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/lib/jvm/default-jdk/bin"
+        - "/usr/lib/jvm/default-jre/bin"
+        - "/home/miko/.local/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/FindTIFF.cmake:282 (find_path)"
+      - "CMakeLists.txt:1012 (find_package)"
+    mode: "path"
+    variable: "TIFF_INCLUDE_DIR"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "tiff.h"
+    candidate_directories:
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+      - "/usr/local/include/"
+      - "/usr/local/"
+      - "/usr/include/"
+      - "/usr/"
+      - "/include/"
+      - "/usr/X11R6/include/"
+      - "/usr/X11R6/"
+      - "/usr/pkg/include/"
+      - "/usr/pkg/"
+      - "/opt/include/"
+      - "/opt/"
+      - "/usr/include/X11/"
+    searched_directories:
+      - "/usr/local/sbin/tiff.h"
+      - "/usr/local/bin/tiff.h"
+      - "/usr/bin/tiff.h"
+      - "/usr/sbin/tiff.h"
+      - "/sbin/tiff.h"
+      - "/bin/tiff.h"
+      - "/usr/lib/jvm/default-jdk/bin/tiff.h"
+      - "/usr/lib/jvm/default-jre/bin/tiff.h"
+      - "/home/miko/.local/bin/tiff.h"
+      - "/usr/local/include/tiff.h"
+      - "/usr/local/tiff.h"
+    found: "/usr/include/"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/lib/jvm/default-jdk/bin"
+        - "/usr/lib/jvm/default-jre/bin"
+        - "/home/miko/.local/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_INCLUDE_PATH:
+        - "/usr/include/X11"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/FindTIFF.cmake:290 (find_library)"
+      - "CMakeLists.txt:1012 (find_package)"
+    mode: "library"
+    variable: "TIFF_LIBRARY_RELEASE"
+    description: "Path to a library."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "tiff"
+      - "libtiff"
+      - "tiff3"
+      - "libtiff3"
+    candidate_directories:
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+      - "/usr/local/lib/"
+      - "/usr/local/"
+      - "/usr/lib/"
+      - "/usr/"
+      - "/lib/"
+      - "/opt/"
+      - "/usr/lib/X11/"
+    searched_directories:
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+      - "/usr/local/lib/"
+      - "/usr/local/"
+    found: "/usr/lib/libtiff.so"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/lib/jvm/default-jdk/bin"
+        - "/usr/lib/jvm/default-jre/bin"
+        - "/home/miko/.local/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_LIBRARY_PATH:
+        - "/usr/lib/X11"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/FindTIFF.cmake:291 (find_library)"
+      - "CMakeLists.txt:1012 (find_package)"
+    mode: "library"
+    variable: "TIFF_LIBRARY_DEBUG"
+    description: "Path to a library."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "tiffd"
+      - "libtiffd"
+      - "tiff3d"
+      - "libtiff3d"
+    candidate_directories:
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+      - "/usr/local/lib/"
+      - "/usr/local/"
+      - "/usr/lib/"
+      - "/usr/"
+      - "/lib/"
+      - "/opt/"
+      - "/usr/lib/X11/"
+    searched_directories:
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+      - "/usr/local/lib/"
+      - "/usr/local/"
+      - "/usr/lib/"
+      - "/usr/"
+      - "/lib/"
+      - "/opt/"
+      - "/usr/lib/X11/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+      - "/usr/local/lib/"
+      - "/usr/local/"
+      - "/usr/lib/"
+      - "/usr/"
+      - "/lib/"
+      - "/opt/"
+      - "/usr/lib/X11/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+      - "/usr/local/lib/"
+      - "/usr/local/"
+      - "/usr/lib/"
+      - "/usr/"
+      - "/lib/"
+      - "/opt/"
+      - "/usr/lib/X11/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+      - "/usr/local/lib/"
+      - "/usr/local/"
+      - "/usr/lib/"
+      - "/usr/"
+      - "/lib/"
+      - "/opt/"
+      - "/usr/lib/X11/"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/lib/jvm/default-jdk/bin"
+        - "/usr/lib/jvm/default-jre/bin"
+        - "/home/miko/.local/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_LIBRARY_PATH:
+        - "/usr/lib/X11"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "cmake/Findwebp.cmake:3 (find_library)"
+      - "CMakeLists.txt:1083 (find_package)"
+    mode: "library"
+    variable: "webp_LIBRARY"
+    description: "Path to a library."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "webp"
+    candidate_directories:
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+      - "/usr/local/lib/"
+      - "/usr/local/"
+      - "/usr/lib/"
+      - "/usr/"
+      - "/lib/"
+      - "/opt/"
+      - "/usr/lib/X11/"
+    searched_directories:
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+      - "/usr/local/lib/"
+      - "/usr/local/"
+    found: "/usr/lib/libwebp.so"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/lib/jvm/default-jdk/bin"
+        - "/usr/lib/jvm/default-jre/bin"
+        - "/home/miko/.local/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_LIBRARY_PATH:
+        - "/usr/lib/X11"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "cmake/Findwebp.cmake:7 (find_path)"
+      - "CMakeLists.txt:1083 (find_package)"
+    mode: "path"
+    variable: "webp_INCLUDE_PATH"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "webp/decode.h"
+    candidate_directories:
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+      - "/usr/local/include/"
+      - "/usr/local/"
+      - "/usr/include/"
+      - "/usr/"
+      - "/include/"
+      - "/usr/X11R6/include/"
+      - "/usr/X11R6/"
+      - "/usr/pkg/include/"
+      - "/usr/pkg/"
+      - "/opt/include/"
+      - "/opt/"
+      - "/usr/include/X11/"
+    searched_directories:
+      - "/usr/local/sbin/webp/decode.h"
+      - "/usr/local/bin/webp/decode.h"
+      - "/usr/bin/webp/decode.h"
+      - "/usr/sbin/webp/decode.h"
+      - "/sbin/webp/decode.h"
+      - "/bin/webp/decode.h"
+      - "/usr/lib/jvm/default-jdk/bin/webp/decode.h"
+      - "/usr/lib/jvm/default-jre/bin/webp/decode.h"
+      - "/home/miko/.local/bin/webp/decode.h"
+      - "/usr/local/include/webp/decode.h"
+      - "/usr/local/webp/decode.h"
+    found: "/usr/include/"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/lib/jvm/default-jdk/bin"
+        - "/usr/lib/jvm/default-jre/bin"
+        - "/home/miko/.local/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_INCLUDE_PATH:
+        - "/usr/include/X11"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "cmake/Findwebp.cmake:17 (find_library)"
+      - "CMakeLists.txt:1083 (find_package)"
+    mode: "library"
+    variable: "webpdemux_LIBRARY"
+    description: "Path to a library."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "webpdemux"
+    candidate_directories:
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+      - "/usr/local/lib/"
+      - "/usr/local/"
+      - "/usr/lib/"
+      - "/usr/"
+      - "/lib/"
+      - "/opt/"
+      - "/usr/lib/X11/"
+    searched_directories:
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+      - "/usr/local/lib/"
+      - "/usr/local/"
+    found: "/usr/lib/libwebpdemux.so"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/lib/jvm/default-jdk/bin"
+        - "/usr/lib/jvm/default-jre/bin"
+        - "/home/miko/.local/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_LIBRARY_PATH:
+        - "/usr/lib/X11"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "cmake/Findwebp.cmake:21 (find_path)"
+      - "CMakeLists.txt:1083 (find_package)"
+    mode: "path"
+    variable: "webpdemux_INCLUDE_PATH"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "webp/demux.h"
+    candidate_directories:
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+      - "/usr/local/include/"
+      - "/usr/local/"
+      - "/usr/include/"
+      - "/usr/"
+      - "/include/"
+      - "/usr/X11R6/include/"
+      - "/usr/X11R6/"
+      - "/usr/pkg/include/"
+      - "/usr/pkg/"
+      - "/opt/include/"
+      - "/opt/"
+      - "/usr/include/X11/"
+    searched_directories:
+      - "/usr/local/sbin/webp/demux.h"
+      - "/usr/local/bin/webp/demux.h"
+      - "/usr/bin/webp/demux.h"
+      - "/usr/sbin/webp/demux.h"
+      - "/sbin/webp/demux.h"
+      - "/bin/webp/demux.h"
+      - "/usr/lib/jvm/default-jdk/bin/webp/demux.h"
+      - "/usr/lib/jvm/default-jre/bin/webp/demux.h"
+      - "/home/miko/.local/bin/webp/demux.h"
+      - "/usr/local/include/webp/demux.h"
+      - "/usr/local/webp/demux.h"
+    found: "/usr/include/"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/lib/jvm/default-jdk/bin"
+        - "/usr/lib/jvm/default-jre/bin"
+        - "/home/miko/.local/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_INCLUDE_PATH:
+        - "/usr/include/X11"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "cmake/Findwebp.cmake:31 (find_library)"
+      - "CMakeLists.txt:1083 (find_package)"
+    mode: "library"
+    variable: "webpmux_LIBRARY"
+    description: "Path to a library."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "webpmux"
+    candidate_directories:
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+      - "/usr/local/lib/"
+      - "/usr/local/"
+      - "/usr/lib/"
+      - "/usr/"
+      - "/lib/"
+      - "/opt/"
+      - "/usr/lib/X11/"
+    searched_directories:
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+      - "/usr/local/lib/"
+      - "/usr/local/"
+    found: "/usr/lib/libwebpmux.so"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/lib/jvm/default-jdk/bin"
+        - "/usr/lib/jvm/default-jre/bin"
+        - "/home/miko/.local/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_LIBRARY_PATH:
+        - "/usr/lib/X11"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "cmake/Findwebp.cmake:35 (find_path)"
+      - "CMakeLists.txt:1083 (find_package)"
+    mode: "path"
+    variable: "webpmux_INCLUDE_PATH"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "webp/mux.h"
+    candidate_directories:
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/lib/jvm/default-jdk/bin/"
+      - "/usr/lib/jvm/default-jre/bin/"
+      - "/home/miko/.local/bin/"
+      - "/usr/local/include/"
+      - "/usr/local/"
+      - "/usr/include/"
+      - "/usr/"
+      - "/include/"
+      - "/usr/X11R6/include/"
+      - "/usr/X11R6/"
+      - "/usr/pkg/include/"
+      - "/usr/pkg/"
+      - "/opt/include/"
+      - "/opt/"
+      - "/usr/include/X11/"
+    searched_directories:
+      - "/usr/local/sbin/webp/mux.h"
+      - "/usr/local/bin/webp/mux.h"
+      - "/usr/bin/webp/mux.h"
+      - "/usr/sbin/webp/mux.h"
+      - "/sbin/webp/mux.h"
+      - "/bin/webp/mux.h"
+      - "/usr/lib/jvm/default-jdk/bin/webp/mux.h"
+      - "/usr/lib/jvm/default-jre/bin/webp/mux.h"
+      - "/home/miko/.local/bin/webp/mux.h"
+      - "/usr/local/include/webp/mux.h"
+      - "/usr/local/webp/mux.h"
+    found: "/usr/include/"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/lib/jvm/default-jdk/bin"
+        - "/usr/lib/jvm/default-jre/bin"
+        - "/home/miko/.local/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_INCLUDE_PATH:
+        - "/usr/include/X11"
+...

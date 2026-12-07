@@ -1,0 +1,9 @@
+CMakeFiles/SDL3-shared.dir/src/joystick/hidapi/SDL_hidapi_gamesir.c.o: \
+ /home/miko/projects/wabbit/client/geomancy/native/SDL/src/joystick/hidapi/SDL_hidapi_gamesir.c \
+ /usr/include/stdc-predef.h \
+ /home/miko/projects/wabbit/client/geomancy/native/SDL/src/SDL_internal.h \
+ /home/miko/projects/wabbit/client/geomancy/native/SDL/src/joystick/hidapi/../SDL_sysjoystick.h \
+ /home/miko/projects/wabbit/client/geomancy/native/SDL/src/joystick/hidapi/../SDL_joystick_c.h \
+ /home/miko/projects/wabbit/client/geomancy/native/SDL/src/joystick/hidapi/SDL_hidapijoystick_c.h \
+ /home/miko/projects/wabbit/client/geomancy/native/SDL/src/joystick/hidapi/../usb_ids.h \
+ /home/miko/projects/wabbit/client/geomancy/native/SDL/src/joystick/hidapi/SDL_hidapi_rumble.h

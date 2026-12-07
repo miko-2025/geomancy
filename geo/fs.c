@@ -1,5 +1,6 @@
 #include <geomancy.h>
-
+#include <stdio.h>
+/*
 void geo_fs_init(){
 #ifdef __EMSCRIPTEN__
 	EM_ASM(
@@ -10,7 +11,7 @@ void geo_fs_init(){
 }
 void geo_fs_sync(int read_from_disk){
 #ifdef __EMSCRIPTEN__
-/*	EM_ASM({
+	EM_ASM({
 		var done = false;
 		// true = load from IndexedDB to MEMFS
 		// false = save from MEMFS to IndexedDB
@@ -30,7 +31,14 @@ void geo_fs_sync(int read_from_disk){
 				}
 			}, 10);
 		});
-	}, read_from_disk);*/
+	}, read_from_disk);
 #endif
 	return ;
+}*/
+char geo_fs_remove(const char *path){
+	if(remove(path)){
+		return (char) 0;
+	}
+	
+	return (char) 1;
 }

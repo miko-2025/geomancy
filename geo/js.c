@@ -1,7 +1,8 @@
 #include <geomancy.h>
+#include <geo/js.h>
+#ifdef __EMSCRIPTEN__
 #include <emscripten.h>
 #include <emscripten/threading.h>
-#include <geo/js.h>
 
 static void geo_js_dispatch(int type, int data) {
 	EM_ASM({
@@ -25,5 +26,17 @@ void geo_js_emit(struct geoctx * restrict context,
 		(int)data
 	);
 }
+#else
+static void geo_js_dispatch(int type, int data){
+
+}
+
+void geo_js_emit(struct geoctx * restrict context,
+	enum geo_js type,
+	void *data
+){
+
+}
+#endif
 
 // Inside geo_js_emit:

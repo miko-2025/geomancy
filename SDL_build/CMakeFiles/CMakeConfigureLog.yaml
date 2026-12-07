@@ -1,0 +1,1164 @@
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/CMakeDetermineSystem.cmake:12 (find_program)"
+      - "CMakeLists.txt:8 (project)"
+    mode: "program"
+    variable: "CMAKE_UNAME"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "uname"
+    candidate_directories:
+      - "/data/data/com.termux/files/usr/bin/"
+      - "/data/data/com.termux/files/home/.dotnet/tools/"
+      - "/data/data/com.termux/files/usr/opt/emscripten/"
+      - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin/"
+      - "/data/data/com.termux/files/home/.cargo/bin/"
+      - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+      - "/bin/"
+      - "/usr/bin/"
+      - "/usr/local/bin/"
+    found: "/data/data/com.termux/files/usr/bin/uname"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/data/data/com.termux/files/home/.dotnet/tools"
+        - "/data/data/com.termux/files/usr/opt/emscripten"
+        - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin"
+        - "/data/data/com.termux/files/home/.cargo/bin"
+        - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+        - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin"
+        - "/data/data/com.termux/files/home/.cargo/bin"
+        - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/CMakeDetermineSystem.cmake:207 (message)"
+      - "CMakeLists.txt:8 (project)"
+    message: |
+      The target system is: Emscripten - 1 - x86
+      The host system is: Android - 35 - aarch64
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/CMakeUnixFindMake.cmake:5 (find_program)"
+      - "CMakeLists.txt:8 (project)"
+    mode: "program"
+    variable: "CMAKE_MAKE_PROGRAM"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "gmake"
+      - "make"
+      - "smake"
+    candidate_directories:
+      - "/data/data/com.termux/files/usr/bin/"
+      - "/data/data/com.termux/files/home/.dotnet/tools/"
+      - "/data/data/com.termux/files/usr/opt/emscripten/"
+      - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin/"
+      - "/data/data/com.termux/files/home/.cargo/bin/"
+      - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+      - "/bin/"
+      - "/sbin/"
+    searched_directories:
+      - "/data/data/com.termux/files/usr/bin/gmake"
+      - "/data/data/com.termux/files/home/.dotnet/tools/gmake"
+      - "/data/data/com.termux/files/usr/opt/emscripten/gmake"
+      - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin/gmake"
+      - "/data/data/com.termux/files/home/.cargo/bin/gmake"
+      - "/data/data/com.termux/files/home/.composer/vendor/bin/gmake"
+      - "/bin/gmake"
+      - "/sbin/gmake"
+    found: "/data/data/com.termux/files/usr/bin/make"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/data/data/com.termux/files/home/.dotnet/tools"
+        - "/data/data/com.termux/files/usr/opt/emscripten"
+        - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin"
+        - "/data/data/com.termux/files/home/.cargo/bin"
+        - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+        - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin"
+        - "/data/data/com.termux/files/home/.cargo/bin"
+        - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/"
+        - "/"
+      CMAKE_FIND_ROOT_PATH: "/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot;/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:8 (project)"
+    mode: "program"
+    variable: "CMAKE_STRIP"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "llvm-strip"
+      - "strip"
+    candidate_directories:
+      - "/data/data/com.termux/files/usr/opt/emscripten/"
+      - "/data/data/com.termux/files/usr/bin/"
+      - "/data/data/com.termux/files/home/.dotnet/tools/"
+      - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin/"
+      - "/data/data/com.termux/files/home/.cargo/bin/"
+      - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+      - "/bin/"
+      - "/sbin/"
+    searched_directories:
+      - "/data/data/com.termux/files/usr/opt/emscripten/llvm-strip"
+    found: "/data/data/com.termux/files/usr/bin/llvm-strip"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/data/data/com.termux/files/home/.dotnet/tools"
+        - "/data/data/com.termux/files/usr/opt/emscripten"
+        - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin"
+        - "/data/data/com.termux/files/home/.cargo/bin"
+        - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+        - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin"
+        - "/data/data/com.termux/files/home/.cargo/bin"
+        - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/"
+        - "/"
+      CMAKE_FIND_ROOT_PATH: "/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot;/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:8 (project)"
+    mode: "program"
+    variable: "CMAKE_LINKER"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "ld.lld"
+      - "ld"
+    candidate_directories:
+      - "/data/data/com.termux/files/usr/opt/emscripten/"
+      - "/data/data/com.termux/files/usr/bin/"
+      - "/data/data/com.termux/files/home/.dotnet/tools/"
+      - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin/"
+      - "/data/data/com.termux/files/home/.cargo/bin/"
+      - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+      - "/bin/"
+      - "/sbin/"
+    searched_directories:
+      - "/data/data/com.termux/files/usr/opt/emscripten/ld.lld"
+    found: "/data/data/com.termux/files/usr/bin/ld.lld"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/data/data/com.termux/files/home/.dotnet/tools"
+        - "/data/data/com.termux/files/usr/opt/emscripten"
+        - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin"
+        - "/data/data/com.termux/files/home/.cargo/bin"
+        - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+        - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin"
+        - "/data/data/com.termux/files/home/.cargo/bin"
+        - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/"
+        - "/"
+      CMAKE_FIND_ROOT_PATH: "/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot;/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:8 (project)"
+    mode: "program"
+    variable: "CMAKE_OBJDUMP"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "llvm-objdump"
+      - "objdump"
+    candidate_directories:
+      - "/data/data/com.termux/files/usr/opt/emscripten/"
+      - "/data/data/com.termux/files/usr/bin/"
+      - "/data/data/com.termux/files/home/.dotnet/tools/"
+      - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin/"
+      - "/data/data/com.termux/files/home/.cargo/bin/"
+      - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+      - "/bin/"
+      - "/sbin/"
+    searched_directories:
+      - "/data/data/com.termux/files/usr/opt/emscripten/llvm-objdump"
+    found: "/data/data/com.termux/files/usr/bin/llvm-objdump"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/data/data/com.termux/files/home/.dotnet/tools"
+        - "/data/data/com.termux/files/usr/opt/emscripten"
+        - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin"
+        - "/data/data/com.termux/files/home/.cargo/bin"
+        - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+        - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin"
+        - "/data/data/com.termux/files/home/.cargo/bin"
+        - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/"
+        - "/"
+      CMAKE_FIND_ROOT_PATH: "/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot;/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:8 (project)"
+    mode: "program"
+    variable: "CMAKE_OBJCOPY"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "llvm-objcopy"
+      - "objcopy"
+    candidate_directories:
+      - "/data/data/com.termux/files/usr/opt/emscripten/"
+      - "/data/data/com.termux/files/usr/bin/"
+      - "/data/data/com.termux/files/home/.dotnet/tools/"
+      - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin/"
+      - "/data/data/com.termux/files/home/.cargo/bin/"
+      - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+      - "/bin/"
+      - "/sbin/"
+    searched_directories:
+      - "/data/data/com.termux/files/usr/opt/emscripten/llvm-objcopy"
+    found: "/data/data/com.termux/files/usr/bin/llvm-objcopy"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/data/data/com.termux/files/home/.dotnet/tools"
+        - "/data/data/com.termux/files/usr/opt/emscripten"
+        - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin"
+        - "/data/data/com.termux/files/home/.cargo/bin"
+        - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+        - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin"
+        - "/data/data/com.termux/files/home/.cargo/bin"
+        - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/"
+        - "/"
+      CMAKE_FIND_ROOT_PATH: "/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot;/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:8 (project)"
+    mode: "program"
+    variable: "CMAKE_READELF"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "llvm-readelf"
+      - "readelf"
+    candidate_directories:
+      - "/data/data/com.termux/files/usr/opt/emscripten/"
+      - "/data/data/com.termux/files/usr/bin/"
+      - "/data/data/com.termux/files/home/.dotnet/tools/"
+      - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin/"
+      - "/data/data/com.termux/files/home/.cargo/bin/"
+      - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+      - "/bin/"
+      - "/sbin/"
+    searched_directories:
+      - "/data/data/com.termux/files/usr/opt/emscripten/llvm-readelf"
+    found: "/data/data/com.termux/files/usr/bin/llvm-readelf"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/data/data/com.termux/files/home/.dotnet/tools"
+        - "/data/data/com.termux/files/usr/opt/emscripten"
+        - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin"
+        - "/data/data/com.termux/files/home/.cargo/bin"
+        - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+        - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin"
+        - "/data/data/com.termux/files/home/.cargo/bin"
+        - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/"
+        - "/"
+      CMAKE_FIND_ROOT_PATH: "/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot;/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:8 (project)"
+    mode: "program"
+    variable: "CMAKE_DLLTOOL"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "llvm-dlltool"
+      - "dlltool"
+    candidate_directories:
+      - "/data/data/com.termux/files/usr/opt/emscripten/"
+      - "/data/data/com.termux/files/usr/bin/"
+      - "/data/data/com.termux/files/home/.dotnet/tools/"
+      - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin/"
+      - "/data/data/com.termux/files/home/.cargo/bin/"
+      - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+      - "/bin/"
+      - "/sbin/"
+    searched_directories:
+      - "/data/data/com.termux/files/usr/opt/emscripten/llvm-dlltool"
+    found: "/data/data/com.termux/files/usr/bin/llvm-dlltool"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/data/data/com.termux/files/home/.dotnet/tools"
+        - "/data/data/com.termux/files/usr/opt/emscripten"
+        - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin"
+        - "/data/data/com.termux/files/home/.cargo/bin"
+        - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+        - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin"
+        - "/data/data/com.termux/files/home/.cargo/bin"
+        - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/"
+        - "/"
+      CMAKE_FIND_ROOT_PATH: "/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot;/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:8 (project)"
+    mode: "program"
+    variable: "CMAKE_ADDR2LINE"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "llvm-addr2line"
+      - "addr2line"
+    candidate_directories:
+      - "/data/data/com.termux/files/usr/opt/emscripten/"
+      - "/data/data/com.termux/files/usr/bin/"
+      - "/data/data/com.termux/files/home/.dotnet/tools/"
+      - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin/"
+      - "/data/data/com.termux/files/home/.cargo/bin/"
+      - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+      - "/bin/"
+      - "/sbin/"
+    searched_directories:
+      - "/data/data/com.termux/files/usr/opt/emscripten/llvm-addr2line"
+    found: "/data/data/com.termux/files/usr/bin/llvm-addr2line"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/data/data/com.termux/files/home/.dotnet/tools"
+        - "/data/data/com.termux/files/usr/opt/emscripten"
+        - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin"
+        - "/data/data/com.termux/files/home/.cargo/bin"
+        - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+        - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin"
+        - "/data/data/com.termux/files/home/.cargo/bin"
+        - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/"
+        - "/"
+      CMAKE_FIND_ROOT_PATH: "/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot;/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:8 (project)"
+    mode: "program"
+    variable: "CMAKE_TAPI"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "tapi"
+    candidate_directories:
+      - "/data/data/com.termux/files/usr/opt/emscripten/"
+      - "/data/data/com.termux/files/usr/bin/"
+      - "/data/data/com.termux/files/home/.dotnet/tools/"
+      - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin/"
+      - "/data/data/com.termux/files/home/.cargo/bin/"
+      - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+      - "/bin/"
+      - "/sbin/"
+    searched_directories:
+      - "/data/data/com.termux/files/usr/opt/emscripten/tapi"
+      - "/data/data/com.termux/files/usr/bin/tapi"
+      - "/data/data/com.termux/files/home/.dotnet/tools/tapi"
+      - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin/tapi"
+      - "/data/data/com.termux/files/home/.cargo/bin/tapi"
+      - "/data/data/com.termux/files/home/.composer/vendor/bin/tapi"
+      - "/bin/tapi"
+      - "/sbin/tapi"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/data/data/com.termux/files/home/.dotnet/tools"
+        - "/data/data/com.termux/files/usr/opt/emscripten"
+        - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin"
+        - "/data/data/com.termux/files/home/.cargo/bin"
+        - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+        - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin"
+        - "/data/data/com.termux/files/home/.cargo/bin"
+        - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/"
+        - "/"
+      CMAKE_FIND_ROOT_PATH: "/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot;/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/Compiler/Clang-FindBinUtils.cmake:50 (find_program)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:201 (include)"
+      - "CMakeLists.txt:8 (project)"
+    mode: "program"
+    variable: "CMAKE_C_COMPILER_CLANG_SCAN_DEPS"
+    description: "`clang-scan-deps` dependency scanner"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "clang-scan-deps-23.0"
+      - "clang-scan-deps-23"
+      - "clang-scan-deps23"
+      - "clang-scan-deps"
+    candidate_directories:
+      - "/data/data/com.termux/files/usr/opt/emscripten/"
+      - "/data/data/com.termux/files/usr/bin/"
+      - "/data/data/com.termux/files/home/.dotnet/tools/"
+      - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin/"
+      - "/data/data/com.termux/files/home/.cargo/bin/"
+      - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+      - "/bin/"
+      - "/sbin/"
+    searched_directories:
+      - "/data/data/com.termux/files/usr/opt/emscripten/clang-scan-deps-23.0"
+      - "/data/data/com.termux/files/usr/bin/clang-scan-deps-23.0"
+      - "/data/data/com.termux/files/home/.dotnet/tools/clang-scan-deps-23.0"
+      - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin/clang-scan-deps-23.0"
+      - "/data/data/com.termux/files/home/.cargo/bin/clang-scan-deps-23.0"
+      - "/data/data/com.termux/files/home/.composer/vendor/bin/clang-scan-deps-23.0"
+      - "/bin/clang-scan-deps-23.0"
+      - "/sbin/clang-scan-deps-23.0"
+      - "/data/data/com.termux/files/usr/opt/emscripten/clang-scan-deps-23"
+      - "/data/data/com.termux/files/usr/bin/clang-scan-deps-23"
+      - "/data/data/com.termux/files/home/.dotnet/tools/clang-scan-deps-23"
+      - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin/clang-scan-deps-23"
+      - "/data/data/com.termux/files/home/.cargo/bin/clang-scan-deps-23"
+      - "/data/data/com.termux/files/home/.composer/vendor/bin/clang-scan-deps-23"
+      - "/bin/clang-scan-deps-23"
+      - "/sbin/clang-scan-deps-23"
+      - "/data/data/com.termux/files/usr/opt/emscripten/clang-scan-deps23"
+      - "/data/data/com.termux/files/usr/bin/clang-scan-deps23"
+      - "/data/data/com.termux/files/home/.dotnet/tools/clang-scan-deps23"
+      - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin/clang-scan-deps23"
+      - "/data/data/com.termux/files/home/.cargo/bin/clang-scan-deps23"
+      - "/data/data/com.termux/files/home/.composer/vendor/bin/clang-scan-deps23"
+      - "/bin/clang-scan-deps23"
+      - "/sbin/clang-scan-deps23"
+      - "/data/data/com.termux/files/usr/opt/emscripten/clang-scan-deps"
+    found: "/data/data/com.termux/files/usr/bin/clang-scan-deps"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/data/data/com.termux/files/home/.dotnet/tools"
+        - "/data/data/com.termux/files/usr/opt/emscripten"
+        - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin"
+        - "/data/data/com.termux/files/home/.cargo/bin"
+        - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+        - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin"
+        - "/data/data/com.termux/files/home/.cargo/bin"
+        - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/"
+        - "/"
+      CMAKE_FIND_ROOT_PATH: "/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot;/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/Platform/Emscripten.cmake:6 (find_file)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/CMakeSystemSpecificInformation.cmake:32 (include)"
+      - "CMakeLists.txt:8 (project)"
+    mode: "file"
+    variable: "_EMSCRIPTEN_PLATFORM_MODULE"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "Platform/Emscripten.cmake"
+    candidate_directories:
+      - "/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules/"
+    found: "/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules/Platform/Emscripten.cmake"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/data/data/com.termux/files/home/.dotnet/tools"
+        - "/data/data/com.termux/files/usr/opt/emscripten"
+        - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin"
+        - "/data/data/com.termux/files/home/.cargo/bin"
+        - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+        - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin"
+        - "/data/data/com.termux/files/home/.cargo/bin"
+        - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/"
+        - "/"
+      CMAKE_FIND_ROOT_PATH: "/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot;/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/FindPkgConfig.cmake:517 (find_program)"
+      - "CMakeLists.txt:66 (find_package)"
+    mode: "program"
+    variable: "PKG_CONFIG_EXECUTABLE"
+    description: "pkg-config executable"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "pkg-config"
+      - "pkgconf"
+    candidate_directories:
+      - "/data/data/com.termux/files/usr/bin/"
+      - "/data/data/com.termux/files/home/.dotnet/tools/"
+      - "/data/data/com.termux/files/usr/opt/emscripten/"
+      - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin/"
+      - "/data/data/com.termux/files/home/.cargo/bin/"
+      - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+      - "/bin/"
+      - "/sbin/"
+    found: "/data/data/com.termux/files/usr/bin/pkg-config"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/data/data/com.termux/files/home/.dotnet/tools"
+        - "/data/data/com.termux/files/usr/opt/emscripten"
+        - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin"
+        - "/data/data/com.termux/files/home/.cargo/bin"
+        - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+        - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin"
+        - "/data/data/com.termux/files/home/.cargo/bin"
+        - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+      CMAKE_INSTALL_PREFIX: "/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/"
+        - "/"
+        - "/"
+      CMAKE_FIND_ROOT_PATH: "/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot;/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot;/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot"
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "cmake/sdlcpu.cmake:95 (try_compile)"
+      - "CMakeLists.txt:83 (SDL_DetectTargetCPUArchitectures)"
+    directories:
+      source: "/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeTmp/SDL_detect_arch/CMakeFiles/CMakeTmp"
+      binary: "/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeTmp/SDL_detect_arch/CMakeFiles/CMakeTmp"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/data/data/com.termux/files/usr/opt/emscripten/emscan-deps"
+      CMAKE_C_FLAGS: "-pthread -lpthread -matomics -mbulk-memory"
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/home/projects/geomancy/SDL/cmake"
+    buildResult:
+      variable: "SDL_CPU_CHECK_ALL"
+      cached: true
+      stdout: |
+        Change Dir: '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeTmp/SDL_detect_arch/CMakeFiles/CMakeTmp'
+        
+        Run Build Command(s): /data/data/com.termux/files/usr/bin/cmake -E env VERBOSE=1 /data/data/com.termux/files/usr/bin/make -f Makefile cmTC_45842/fast
+        /data/data/com.termux/files/usr/bin/make  -f CMakeFiles/cmTC_45842.dir/build.make CMakeFiles/cmTC_45842.dir/build
+        make[1]: Entering directory '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeTmp/SDL_detect_arch/CMakeFiles/CMakeTmp'
+        Building C object CMakeFiles/cmTC_45842.dir/SDL_detect_arch.c.o
+        /data/data/com.termux/files/usr/opt/emscripten/emcc   -pthread -lpthread -matomics -mbulk-memory  -MD -MT CMakeFiles/cmTC_45842.dir/SDL_detect_arch.c.o -MF CMakeFiles/cmTC_45842.dir/SDL_detect_arch.c.o.d -o CMakeFiles/cmTC_45842.dir/SDL_detect_arch.c.o -c /data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeTmp/SDL_detect_arch.c
+        clang: warning: -lpthread: 'linker' input unused [-Wunused-command-line-argument]
+        Linking C static library libcmTC_45842.a
+        /data/data/com.termux/files/usr/bin/cmake -P CMakeFiles/cmTC_45842.dir/cmake_clean_target.cmake
+        /data/data/com.termux/files/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_45842.dir/link.txt --verbose=1
+        /data/data/com.termux/files/usr/opt/emscripten/emar qc libcmTC_45842.a CMakeFiles/cmTC_45842.dir/SDL_detect_arch.c.o
+        /data/data/com.termux/files/usr/opt/emscripten/emranlib libcmTC_45842.a
+        make[1]: Leaving directory '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeTmp/SDL_detect_arch/CMakeFiles/CMakeTmp'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/Internal/CheckSourceCompiles.cmake:104 (try_compile)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/CheckCCompilerFlag.cmake:105 (cmake_check_compiler_flag)"
+      - "cmake/sdlcompilers.cmake:34 (check_c_compiler_flag)"
+      - "cmake/sdlcompilers.cmake:173 (cached_check_c_compiler_flag)"
+      - "CMakeLists.txt:493 (SDL_AddCommonCompilerFlags)"
+    checks:
+      - "Performing Test COMPILER_SUPPORTS_FCOLOR_DIAGNOSTICS"
+    directories:
+      source: "/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-9uNOaG"
+      binary: "/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-9uNOaG"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/data/data/com.termux/files/usr/opt/emscripten/emscan-deps"
+      CMAKE_C_FLAGS: "-pthread -lpthread -matomics -mbulk-memory"
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/home/projects/geomancy/SDL/cmake"
+    buildResult:
+      variable: "COMPILER_SUPPORTS_FCOLOR_DIAGNOSTICS"
+      cached: true
+      stdout: |
+        Change Dir: '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-9uNOaG'
+        
+        Run Build Command(s): /data/data/com.termux/files/usr/bin/cmake -E env VERBOSE=1 /data/data/com.termux/files/usr/bin/make -f Makefile cmTC_a8701/fast
+        /data/data/com.termux/files/usr/bin/make  -f CMakeFiles/cmTC_a8701.dir/build.make CMakeFiles/cmTC_a8701.dir/build
+        make[1]: Entering directory '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-9uNOaG'
+        Building C object CMakeFiles/cmTC_a8701.dir/src.c.o
+        /data/data/com.termux/files/usr/opt/emscripten/emcc -DCOMPILER_SUPPORTS_FCOLOR_DIAGNOSTICS  -pthread -lpthread -matomics -mbulk-memory  -D_GNU_SOURCE=1   -fcolor-diagnostics -MD -MT CMakeFiles/cmTC_a8701.dir/src.c.o -MF CMakeFiles/cmTC_a8701.dir/src.c.o.d -o CMakeFiles/cmTC_a8701.dir/src.c.o -c /data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-9uNOaG/src.c
+        clang: \x1b[0;1;35mwarning: \x1b[0m\x1b[1m-lpthread: 'linker' input unused [-Wunused-command-line-argument]\x1b[0m
+        Linking C executable cmTC_a8701.js
+        /data/data/com.termux/files/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_a8701.dir/link.txt --verbose=1
+        /data/data/com.termux/files/usr/opt/emscripten/emcc -pthread -lpthread -matomics -mbulk-memory  -D_GNU_SOURCE=1 @CMakeFiles/cmTC_a8701.dir/objects1.rsp -o cmTC_a8701.js
+        make[1]: Leaving directory '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-9uNOaG'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/CheckSymbolExists.cmake:193 (try_compile)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/CheckSymbolExists.cmake:98 (__CHECK_SYMBOL_EXISTS_IMPL)"
+      - "CMakeLists.txt:1174 (check_symbol_exists)"
+    checks:
+      - "Looking for getresgid"
+    directories:
+      source: "/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-P093mm"
+      binary: "/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-P093mm"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/data/data/com.termux/files/usr/opt/emscripten/emscan-deps"
+      CMAKE_C_FLAGS: "-pthread -lpthread -matomics -mbulk-memory"
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/home/projects/geomancy/SDL/cmake"
+    buildResult:
+      variable: "HAVE_GETRESGID"
+      cached: true
+      stdout: |
+        Change Dir: '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-P093mm'
+        
+        Run Build Command(s): /data/data/com.termux/files/usr/bin/cmake -E env VERBOSE=1 /data/data/com.termux/files/usr/bin/make -f Makefile cmTC_97b1f/fast
+        /data/data/com.termux/files/usr/bin/make  -f CMakeFiles/cmTC_97b1f.dir/build.make CMakeFiles/cmTC_97b1f.dir/build
+        make[1]: Entering directory '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-P093mm'
+        Building C object CMakeFiles/cmTC_97b1f.dir/CheckSymbolExists.c.o
+        /data/data/com.termux/files/usr/opt/emscripten/emcc   -pthread -lpthread -matomics -mbulk-memory  -D_GNU_SOURCE=1 -MD -MT CMakeFiles/cmTC_97b1f.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_97b1f.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_97b1f.dir/CheckSymbolExists.c.o -c /data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-P093mm/CheckSymbolExists.c
+        clang: warning: -lpthread: 'linker' input unused [-Wunused-command-line-argument]
+        Linking C executable cmTC_97b1f.js
+        /data/data/com.termux/files/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_97b1f.dir/link.txt --verbose=1
+        /data/data/com.termux/files/usr/opt/emscripten/emcc -pthread -lpthread -matomics -mbulk-memory  -D_GNU_SOURCE=1 @CMakeFiles/cmTC_97b1f.dir/objects1.rsp -o cmTC_97b1f.js
+        make[1]: Leaving directory '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-P093mm'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/CheckSymbolExists.cmake:193 (try_compile)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/CheckSymbolExists.cmake:98 (__CHECK_SYMBOL_EXISTS_IMPL)"
+      - "CMakeLists.txt:1175 (check_symbol_exists)"
+    checks:
+      - "Looking for getresuid"
+    directories:
+      source: "/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-wdOAWB"
+      binary: "/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-wdOAWB"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/data/data/com.termux/files/usr/opt/emscripten/emscan-deps"
+      CMAKE_C_FLAGS: "-pthread -lpthread -matomics -mbulk-memory"
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/home/projects/geomancy/SDL/cmake"
+    buildResult:
+      variable: "HAVE_GETRESUID"
+      cached: true
+      stdout: |
+        Change Dir: '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-wdOAWB'
+        
+        Run Build Command(s): /data/data/com.termux/files/usr/bin/cmake -E env VERBOSE=1 /data/data/com.termux/files/usr/bin/make -f Makefile cmTC_0a59a/fast
+        /data/data/com.termux/files/usr/bin/make  -f CMakeFiles/cmTC_0a59a.dir/build.make CMakeFiles/cmTC_0a59a.dir/build
+        make[1]: Entering directory '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-wdOAWB'
+        Building C object CMakeFiles/cmTC_0a59a.dir/CheckSymbolExists.c.o
+        /data/data/com.termux/files/usr/opt/emscripten/emcc   -pthread -lpthread -matomics -mbulk-memory  -D_GNU_SOURCE=1 -MD -MT CMakeFiles/cmTC_0a59a.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_0a59a.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_0a59a.dir/CheckSymbolExists.c.o -c /data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-wdOAWB/CheckSymbolExists.c
+        clang: warning: -lpthread: 'linker' input unused [-Wunused-command-line-argument]
+        Linking C executable cmTC_0a59a.js
+        /data/data/com.termux/files/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_0a59a.dir/link.txt --verbose=1
+        /data/data/com.termux/files/usr/opt/emscripten/emcc -pthread -lpthread -matomics -mbulk-memory  -D_GNU_SOURCE=1 @CMakeFiles/cmTC_0a59a.dir/objects1.rsp -o cmTC_0a59a.js
+        make[1]: Leaving directory '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-wdOAWB'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/Internal/CheckSourceCompiles.cmake:104 (try_compile)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/CheckCSourceCompiles.cmake:103 (cmake_check_source_compiles)"
+      - "cmake/sdlchecks.cmake:1026 (check_c_source_compiles)"
+      - "CMakeLists.txt:1779 (CheckPTHREAD)"
+    checks:
+      - "Performing Test HAVE_PTHREADS"
+    directories:
+      source: "/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-9x4KYG"
+      binary: "/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-9x4KYG"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/data/data/com.termux/files/usr/opt/emscripten/emscan-deps"
+      CMAKE_C_FLAGS: "-pthread -lpthread -matomics -mbulk-memory"
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/home/projects/geomancy/SDL/cmake"
+    buildResult:
+      variable: "HAVE_PTHREADS"
+      cached: true
+      stdout: |
+        Change Dir: '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-9x4KYG'
+        
+        Run Build Command(s): /data/data/com.termux/files/usr/bin/cmake -E env VERBOSE=1 /data/data/com.termux/files/usr/bin/make -f Makefile cmTC_035b0/fast
+        /data/data/com.termux/files/usr/bin/make  -f CMakeFiles/cmTC_035b0.dir/build.make CMakeFiles/cmTC_035b0.dir/build
+        make[1]: Entering directory '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-9x4KYG'
+        Building C object CMakeFiles/cmTC_035b0.dir/src.c.o
+        /data/data/com.termux/files/usr/opt/emscripten/emcc -DHAVE_PTHREADS  -pthread -lpthread -matomics -mbulk-memory  -D_GNU_SOURCE=1 -D_REENTRANT -pthread -pthread -MD -MT CMakeFiles/cmTC_035b0.dir/src.c.o -MF CMakeFiles/cmTC_035b0.dir/src.c.o.d -o CMakeFiles/cmTC_035b0.dir/src.c.o -c /data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-9x4KYG/src.c
+        clang: warning: -lpthread: 'linker' input unused [-Wunused-command-line-argument]
+        Linking C executable cmTC_035b0.js
+        /data/data/com.termux/files/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_035b0.dir/link.txt --verbose=1
+        /data/data/com.termux/files/usr/opt/emscripten/emcc -pthread -lpthread -matomics -mbulk-memory  -D_GNU_SOURCE=1 -D_REENTRANT -pthread -pthread @CMakeFiles/cmTC_035b0.dir/objects1.rsp -o cmTC_035b0.js
+        make[1]: Leaving directory '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-9x4KYG'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/Internal/CheckSourceCompiles.cmake:104 (try_compile)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/CheckCSourceCompiles.cmake:103 (cmake_check_source_compiles)"
+      - "cmake/sdlchecks.cmake:1039 (check_c_source_compiles)"
+      - "CMakeLists.txt:1779 (CheckPTHREAD)"
+    checks:
+      - "Performing Test HAVE_RECURSIVE_MUTEXES"
+    directories:
+      source: "/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-DGaZiW"
+      binary: "/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-DGaZiW"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/data/data/com.termux/files/usr/opt/emscripten/emscan-deps"
+      CMAKE_C_FLAGS: "-pthread -lpthread -matomics -mbulk-memory"
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/home/projects/geomancy/SDL/cmake"
+    buildResult:
+      variable: "HAVE_RECURSIVE_MUTEXES"
+      cached: true
+      stdout: |
+        Change Dir: '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-DGaZiW'
+        
+        Run Build Command(s): /data/data/com.termux/files/usr/bin/cmake -E env VERBOSE=1 /data/data/com.termux/files/usr/bin/make -f Makefile cmTC_6f341/fast
+        /data/data/com.termux/files/usr/bin/make  -f CMakeFiles/cmTC_6f341.dir/build.make CMakeFiles/cmTC_6f341.dir/build
+        make[1]: Entering directory '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-DGaZiW'
+        Building C object CMakeFiles/cmTC_6f341.dir/src.c.o
+        /data/data/com.termux/files/usr/opt/emscripten/emcc -DHAVE_RECURSIVE_MUTEXES  -pthread -lpthread -matomics -mbulk-memory  -D_GNU_SOURCE=1 -D_REENTRANT -pthread -pthread -MD -MT CMakeFiles/cmTC_6f341.dir/src.c.o -MF CMakeFiles/cmTC_6f341.dir/src.c.o.d -o CMakeFiles/cmTC_6f341.dir/src.c.o -c /data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-DGaZiW/src.c
+        clang: warning: -lpthread: 'linker' input unused [-Wunused-command-line-argument]
+        Linking C executable cmTC_6f341.js
+        /data/data/com.termux/files/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_6f341.dir/link.txt --verbose=1
+        /data/data/com.termux/files/usr/opt/emscripten/emcc -pthread -lpthread -matomics -mbulk-memory  -D_GNU_SOURCE=1 -D_REENTRANT -pthread -pthread @CMakeFiles/cmTC_6f341.dir/objects1.rsp -o cmTC_6f341.js
+        make[1]: Leaving directory '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-DGaZiW'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/Internal/CheckSourceCompiles.cmake:104 (try_compile)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/CheckCSourceCompiles.cmake:103 (cmake_check_source_compiles)"
+      - "cmake/sdlchecks.cmake:1062 (check_c_source_compiles)"
+      - "CMakeLists.txt:1779 (CheckPTHREAD)"
+    checks:
+      - "Performing Test HAVE_PTHREADS_SEM"
+    directories:
+      source: "/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-yJ4XNU"
+      binary: "/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-yJ4XNU"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/data/data/com.termux/files/usr/opt/emscripten/emscan-deps"
+      CMAKE_C_FLAGS: "-pthread -lpthread -matomics -mbulk-memory"
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/home/projects/geomancy/SDL/cmake"
+    buildResult:
+      variable: "HAVE_PTHREADS_SEM"
+      cached: true
+      stdout: |
+        Change Dir: '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-yJ4XNU'
+        
+        Run Build Command(s): /data/data/com.termux/files/usr/bin/cmake -E env VERBOSE=1 /data/data/com.termux/files/usr/bin/make -f Makefile cmTC_3f402/fast
+        /data/data/com.termux/files/usr/bin/make  -f CMakeFiles/cmTC_3f402.dir/build.make CMakeFiles/cmTC_3f402.dir/build
+        make[1]: Entering directory '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-yJ4XNU'
+        Building C object CMakeFiles/cmTC_3f402.dir/src.c.o
+        /data/data/com.termux/files/usr/opt/emscripten/emcc -DHAVE_PTHREADS_SEM  -pthread -lpthread -matomics -mbulk-memory  -D_GNU_SOURCE=1 -D_REENTRANT -pthread -pthread -MD -MT CMakeFiles/cmTC_3f402.dir/src.c.o -MF CMakeFiles/cmTC_3f402.dir/src.c.o.d -o CMakeFiles/cmTC_3f402.dir/src.c.o -c /data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-yJ4XNU/src.c
+        clang: warning: -lpthread: 'linker' input unused [-Wunused-command-line-argument]
+        Linking C executable cmTC_3f402.js
+        /data/data/com.termux/files/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_3f402.dir/link.txt --verbose=1
+        /data/data/com.termux/files/usr/opt/emscripten/emcc -pthread -lpthread -matomics -mbulk-memory  -D_GNU_SOURCE=1 -D_REENTRANT -pthread -pthread @CMakeFiles/cmTC_3f402.dir/objects1.rsp -o cmTC_3f402.js
+        make[1]: Leaving directory '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-yJ4XNU'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/Internal/CheckSourceCompiles.cmake:104 (try_compile)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/CheckCSourceCompiles.cmake:103 (cmake_check_source_compiles)"
+      - "cmake/sdlchecks.cmake:1066 (check_c_source_compiles)"
+      - "CMakeLists.txt:1779 (CheckPTHREAD)"
+    checks:
+      - "Performing Test COMPILER_HAS_SEM_TIMEDWAIT"
+    directories:
+      source: "/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-UdLIv7"
+      binary: "/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-UdLIv7"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/data/data/com.termux/files/usr/opt/emscripten/emscan-deps"
+      CMAKE_C_FLAGS: "-pthread -lpthread -matomics -mbulk-memory"
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/home/projects/geomancy/SDL/cmake"
+    buildResult:
+      variable: "COMPILER_HAS_SEM_TIMEDWAIT"
+      cached: true
+      stdout: |
+        Change Dir: '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-UdLIv7'
+        
+        Run Build Command(s): /data/data/com.termux/files/usr/bin/cmake -E env VERBOSE=1 /data/data/com.termux/files/usr/bin/make -f Makefile cmTC_bfc43/fast
+        /data/data/com.termux/files/usr/bin/make  -f CMakeFiles/cmTC_bfc43.dir/build.make CMakeFiles/cmTC_bfc43.dir/build
+        make[1]: Entering directory '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-UdLIv7'
+        Building C object CMakeFiles/cmTC_bfc43.dir/src.c.o
+        /data/data/com.termux/files/usr/opt/emscripten/emcc -DCOMPILER_HAS_SEM_TIMEDWAIT  -pthread -lpthread -matomics -mbulk-memory  -D_GNU_SOURCE=1 -D_REENTRANT -pthread -pthread -MD -MT CMakeFiles/cmTC_bfc43.dir/src.c.o -MF CMakeFiles/cmTC_bfc43.dir/src.c.o.d -o CMakeFiles/cmTC_bfc43.dir/src.c.o -c /data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-UdLIv7/src.c
+        clang: warning: -lpthread: 'linker' input unused [-Wunused-command-line-argument]
+        Linking C executable cmTC_bfc43.js
+        /data/data/com.termux/files/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_bfc43.dir/link.txt --verbose=1
+        /data/data/com.termux/files/usr/opt/emscripten/emcc -pthread -lpthread -matomics -mbulk-memory  -D_GNU_SOURCE=1 -D_REENTRANT -pthread -pthread @CMakeFiles/cmTC_bfc43.dir/objects1.rsp -o cmTC_bfc43.js
+        make[1]: Leaving directory '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-UdLIv7'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/CheckIncludeFile.cmake:174 (try_compile)"
+      - "cmake/sdlchecks.cmake:1077 (check_include_file)"
+      - "CMakeLists.txt:1779 (CheckPTHREAD)"
+    checks:
+      - "Looking for pthread.h"
+    directories:
+      source: "/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-mMXGK0"
+      binary: "/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-mMXGK0"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/data/data/com.termux/files/usr/opt/emscripten/emscan-deps"
+      CMAKE_C_FLAGS: "-pthread -lpthread -matomics -mbulk-memory"
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/home/projects/geomancy/SDL/cmake"
+    buildResult:
+      variable: "HAVE_PTHREAD_H"
+      cached: true
+      stdout: |
+        Change Dir: '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-mMXGK0'
+        
+        Run Build Command(s): /data/data/com.termux/files/usr/bin/cmake -E env VERBOSE=1 /data/data/com.termux/files/usr/bin/make -f Makefile cmTC_8c23c/fast
+        /data/data/com.termux/files/usr/bin/make  -f CMakeFiles/cmTC_8c23c.dir/build.make CMakeFiles/cmTC_8c23c.dir/build
+        make[1]: Entering directory '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-mMXGK0'
+        Building C object CMakeFiles/cmTC_8c23c.dir/CheckIncludeFile.c.o
+        /data/data/com.termux/files/usr/opt/emscripten/emcc   -pthread -lpthread -matomics -mbulk-memory  -D_GNU_SOURCE=1 -D_REENTRANT -pthread -pthread -MD -MT CMakeFiles/cmTC_8c23c.dir/CheckIncludeFile.c.o -MF CMakeFiles/cmTC_8c23c.dir/CheckIncludeFile.c.o.d -o CMakeFiles/cmTC_8c23c.dir/CheckIncludeFile.c.o -c /data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-mMXGK0/CheckIncludeFile.c
+        clang: warning: -lpthread: 'linker' input unused [-Wunused-command-line-argument]
+        Linking C executable cmTC_8c23c.js
+        /data/data/com.termux/files/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_8c23c.dir/link.txt --verbose=1
+        /data/data/com.termux/files/usr/opt/emscripten/emcc -pthread -lpthread -matomics -mbulk-memory  -D_GNU_SOURCE=1 -D_REENTRANT -pthread -pthread @CMakeFiles/cmTC_8c23c.dir/objects1.rsp -o cmTC_8c23c.js
+        make[1]: Leaving directory '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-mMXGK0'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/CheckIncludeFile.cmake:174 (try_compile)"
+      - "cmake/sdlchecks.cmake:1078 (check_include_file)"
+      - "CMakeLists.txt:1779 (CheckPTHREAD)"
+    checks:
+      - "Looking for pthread_np.h"
+    directories:
+      source: "/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-VCeCFV"
+      binary: "/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-VCeCFV"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/data/data/com.termux/files/usr/opt/emscripten/emscan-deps"
+      CMAKE_C_FLAGS: "-pthread -lpthread -matomics -mbulk-memory"
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/home/projects/geomancy/SDL/cmake"
+    buildResult:
+      variable: "HAVE_PTHREAD_NP_H"
+      cached: true
+      stdout: |
+        Change Dir: '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-VCeCFV'
+        
+        Run Build Command(s): /data/data/com.termux/files/usr/bin/cmake -E env VERBOSE=1 /data/data/com.termux/files/usr/bin/make -f Makefile cmTC_40089/fast
+        /data/data/com.termux/files/usr/bin/make  -f CMakeFiles/cmTC_40089.dir/build.make CMakeFiles/cmTC_40089.dir/build
+        make[1]: Entering directory '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-VCeCFV'
+        Building C object CMakeFiles/cmTC_40089.dir/CheckIncludeFile.c.o
+        /data/data/com.termux/files/usr/opt/emscripten/emcc   -pthread -lpthread -matomics -mbulk-memory  -D_GNU_SOURCE=1 -D_REENTRANT -pthread -pthread -MD -MT CMakeFiles/cmTC_40089.dir/CheckIncludeFile.c.o -MF CMakeFiles/cmTC_40089.dir/CheckIncludeFile.c.o.d -o CMakeFiles/cmTC_40089.dir/CheckIncludeFile.c.o -c /data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-VCeCFV/CheckIncludeFile.c
+        clang: warning: -lpthread: 'linker' input unused [-Wunused-command-line-argument]
+        /data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-VCeCFV/CheckIncludeFile.c:1:10: fatal error: 'pthread_np.h' file not found
+            1 | #include <pthread_np.h>
+              |          ^~~~~~~~~~~~~~
+        1 error generated.
+        make[1]: *** [CMakeFiles/cmTC_40089.dir/build.make:82: CMakeFiles/cmTC_40089.dir/CheckIncludeFile.c.o] Error 1
+        make[1]: Leaving directory '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-VCeCFV'
+        make: *** [Makefile:134: cmTC_40089/fast] Error 2
+        
+      exitCode: 2
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/Internal/CheckSourceCompiles.cmake:104 (try_compile)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/CheckCSourceCompiles.cmake:103 (cmake_check_source_compiles)"
+      - "cmake/sdlchecks.cmake:1080 (check_c_source_compiles)"
+      - "CMakeLists.txt:1779 (CheckPTHREAD)"
+    checks:
+      - "Performing Test HAVE_PTHREAD_SETNAME_NP"
+    directories:
+      source: "/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-Qp8yRa"
+      binary: "/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-Qp8yRa"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/data/data/com.termux/files/usr/opt/emscripten/emscan-deps"
+      CMAKE_C_FLAGS: "-pthread -lpthread -matomics -mbulk-memory"
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/home/projects/geomancy/SDL/cmake"
+    buildResult:
+      variable: "HAVE_PTHREAD_SETNAME_NP"
+      cached: true
+      stdout: |
+        Change Dir: '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-Qp8yRa'
+        
+        Run Build Command(s): /data/data/com.termux/files/usr/bin/cmake -E env VERBOSE=1 /data/data/com.termux/files/usr/bin/make -f Makefile cmTC_30ec8/fast
+        /data/data/com.termux/files/usr/bin/make  -f CMakeFiles/cmTC_30ec8.dir/build.make CMakeFiles/cmTC_30ec8.dir/build
+        make[1]: Entering directory '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-Qp8yRa'
+        Building C object CMakeFiles/cmTC_30ec8.dir/src.c.o
+        /data/data/com.termux/files/usr/opt/emscripten/emcc -DHAVE_PTHREAD_SETNAME_NP  -pthread -lpthread -matomics -mbulk-memory  -D_GNU_SOURCE=1 -D_REENTRANT -pthread -pthread -MD -MT CMakeFiles/cmTC_30ec8.dir/src.c.o -MF CMakeFiles/cmTC_30ec8.dir/src.c.o.d -o CMakeFiles/cmTC_30ec8.dir/src.c.o -c /data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-Qp8yRa/src.c
+        clang: warning: -lpthread: 'linker' input unused [-Wunused-command-line-argument]
+        Linking C executable cmTC_30ec8.js
+        /data/data/com.termux/files/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_30ec8.dir/link.txt --verbose=1
+        wasm-ld: error: CMakeFiles/cmTC_30ec8.dir/src.c.o: undefined symbol: pthread_setname_np
+        emcc: error: '/data/data/com.termux/files/usr/opt/emscripten-llvm/bin/wasm-ld -o cmTC_30ec8.wasm /data/data/com.termux/files/usr/tmp/tmpc3jecrqtlibemscripten_js_symbols.so --import-memory --shared-memory --strip-debug --export=emscripten_stack_get_end --export=emscripten_stack_get_free --export=emscripten_stack_get_base --export=emscripten_stack_get_current --export=emscripten_stack_init --export=_emscripten_stack_alloc --export=_emscripten_thread_free_data --export=_emscripten_thread_crashed --export=__wasm_call_ctors --export=_emscripten_tls_init --export=_emscripten_thread_init --export=_emscripten_stack_restore --export=emscripten_stack_set_limits --export=_emscripten_thread_exit --export-if-defined=__start_em_asm --export-if-defined=__stop_em_asm --export-if-defined=__start_em_lib_deps --export-if-defined=__stop_em_lib_deps --export-if-defined=__start_em_js --export-if-defined=__stop_em_js --export-if-defined=main --export-if-defined=__main_argc_argv --export-if-defined=fflush --export-table -z stack-size=65536 --no-growable-memory --initial-memory=16777216 --no-entry --stack-first --table-base=1 CMakeFiles/cmTC_30ec8.dir/src.c.o -L/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/lib/wasm32-emscripten -L/data/data/com.termux/files/usr/opt/emscripten/src/lib /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/lib/wasm32-emscripten/crtbegin.o -lGL-mt-getprocaddr -lal -lhtml5 -lstubs-debug -lnoexit -lc-mt-debug -ldlmalloc-mt-debug -lcompiler_rt-mt -lc++-debug-mt-noexcept -lc++abi-debug-mt-noexcept -lsockets-mt -mllvm -combiner-global-alias-analysis=false -mllvm -enable-emscripten-sjlj -mllvm -disable-lsr' failed (returned 1)
+        /data/data/com.termux/files/usr/opt/emscripten/emcc -pthread -lpthread -matomics -mbulk-memory  -D_GNU_SOURCE=1 -D_REENTRANT -pthread -pthread @CMakeFiles/cmTC_30ec8.dir/objects1.rsp -o cmTC_30ec8.js
+        make[1]: *** [CMakeFiles/cmTC_30ec8.dir/build.make:104: cmTC_30ec8.js] Error 1
+        make[1]: Leaving directory '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-Qp8yRa'
+        make: *** [Makefile:134: cmTC_30ec8/fast] Error 2
+        
+      exitCode: 2
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/Internal/CheckSourceCompiles.cmake:104 (try_compile)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/CheckCSourceCompiles.cmake:103 (cmake_check_source_compiles)"
+      - "CMakeLists.txt:3466 (check_c_source_compiles)"
+    checks:
+      - "Performing Test HAVE_POSIX_SPAWN"
+    directories:
+      source: "/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-SQAKNt"
+      binary: "/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-SQAKNt"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/data/data/com.termux/files/usr/opt/emscripten/emscan-deps"
+      CMAKE_C_FLAGS: "-pthread -lpthread -matomics -mbulk-memory"
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/home/projects/geomancy/SDL/cmake"
+    buildResult:
+      variable: "HAVE_POSIX_SPAWN"
+      cached: true
+      stdout: |
+        Change Dir: '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-SQAKNt'
+        
+        Run Build Command(s): /data/data/com.termux/files/usr/bin/cmake -E env VERBOSE=1 /data/data/com.termux/files/usr/bin/make -f Makefile cmTC_ec7bd/fast
+        /data/data/com.termux/files/usr/bin/make  -f CMakeFiles/cmTC_ec7bd.dir/build.make CMakeFiles/cmTC_ec7bd.dir/build
+        make[1]: Entering directory '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-SQAKNt'
+        Building C object CMakeFiles/cmTC_ec7bd.dir/src.c.o
+        /data/data/com.termux/files/usr/opt/emscripten/emcc -DHAVE_POSIX_SPAWN  -pthread -lpthread -matomics -mbulk-memory  -D_GNU_SOURCE=1 -MD -MT CMakeFiles/cmTC_ec7bd.dir/src.c.o -MF CMakeFiles/cmTC_ec7bd.dir/src.c.o.d -o CMakeFiles/cmTC_ec7bd.dir/src.c.o -c /data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-SQAKNt/src.c
+        clang: warning: -lpthread: 'linker' input unused [-Wunused-command-line-argument]
+        Linking C executable cmTC_ec7bd.js
+        /data/data/com.termux/files/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_ec7bd.dir/link.txt --verbose=1
+        wasm-ld: error: CMakeFiles/cmTC_ec7bd.dir/src.c.o: undefined symbol: posix_spawnp
+        emcc: error: '/data/data/com.termux/files/usr/opt/emscripten-llvm/bin/wasm-ld -o cmTC_ec7bd.wasm /data/data/com.termux/files/usr/tmp/tmpp0l07ncqlibemscripten_js_symbols.so --import-memory --shared-memory --strip-debug --export=emscripten_stack_get_end --export=emscripten_stack_get_free --export=emscripten_stack_get_base --export=emscripten_stack_get_current --export=emscripten_stack_init --export=_emscripten_stack_alloc --export=_emscripten_thread_free_data --export=_emscripten_thread_crashed --export=__wasm_call_ctors --export=_emscripten_tls_init --export=_emscripten_thread_init --export=_emscripten_stack_restore --export=emscripten_stack_set_limits --export=_emscripten_thread_exit --export-if-defined=__start_em_asm --export-if-defined=__stop_em_asm --export-if-defined=__start_em_lib_deps --export-if-defined=__stop_em_lib_deps --export-if-defined=__start_em_js --export-if-defined=__stop_em_js --export-if-defined=main --export-if-defined=__main_argc_argv --export-if-defined=fflush --export-table -z stack-size=65536 --no-growable-memory --initial-memory=16777216 --no-entry --stack-first --table-base=1 CMakeFiles/cmTC_ec7bd.dir/src.c.o -L/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/lib/wasm32-emscripten -L/data/data/com.termux/files/usr/opt/emscripten/src/lib /data/data/com.termux/files/usr/opt/emscripten/cache/sysroot/lib/wasm32-emscripten/crtbegin.o -lGL-mt-getprocaddr -lal -lhtml5 -lstubs-debug -lnoexit -lc-mt-debug -ldlmalloc-mt-debug -lcompiler_rt-mt -lc++-debug-mt-noexcept -lc++abi-debug-mt-noexcept -lsockets-mt -mllvm -combiner-global-alias-analysis=false -mllvm -enable-emscripten-sjlj -mllvm -disable-lsr' failed (returned 1)
+        /data/data/com.termux/files/usr/opt/emscripten/emcc -pthread -lpthread -matomics -mbulk-memory  -D_GNU_SOURCE=1 @CMakeFiles/cmTC_ec7bd.dir/objects1.rsp -o cmTC_ec7bd.js
+        make[1]: *** [CMakeFiles/cmTC_ec7bd.dir/build.make:104: cmTC_ec7bd.js] Error 1
+        make[1]: Leaving directory '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-SQAKNt'
+        make: *** [Makefile:134: cmTC_ec7bd/fast] Error 2
+        
+      exitCode: 2
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/CheckSymbolExists.cmake:193 (try_compile)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/CheckSymbolExists.cmake:98 (__CHECK_SYMBOL_EXISTS_IMPL)"
+      - "CMakeLists.txt:3503 (check_symbol_exists)"
+    checks:
+      - "Looking for vfork"
+    directories:
+      source: "/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-snqnt4"
+      binary: "/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-snqnt4"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/data/data/com.termux/files/usr/opt/emscripten/emscan-deps"
+      CMAKE_C_FLAGS: "-pthread -lpthread -matomics -mbulk-memory"
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/usr/opt/emscripten/cmake/Modules;/data/data/com.termux/files/home/projects/geomancy/SDL/cmake"
+    buildResult:
+      variable: "LIBC_HAS_VFORK"
+      cached: true
+      stdout: |
+        Change Dir: '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-snqnt4'
+        
+        Run Build Command(s): /data/data/com.termux/files/usr/bin/cmake -E env VERBOSE=1 /data/data/com.termux/files/usr/bin/make -f Makefile cmTC_d1c58/fast
+        /data/data/com.termux/files/usr/bin/make  -f CMakeFiles/cmTC_d1c58.dir/build.make CMakeFiles/cmTC_d1c58.dir/build
+        make[1]: Entering directory '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-snqnt4'
+        Building C object CMakeFiles/cmTC_d1c58.dir/CheckSymbolExists.c.o
+        /data/data/com.termux/files/usr/opt/emscripten/emcc   -pthread -lpthread -matomics -mbulk-memory  -D_GNU_SOURCE=1 -MD -MT CMakeFiles/cmTC_d1c58.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_d1c58.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_d1c58.dir/CheckSymbolExists.c.o -c /data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-snqnt4/CheckSymbolExists.c
+        clang: warning: -lpthread: 'linker' input unused [-Wunused-command-line-argument]
+        Linking C executable cmTC_d1c58.js
+        /data/data/com.termux/files/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_d1c58.dir/link.txt --verbose=1
+        /data/data/com.termux/files/usr/opt/emscripten/emcc -pthread -lpthread -matomics -mbulk-memory  -D_GNU_SOURCE=1 @CMakeFiles/cmTC_d1c58.dir/objects1.rsp -o cmTC_d1c58.js
+        make[1]: Leaving directory '/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/CMakeFiles/CMakeScratch/TryCompile-snqnt4'
+        
+      exitCode: 0
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.2/Modules/FindGit.cmake:111 (find_program)"
+      - "cmake/GetGitRevisionDescription.cmake:193 (find_package)"
+      - "CMakeLists.txt:3714 (git_describe)"
+    mode: "program"
+    variable: "GIT_EXECUTABLE"
+    description: "Git command line client"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "git"
+    candidate_directories:
+      - "/data/data/com.termux/files/usr/bin/"
+      - "/data/data/com.termux/files/home/.dotnet/tools/"
+      - "/data/data/com.termux/files/usr/opt/emscripten/"
+      - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin/"
+      - "/data/data/com.termux/files/home/.cargo/bin/"
+      - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+      - "/bin/"
+      - "/sbin/"
+    found: "/data/data/com.termux/files/usr/bin/git"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/data/data/com.termux/files/home/.dotnet/tools"
+        - "/data/data/com.termux/files/usr/opt/emscripten"
+        - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin"
+        - "/data/data/com.termux/files/home/.cargo/bin"
+        - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+        - "/data/data/com.termux/files/home/Android/sdk/cmdline-tools/latest/bin"
+        - "/data/data/com.termux/files/home/.cargo/bin"
+        - "/data/data/com.termux/files/home/.composer/vendor/bin/"
+      CMAKE_INSTALL_PREFIX: "/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/"
+        - "/"
+        - "/"
+      CMAKE_FIND_ROOT_PATH: "/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot;/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot;/data/data/com.termux/files/usr/opt/emscripten/cache/sysroot"
+...

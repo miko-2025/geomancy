@@ -1,0 +1,1 @@
+-I/data/data/com.termux/files/home/projects/geomancy/SDL3_ttf/external/plutosvg/source -I/data/data/com.termux/files/home/projects/geomancy/SDL3_ttf/external/plutovg/include -I"/data/data/com.termux/files/home/projects/geomancy/SDL3_ttf/build-emscripten/external/freetype/include" -I/data/data/com.termux/files/home/projects/geomancy/SDL3_ttf/external/freetype/include

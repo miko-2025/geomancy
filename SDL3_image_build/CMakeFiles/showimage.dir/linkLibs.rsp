@@ -1,0 +1,1 @@
+ libSDL3_image.a "/data/data/com.termux/files/home/projects/geomancy/SDL/build-emscripten/libSDL3.a" -lm 

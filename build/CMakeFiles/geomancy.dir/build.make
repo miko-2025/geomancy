@@ -41,22 +41,22 @@ cmake_force:
 # Set environment variables for the build.
 
 # The shell in which to execute make rules.
-SHELL = /data/data/com.termux/files/usr/bin/sh
+SHELL = /bin/sh
 
 # The CMake executable.
-CMAKE_COMMAND = /data/data/com.termux/files/usr/bin/cmake
+CMAKE_COMMAND = /usr/bin/cmake
 
 # The command to remove a file.
-RM = /data/data/com.termux/files/usr/bin/cmake -E rm -f
+RM = /usr/bin/cmake -E rm -f
 
 # Escaping for special characters.
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /data/data/com.termux/files/home/projects/geomancy
+CMAKE_SOURCE_DIR = /home/miko/projects/emidna/geomancy
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /data/data/com.termux/files/home/projects/geomancy/build
+CMAKE_BINARY_DIR = /home/miko/projects/emidna/geomancy/build
 
 # Include any dependencies generated for this target.
 include CMakeFiles/geomancy.dir/depend.make
@@ -74,108 +74,123 @@ CMakeFiles/geomancy.dir/codegen:
 
 CMakeFiles/geomancy.dir/geomancy.c.o: CMakeFiles/geomancy.dir/flags.make
 CMakeFiles/geomancy.dir/geomancy.c.o: CMakeFiles/geomancy.dir/includes_C.rsp
-CMakeFiles/geomancy.dir/geomancy.c.o: /data/data/com.termux/files/home/projects/geomancy/geomancy.c
+CMakeFiles/geomancy.dir/geomancy.c.o: /home/miko/projects/emidna/geomancy/geomancy.c
 CMakeFiles/geomancy.dir/geomancy.c.o: CMakeFiles/geomancy.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/data/data/com.termux/files/home/projects/geomancy/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building C object CMakeFiles/geomancy.dir/geomancy.c.o"
-	/data/data/com.termux/files/usr/opt/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/geomancy.dir/geomancy.c.o -MF CMakeFiles/geomancy.dir/geomancy.c.o.d -o CMakeFiles/geomancy.dir/geomancy.c.o -c /data/data/com.termux/files/home/projects/geomancy/geomancy.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/miko/projects/emidna/geomancy/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building C object CMakeFiles/geomancy.dir/geomancy.c.o"
+	/home/miko/projects/geomancy/emsdk/upstream/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/geomancy.dir/geomancy.c.o -MF CMakeFiles/geomancy.dir/geomancy.c.o.d -o CMakeFiles/geomancy.dir/geomancy.c.o -c /home/miko/projects/emidna/geomancy/geomancy.c
 
 CMakeFiles/geomancy.dir/geomancy.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/geomancy.dir/geomancy.c.i"
-	/data/data/com.termux/files/usr/opt/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /data/data/com.termux/files/home/projects/geomancy/geomancy.c > CMakeFiles/geomancy.dir/geomancy.c.i
+	/home/miko/projects/geomancy/emsdk/upstream/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/miko/projects/emidna/geomancy/geomancy.c > CMakeFiles/geomancy.dir/geomancy.c.i
 
 CMakeFiles/geomancy.dir/geomancy.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/geomancy.dir/geomancy.c.s"
-	/data/data/com.termux/files/usr/opt/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /data/data/com.termux/files/home/projects/geomancy/geomancy.c -o CMakeFiles/geomancy.dir/geomancy.c.s
+	/home/miko/projects/geomancy/emsdk/upstream/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/miko/projects/emidna/geomancy/geomancy.c -o CMakeFiles/geomancy.dir/geomancy.c.s
 
 CMakeFiles/geomancy.dir/geo.c.o: CMakeFiles/geomancy.dir/flags.make
 CMakeFiles/geomancy.dir/geo.c.o: CMakeFiles/geomancy.dir/includes_C.rsp
-CMakeFiles/geomancy.dir/geo.c.o: /data/data/com.termux/files/home/projects/geomancy/geo.c
+CMakeFiles/geomancy.dir/geo.c.o: /home/miko/projects/emidna/geomancy/geo.c
 CMakeFiles/geomancy.dir/geo.c.o: CMakeFiles/geomancy.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/data/data/com.termux/files/home/projects/geomancy/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building C object CMakeFiles/geomancy.dir/geo.c.o"
-	/data/data/com.termux/files/usr/opt/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/geomancy.dir/geo.c.o -MF CMakeFiles/geomancy.dir/geo.c.o.d -o CMakeFiles/geomancy.dir/geo.c.o -c /data/data/com.termux/files/home/projects/geomancy/geo.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/miko/projects/emidna/geomancy/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building C object CMakeFiles/geomancy.dir/geo.c.o"
+	/home/miko/projects/geomancy/emsdk/upstream/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/geomancy.dir/geo.c.o -MF CMakeFiles/geomancy.dir/geo.c.o.d -o CMakeFiles/geomancy.dir/geo.c.o -c /home/miko/projects/emidna/geomancy/geo.c
 
 CMakeFiles/geomancy.dir/geo.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/geomancy.dir/geo.c.i"
-	/data/data/com.termux/files/usr/opt/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /data/data/com.termux/files/home/projects/geomancy/geo.c > CMakeFiles/geomancy.dir/geo.c.i
+	/home/miko/projects/geomancy/emsdk/upstream/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/miko/projects/emidna/geomancy/geo.c > CMakeFiles/geomancy.dir/geo.c.i
 
 CMakeFiles/geomancy.dir/geo.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/geomancy.dir/geo.c.s"
-	/data/data/com.termux/files/usr/opt/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /data/data/com.termux/files/home/projects/geomancy/geo.c -o CMakeFiles/geomancy.dir/geo.c.s
+	/home/miko/projects/geomancy/emsdk/upstream/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/miko/projects/emidna/geomancy/geo.c -o CMakeFiles/geomancy.dir/geo.c.s
 
 CMakeFiles/geomancy.dir/geo/sqlite3.c.o: CMakeFiles/geomancy.dir/flags.make
 CMakeFiles/geomancy.dir/geo/sqlite3.c.o: CMakeFiles/geomancy.dir/includes_C.rsp
-CMakeFiles/geomancy.dir/geo/sqlite3.c.o: /data/data/com.termux/files/home/projects/geomancy/geo/sqlite3.c
+CMakeFiles/geomancy.dir/geo/sqlite3.c.o: /home/miko/projects/emidna/geomancy/geo/sqlite3.c
 CMakeFiles/geomancy.dir/geo/sqlite3.c.o: CMakeFiles/geomancy.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/data/data/com.termux/files/home/projects/geomancy/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building C object CMakeFiles/geomancy.dir/geo/sqlite3.c.o"
-	/data/data/com.termux/files/usr/opt/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/geomancy.dir/geo/sqlite3.c.o -MF CMakeFiles/geomancy.dir/geo/sqlite3.c.o.d -o CMakeFiles/geomancy.dir/geo/sqlite3.c.o -c /data/data/com.termux/files/home/projects/geomancy/geo/sqlite3.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/miko/projects/emidna/geomancy/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building C object CMakeFiles/geomancy.dir/geo/sqlite3.c.o"
+	/home/miko/projects/geomancy/emsdk/upstream/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/geomancy.dir/geo/sqlite3.c.o -MF CMakeFiles/geomancy.dir/geo/sqlite3.c.o.d -o CMakeFiles/geomancy.dir/geo/sqlite3.c.o -c /home/miko/projects/emidna/geomancy/geo/sqlite3.c
 
 CMakeFiles/geomancy.dir/geo/sqlite3.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/geomancy.dir/geo/sqlite3.c.i"
-	/data/data/com.termux/files/usr/opt/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /data/data/com.termux/files/home/projects/geomancy/geo/sqlite3.c > CMakeFiles/geomancy.dir/geo/sqlite3.c.i
+	/home/miko/projects/geomancy/emsdk/upstream/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/miko/projects/emidna/geomancy/geo/sqlite3.c > CMakeFiles/geomancy.dir/geo/sqlite3.c.i
 
 CMakeFiles/geomancy.dir/geo/sqlite3.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/geomancy.dir/geo/sqlite3.c.s"
-	/data/data/com.termux/files/usr/opt/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /data/data/com.termux/files/home/projects/geomancy/geo/sqlite3.c -o CMakeFiles/geomancy.dir/geo/sqlite3.c.s
+	/home/miko/projects/geomancy/emsdk/upstream/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/miko/projects/emidna/geomancy/geo/sqlite3.c -o CMakeFiles/geomancy.dir/geo/sqlite3.c.s
 
 CMakeFiles/geomancy.dir/geo/fs.c.o: CMakeFiles/geomancy.dir/flags.make
 CMakeFiles/geomancy.dir/geo/fs.c.o: CMakeFiles/geomancy.dir/includes_C.rsp
-CMakeFiles/geomancy.dir/geo/fs.c.o: /data/data/com.termux/files/home/projects/geomancy/geo/fs.c
+CMakeFiles/geomancy.dir/geo/fs.c.o: /home/miko/projects/emidna/geomancy/geo/fs.c
 CMakeFiles/geomancy.dir/geo/fs.c.o: CMakeFiles/geomancy.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/data/data/com.termux/files/home/projects/geomancy/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building C object CMakeFiles/geomancy.dir/geo/fs.c.o"
-	/data/data/com.termux/files/usr/opt/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/geomancy.dir/geo/fs.c.o -MF CMakeFiles/geomancy.dir/geo/fs.c.o.d -o CMakeFiles/geomancy.dir/geo/fs.c.o -c /data/data/com.termux/files/home/projects/geomancy/geo/fs.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/miko/projects/emidna/geomancy/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building C object CMakeFiles/geomancy.dir/geo/fs.c.o"
+	/home/miko/projects/geomancy/emsdk/upstream/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/geomancy.dir/geo/fs.c.o -MF CMakeFiles/geomancy.dir/geo/fs.c.o.d -o CMakeFiles/geomancy.dir/geo/fs.c.o -c /home/miko/projects/emidna/geomancy/geo/fs.c
 
 CMakeFiles/geomancy.dir/geo/fs.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/geomancy.dir/geo/fs.c.i"
-	/data/data/com.termux/files/usr/opt/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /data/data/com.termux/files/home/projects/geomancy/geo/fs.c > CMakeFiles/geomancy.dir/geo/fs.c.i
+	/home/miko/projects/geomancy/emsdk/upstream/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/miko/projects/emidna/geomancy/geo/fs.c > CMakeFiles/geomancy.dir/geo/fs.c.i
 
 CMakeFiles/geomancy.dir/geo/fs.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/geomancy.dir/geo/fs.c.s"
-	/data/data/com.termux/files/usr/opt/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /data/data/com.termux/files/home/projects/geomancy/geo/fs.c -o CMakeFiles/geomancy.dir/geo/fs.c.s
+	/home/miko/projects/geomancy/emsdk/upstream/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/miko/projects/emidna/geomancy/geo/fs.c -o CMakeFiles/geomancy.dir/geo/fs.c.s
 
 CMakeFiles/geomancy.dir/geo/js.c.o: CMakeFiles/geomancy.dir/flags.make
 CMakeFiles/geomancy.dir/geo/js.c.o: CMakeFiles/geomancy.dir/includes_C.rsp
-CMakeFiles/geomancy.dir/geo/js.c.o: /data/data/com.termux/files/home/projects/geomancy/geo/js.c
+CMakeFiles/geomancy.dir/geo/js.c.o: /home/miko/projects/emidna/geomancy/geo/js.c
 CMakeFiles/geomancy.dir/geo/js.c.o: CMakeFiles/geomancy.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/data/data/com.termux/files/home/projects/geomancy/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building C object CMakeFiles/geomancy.dir/geo/js.c.o"
-	/data/data/com.termux/files/usr/opt/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/geomancy.dir/geo/js.c.o -MF CMakeFiles/geomancy.dir/geo/js.c.o.d -o CMakeFiles/geomancy.dir/geo/js.c.o -c /data/data/com.termux/files/home/projects/geomancy/geo/js.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/miko/projects/emidna/geomancy/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building C object CMakeFiles/geomancy.dir/geo/js.c.o"
+	/home/miko/projects/geomancy/emsdk/upstream/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/geomancy.dir/geo/js.c.o -MF CMakeFiles/geomancy.dir/geo/js.c.o.d -o CMakeFiles/geomancy.dir/geo/js.c.o -c /home/miko/projects/emidna/geomancy/geo/js.c
 
 CMakeFiles/geomancy.dir/geo/js.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/geomancy.dir/geo/js.c.i"
-	/data/data/com.termux/files/usr/opt/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /data/data/com.termux/files/home/projects/geomancy/geo/js.c > CMakeFiles/geomancy.dir/geo/js.c.i
+	/home/miko/projects/geomancy/emsdk/upstream/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/miko/projects/emidna/geomancy/geo/js.c > CMakeFiles/geomancy.dir/geo/js.c.i
 
 CMakeFiles/geomancy.dir/geo/js.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/geomancy.dir/geo/js.c.s"
-	/data/data/com.termux/files/usr/opt/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /data/data/com.termux/files/home/projects/geomancy/geo/js.c -o CMakeFiles/geomancy.dir/geo/js.c.s
+	/home/miko/projects/geomancy/emsdk/upstream/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/miko/projects/emidna/geomancy/geo/js.c -o CMakeFiles/geomancy.dir/geo/js.c.s
 
 CMakeFiles/geomancy.dir/geo/sdl.c.o: CMakeFiles/geomancy.dir/flags.make
 CMakeFiles/geomancy.dir/geo/sdl.c.o: CMakeFiles/geomancy.dir/includes_C.rsp
-CMakeFiles/geomancy.dir/geo/sdl.c.o: /data/data/com.termux/files/home/projects/geomancy/geo/sdl.c
+CMakeFiles/geomancy.dir/geo/sdl.c.o: /home/miko/projects/emidna/geomancy/geo/sdl.c
 CMakeFiles/geomancy.dir/geo/sdl.c.o: CMakeFiles/geomancy.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/data/data/com.termux/files/home/projects/geomancy/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building C object CMakeFiles/geomancy.dir/geo/sdl.c.o"
-	/data/data/com.termux/files/usr/opt/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/geomancy.dir/geo/sdl.c.o -MF CMakeFiles/geomancy.dir/geo/sdl.c.o.d -o CMakeFiles/geomancy.dir/geo/sdl.c.o -c /data/data/com.termux/files/home/projects/geomancy/geo/sdl.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/miko/projects/emidna/geomancy/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building C object CMakeFiles/geomancy.dir/geo/sdl.c.o"
+	/home/miko/projects/geomancy/emsdk/upstream/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/geomancy.dir/geo/sdl.c.o -MF CMakeFiles/geomancy.dir/geo/sdl.c.o.d -o CMakeFiles/geomancy.dir/geo/sdl.c.o -c /home/miko/projects/emidna/geomancy/geo/sdl.c
 
 CMakeFiles/geomancy.dir/geo/sdl.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/geomancy.dir/geo/sdl.c.i"
-	/data/data/com.termux/files/usr/opt/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /data/data/com.termux/files/home/projects/geomancy/geo/sdl.c > CMakeFiles/geomancy.dir/geo/sdl.c.i
+	/home/miko/projects/geomancy/emsdk/upstream/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/miko/projects/emidna/geomancy/geo/sdl.c > CMakeFiles/geomancy.dir/geo/sdl.c.i
 
 CMakeFiles/geomancy.dir/geo/sdl.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/geomancy.dir/geo/sdl.c.s"
-	/data/data/com.termux/files/usr/opt/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /data/data/com.termux/files/home/projects/geomancy/geo/sdl.c -o CMakeFiles/geomancy.dir/geo/sdl.c.s
+	/home/miko/projects/geomancy/emsdk/upstream/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/miko/projects/emidna/geomancy/geo/sdl.c -o CMakeFiles/geomancy.dir/geo/sdl.c.s
 
 CMakeFiles/geomancy.dir/geo/array.c.o: CMakeFiles/geomancy.dir/flags.make
 CMakeFiles/geomancy.dir/geo/array.c.o: CMakeFiles/geomancy.dir/includes_C.rsp
-CMakeFiles/geomancy.dir/geo/array.c.o: /data/data/com.termux/files/home/projects/geomancy/geo/array.c
+CMakeFiles/geomancy.dir/geo/array.c.o: /home/miko/projects/emidna/geomancy/geo/array.c
 CMakeFiles/geomancy.dir/geo/array.c.o: CMakeFiles/geomancy.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/data/data/com.termux/files/home/projects/geomancy/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building C object CMakeFiles/geomancy.dir/geo/array.c.o"
-	/data/data/com.termux/files/usr/opt/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/geomancy.dir/geo/array.c.o -MF CMakeFiles/geomancy.dir/geo/array.c.o.d -o CMakeFiles/geomancy.dir/geo/array.c.o -c /data/data/com.termux/files/home/projects/geomancy/geo/array.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/miko/projects/emidna/geomancy/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building C object CMakeFiles/geomancy.dir/geo/array.c.o"
+	/home/miko/projects/geomancy/emsdk/upstream/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/geomancy.dir/geo/array.c.o -MF CMakeFiles/geomancy.dir/geo/array.c.o.d -o CMakeFiles/geomancy.dir/geo/array.c.o -c /home/miko/projects/emidna/geomancy/geo/array.c
 
 CMakeFiles/geomancy.dir/geo/array.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/geomancy.dir/geo/array.c.i"
-	/data/data/com.termux/files/usr/opt/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /data/data/com.termux/files/home/projects/geomancy/geo/array.c > CMakeFiles/geomancy.dir/geo/array.c.i
+	/home/miko/projects/geomancy/emsdk/upstream/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/miko/projects/emidna/geomancy/geo/array.c > CMakeFiles/geomancy.dir/geo/array.c.i
 
 CMakeFiles/geomancy.dir/geo/array.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/geomancy.dir/geo/array.c.s"
-	/data/data/com.termux/files/usr/opt/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /data/data/com.termux/files/home/projects/geomancy/geo/array.c -o CMakeFiles/geomancy.dir/geo/array.c.s
+	/home/miko/projects/geomancy/emsdk/upstream/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/miko/projects/emidna/geomancy/geo/array.c -o CMakeFiles/geomancy.dir/geo/array.c.s
+
+CMakeFiles/geomancy.dir/geo/tinyspline.c.o: CMakeFiles/geomancy.dir/flags.make
+CMakeFiles/geomancy.dir/geo/tinyspline.c.o: CMakeFiles/geomancy.dir/includes_C.rsp
+CMakeFiles/geomancy.dir/geo/tinyspline.c.o: /home/miko/projects/emidna/geomancy/geo/tinyspline.c
+CMakeFiles/geomancy.dir/geo/tinyspline.c.o: CMakeFiles/geomancy.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/miko/projects/emidna/geomancy/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building C object CMakeFiles/geomancy.dir/geo/tinyspline.c.o"
+	/home/miko/projects/geomancy/emsdk/upstream/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/geomancy.dir/geo/tinyspline.c.o -MF CMakeFiles/geomancy.dir/geo/tinyspline.c.o.d -o CMakeFiles/geomancy.dir/geo/tinyspline.c.o -c /home/miko/projects/emidna/geomancy/geo/tinyspline.c
+
+CMakeFiles/geomancy.dir/geo/tinyspline.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/geomancy.dir/geo/tinyspline.c.i"
+	/home/miko/projects/geomancy/emsdk/upstream/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/miko/projects/emidna/geomancy/geo/tinyspline.c > CMakeFiles/geomancy.dir/geo/tinyspline.c.i
+
+CMakeFiles/geomancy.dir/geo/tinyspline.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/geomancy.dir/geo/tinyspline.c.s"
+	/home/miko/projects/geomancy/emsdk/upstream/emscripten/emcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/miko/projects/emidna/geomancy/geo/tinyspline.c -o CMakeFiles/geomancy.dir/geo/tinyspline.c.s
 
 # Object files for target geomancy
 geomancy_OBJECTS = \
@@ -185,7 +200,8 @@ geomancy_OBJECTS = \
 "CMakeFiles/geomancy.dir/geo/fs.c.o" \
 "CMakeFiles/geomancy.dir/geo/js.c.o" \
 "CMakeFiles/geomancy.dir/geo/sdl.c.o" \
-"CMakeFiles/geomancy.dir/geo/array.c.o"
+"CMakeFiles/geomancy.dir/geo/array.c.o" \
+"CMakeFiles/geomancy.dir/geo/tinyspline.c.o"
 
 # External object files for target geomancy
 geomancy_EXTERNAL_OBJECTS =
@@ -197,15 +213,17 @@ geomancy.js: CMakeFiles/geomancy.dir/geo/fs.c.o
 geomancy.js: CMakeFiles/geomancy.dir/geo/js.c.o
 geomancy.js: CMakeFiles/geomancy.dir/geo/sdl.c.o
 geomancy.js: CMakeFiles/geomancy.dir/geo/array.c.o
+geomancy.js: CMakeFiles/geomancy.dir/geo/tinyspline.c.o
 geomancy.js: CMakeFiles/geomancy.dir/build.make
-geomancy.js: /data/data/com.termux/files/home/projects/geomancy/libSDL3_image.a
-geomancy.js: /data/data/com.termux/files/home/projects/geomancy/libSDL3_ttf.a
-geomancy.js: /data/data/com.termux/files/home/projects/geomancy/libSDL3.a
-geomancy.js: /data/data/com.termux/files/home/projects/geomancy/sqlite_build/sqlite3.o
+geomancy.js: /home/miko/projects/emidna/geomancy/libSDL3_image.a
+geomancy.js: /home/miko/projects/emidna/geomancy/rote/libtinyspline.a
+geomancy.js: /home/miko/projects/emidna/geomancy/libSDL3_ttf.a
+geomancy.js: /home/miko/projects/emidna/geomancy/libSDL3.a
+geomancy.js: /home/miko/projects/emidna/geomancy/sqlite_build/sqlite3.o
 geomancy.js: CMakeFiles/geomancy.dir/linkLibs.rsp
 geomancy.js: CMakeFiles/geomancy.dir/objects1.rsp
 geomancy.js: CMakeFiles/geomancy.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/data/data/com.termux/files/home/projects/geomancy/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Linking C executable geomancy.js"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/miko/projects/emidna/geomancy/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Linking C executable geomancy.js"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/geomancy.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
@@ -217,6 +235,6 @@ CMakeFiles/geomancy.dir/clean:
 .PHONY : CMakeFiles/geomancy.dir/clean
 
 CMakeFiles/geomancy.dir/depend:
-	cd /data/data/com.termux/files/home/projects/geomancy/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /data/data/com.termux/files/home/projects/geomancy /data/data/com.termux/files/home/projects/geomancy /data/data/com.termux/files/home/projects/geomancy/build /data/data/com.termux/files/home/projects/geomancy/build /data/data/com.termux/files/home/projects/geomancy/build/CMakeFiles/geomancy.dir/DependInfo.cmake "--color=$(COLOR)" geomancy
+	cd /home/miko/projects/emidna/geomancy/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/miko/projects/emidna/geomancy /home/miko/projects/emidna/geomancy /home/miko/projects/emidna/geomancy/build /home/miko/projects/emidna/geomancy/build /home/miko/projects/emidna/geomancy/build/CMakeFiles/geomancy.dir/DependInfo.cmake "--color=$(COLOR)" geomancy
 .PHONY : CMakeFiles/geomancy.dir/depend
 

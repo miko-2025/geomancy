@@ -5,6 +5,8 @@
 #include <emscripten/wasmfs.h>
 #include <emscripten/threading.h>
 #include <geo/emscripten.h>
+#else
+#include <sys/stat.h>
 #endif
 #include <geo.h>
 #include <geo/sqlite3.h>
@@ -12,6 +14,7 @@
 #include <geo/js.h>
 #include <geo/sdl.h>
 #include <geo/array.h>
+#include <geo/tinyspline.h>
 #include <stdio.h>
 #include <time.h>
 
@@ -37,8 +40,8 @@ struct geoctx context = {
 	.zoom = 1
 };
 
-float scrw;
-float scrh;
+int geo_scrw = 0;
+int geo_scrh = 0;
 
 int i = 0;
 int j = 0;
@@ -72,9 +75,11 @@ void render_loop(struct geoctx *context){
 }
 
 int render_thread_main(void *user){
+	#ifdef __EMSCRIPTEN__
 	void *backend = wasmfs_create_opfs_backend();
 	// If the first way doesn't work, try this:
 	wasmfs_create_directory("/data", 0777, backend);
+	
 	struct stat info;
 	int attempts = 0;
 	while (stat("/data", &info) != 0) {
@@ -85,6 +90,7 @@ int render_thread_main(void *user){
 		}
 	}
 	printf("OPFS Mount is READY.\n");
+	#endif
 	// 2. Ensure the directory exists
 	// (WasmFS usually handles this, but stay safe)
 	//mkdir("/data", 0777);
@@ -93,6 +99,7 @@ int render_thread_main(void *user){
 	SDL_Window *window = SDL_CreateWindow("Geomancy", 800, 600, 0);
 	SDL_Renderer *renderer = SDL_CreateRenderer(window, NULL);
 	SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
+	SDL_SetRenderLogicalPresentation(renderer, geo_scrw, geo_scrh, SDL_LOGICAL_PRESENTATION_STRETCH);
 
 	if(!renderer) {
 		printf("Render loop called with NULL renderer!\n");
@@ -113,9 +120,23 @@ int render_thread_main(void *user){
 	context.database = ((struct geoctx *) user)->database;
 	geo_sqlite3_create(&context);
 	geo_sqlite3_init(&context);
+	
+	#ifdef __EMSCRIPTEN__
 	geo_sqlite3_raw_read("/data/geodbx.sqlite3");
+	#else
+	geo_sqlite3_raw_read("./data/geodbx.sqlite3");
+	#endif
 	geo_js_emit(&context, GEO_EVENT_LOADING, NULL);
+	#ifdef __EMSCRIPTEN__
 	int code = geo_sqlite3_load_manual(&context, "/data/geodbx.sqlite3");
+	#else
+	int code = geo_sqlite3_load_manual(&context, "./data/geodbx.sqlite3");
+	#endif
+	
+	#ifndef __EMSCRIPTEN__
+	geo_sqlite3_init(&context);
+	#endif
+	
 	geo_js_emit(&context, GEO_EVENT_LOADED, NULL);
 	//printf("DB_AUTOLOAD %i\n", code);
 	if(code != SQLITE_OK)
@@ -138,6 +159,7 @@ int render_thread_main(void *user){
 	gsqlite->statements = malloc(sizeof(struct sqlite3_stmt *)
 		* GEO_STMT_COUNT
 	);
+	gsqlite->filepath = "data/geodbx.sqlite3";
 	geo_sqlite3_prepare(&context);
 
 	SDL_LockMutex(context.media_mutex);
@@ -172,6 +194,11 @@ void main_loop(void *user){
 	struct geo_sqlite3 *gsqlite
 		= (struct geo_sqlite3 *) context->database->data
 	;
+	#ifdef __EMSCRIPTEN__
+	gsqlite->filepath = "data/geodbx.sqlite3";
+	#else
+	gsqlite->filepath = "./data/geodbx.sqlite3";
+	#endif
 	sqlite3_stmt *stmt = gsqlite->statements[GEO_STMT_DATABASE_SIZE];
 	if(i++ % 1000 == 0){
 		sqlite3_step(stmt);
@@ -182,30 +209,41 @@ void main_loop(void *user){
 
 	if(i % 3 == 0){
 		struct georect temp;
-		memcpy(&temp, &position, sizeof(struct georect));
-		/*SDL_LockMutex(context->media_mutex);
+		//memcpy(&temp, &position, sizeof(struct georect));
+		SDL_LockMutex(context->media_mutex);
+		printf("GEO_ADD\n");
 	 	geo_add_tile_simple(context,
-	 		temp.x / 32.0f, temp.y / 32.0f,
+	 		i / 32.0f, temp.y / 32.0f,
 			2,
 			PACK_RGBA(255, 60, 60, 180),
+			0,
 			0,
 			"Hello, World!",
 			sizeof("Hello, World!")
 		);
-		SDL_UnlockMutex(context->media_mutex);*/
+		SDL_UnlockMutex(context->media_mutex);
 	}
 	return ;
 }
 
 struct geodatabase database = { 0 };
 int main(int argc, char* argv[]){
+	// MISINFO: Supposedly set screen width and height or something?
+	geo_scrw = 480;
+	geo_scrh = 360;
 
-	scrw = 1280;
-	scrh = 1280;
-
-	/*geo_fs_init();*/
-	/*geo_fs_sync(1);*/
-
+	/* DOCS:
+		context.queue:
+			MISINFO: Some sort of Array?
+		context.database:
+			Database engine agnostic database struct
+		context.database.c_ready:
+			Something related to multithreading that I forgot
+			about
+		context.media_mutex:
+			MISINFO: Mutex for modifying media, why?
+	*/
+	
 	context.queue = geo_array_init(NULL, sizeof(struct geodata));
 	context.database = &database;
 	context.database->c_ready = SDL_CreateCondition();
@@ -253,7 +291,32 @@ int main(int argc, char* argv[]){
 	#ifdef __EMSCRIPTEN__
 	emscripten_set_main_loop_arg(&main_loop, &context, 0, 1);
 	#else
-	while (!quit) { main_loop(); }
+	
+	geosdl_media_fs_set_png(&context, 2, 2, "./test.png");
+	geosdl_media_reload(&context);
+	//while (!quit) { main_loop(&context); }
+	Uint64 frame_delay = 1000 / 60; // Target ~60 FPS
+	while (!quit) {
+		Uint64 start_time = SDL_GetTicks();
+
+		// 1. Poll native window/input events
+		SDL_Event event;
+		while (SDL_PollEvent(&event)) {
+			if (event.type == SDL_EVENT_QUIT) {
+				quit = 1;
+			}
+			// Pass events to your context if needed
+		}
+
+		// 2. Run the single frame logic
+		main_loop(&context);
+
+		// 3. Throttle to match target frame rate
+		Uint64 frame_time = SDL_GetTicks() - start_time;
+		if (frame_time < frame_delay) {
+			SDL_Delay(frame_delay - frame_time);
+		}
+	}
 	#endif
 
 	//pthread_join(render_thread, NULL);
@@ -270,6 +333,17 @@ static inline SDL_FRect geo_rect_to_frect(struct georect * restrict rect){
 		(float) rect->w,
 		(float) rect->h
 	};
+}
+
+#define FASTCOORD_LIMIT 640000
+float fastcoord[FASTCOORD_LIMIT];
+float *fastcoord_get(int64_t id){
+	id = id * 4; // meta, x, y, z
+	if(id > FASTCOORD_LIMIT){
+		return NULL;
+	}
+	
+	return &fastcoord[id];
 }
 
 #define CACHE_LIMIT 64001
@@ -318,10 +392,24 @@ void geo_draw_point(struct geoctx * restrict context,
 	struct georect grect = {
 		0
 	};
-
+	
 	memcpy(&grect, target->rect, sizeof(struct georect));
 	geoctx_transform_rect(context, &grect);
 	SDL_FRect rect = geo_rect_to_frect(&grect);
+
+	float *fast = fastcoord_get(target->id);
+	/*
+		== 0 FAST_DISABLE
+		== 1 FAST_ENABLE
+		== 2 FAST_SET_ENABLE
+	*/
+	if(fast && ((int) fast[0]) == 2){
+		fast[0] = 1;
+		fast[1] = rect.x;
+		fast[2] = rect.y;
+		fast[3] = 0; //rect.z;
+	}
+
 
 	//printf("DRAW TILE %"PRIu64"\n", (uintptr_t) target->value_const);
 
@@ -330,41 +418,14 @@ void geo_draw_point(struct geoctx * restrict context,
 	struct geosdl_media *media = NULL;
 
 	if(tile->image != 0){
-		media = list[tile->image];
-		if(media == NULL){
-			return ;
+		/*if(tile->image == 2)
+			goto render_animation;*/
+			
+		if(tile->animated != 0){
+			goto render_animation;
 		}
-
-		if(media->texture == NULL){
-			SDL_Surface *surface = SDL_CreateSurfaceFrom(
-				media->w,
-				media->h,
-				media->format,
-				media->pixels,
-				media->w * 4
-			);
-
-			if(surface){
-				media->texture = SDL_CreateTextureFromSurface(
-					context->renderer, surface
-				);
-				SDL_DestroySurface(surface);
-			}
-		}
-
-		/*printf("IMGPTR: %ull -> %ull\n",
-			tile->image, (uintptr_t) list[tile->image]);*/
-
-		geosdl_media_draw(
-			context->renderer,
-			media,
-			rect.x,
-			rect.y,
-			rect.w,
-			rect.h
-		);
-
-		return ;
+		
+		goto render_image;
 	}
 	SDL_SetRenderDrawColor(context->renderer,
 		GET_R(tile->color),
@@ -375,23 +436,101 @@ void geo_draw_point(struct geoctx * restrict context,
 
 	SDL_RenderFillRect(context->renderer, &rect);
 	//printf("DRAW OUT\n");
+
+	return ;
+
+	render_image:
+	media = list[tile->image];
+	if(media == NULL){
+		return ;
+	}
+
+	if(media->texture == NULL){
+		SDL_Surface *surface = SDL_CreateSurfaceFrom(
+			media->w,
+			media->h,
+			media->format,
+			media->pixels,
+			media->w * 4
+		);
+
+		if(surface){
+			media->texture = SDL_CreateTextureFromSurface(
+				context->renderer, surface
+			);
+			SDL_DestroySurface(surface);
+		}
+	}
+
+	/*printf("IMGPTR: %ull -> %ull\n",
+		tile->image, (uintptr_t) list[tile->image]);*/
+	/*
+		typedef enum SDL_FlipMode {
+		SDL_FLIP_NONE                   = 0,
+		SDL_FLIP_HORIZONTAL             = 0x00000001,
+		SDL_FLIP_VERTICAL               = 0x00000002,
+		SDL_FLIP_HORIZONTAL_AND_VERTICAL = (SDL_FLIP_HORIZONTAL | SDL_FLIP_VERTICAL)
+		} SDL_FlipMode;
+	*/
+	SDL_FlipMode flip = SDL_FLIP_NONE;
+
+	float x = rect.x;
+	float y = rect.y;
+	float z = 0; //rect.z;
+
+	if(fast && ((int) fast[0]) == 1){
+		x = fast[1];
+		y = fast[2];
+		z = fast[3];
+	}
+
+	geosdl_media_draw_advanced(
+		context->renderer,
+		media,
+		0,
+		0,
+		media->w,
+		media->h,
+		x,
+		y,
+		rect.w,
+		rect.h,
+		0, // angle
+		0, // cx
+		0, // cy
+		flip
+		
+	);
+	return ;
+	render_animation:
+
+	return ;
 }
 
+/* DOCS:
+	draw map from geoctx, get it's data via geo_sqlite3_get_points
+
+	TODO:
+		Somehow modify this to support basic transition/animation
+			+ frame counter and other things?
+*/
 void geo_draw_map(struct geoctx * restrict geoctx){
 	const struct georect * restrict center = geoctx->center;
 	SDL_Renderer *renderer = geoctx->renderer;
-
-	if(cache_clock % 12 == 0){
+	int cache_timer = 12;
+	if((cache_clock % cache_timer == 0)){
 		// Instead of NULLing, just reset the counter.
 		// We will reuse the memory inside geo_draw_point.
 		cache_counter = 0;
 
 		SDL_LockMutex(geoctx->media_mutex);
+		// IMP: DB to RENDER ENTRY POINT
 		geo_sqlite3_get_points(geoctx, &geo_draw_point, NULL);
 		SDL_UnlockMutex(geoctx->media_mutex);
 
 		// Mark the END of the valid cache with a sentinel
-		if (cache_counter < CACHE_LIMIT) cache[cache_counter].value = NULL;
+		if (cache_counter < CACHE_LIMIT)
+			cache[cache_counter].value = NULL;
 	} else {
 		int i = 0;
 		while(cache[i].value != NULL){
@@ -401,7 +540,7 @@ void geo_draw_map(struct geoctx * restrict geoctx){
 	}
 	cache_counter = 0;
 
-	SDL_SetRenderDrawColor(renderer, 255, 255, 255, 25);
+	/*SDL_SetRenderDrawColor(renderer, 255, 255, 255, 25);
 	float x = fmodf(-center->x, 100.0f);
 	while(x <= center->x + center->w){
 		SDL_RenderLine(renderer, x, 0, x, scrh);
@@ -412,7 +551,7 @@ void geo_draw_map(struct geoctx * restrict geoctx){
 	while(y <= center->y + center->h){
 		SDL_RenderLine(renderer, 0, y, scrw, y);
 		y += 100.0f;
-	}
+	}*/
 
 	cache_clock++;
 }

@@ -1,8 +1,8 @@
 #ifndef GEO_SQLITE3
 #define GEO_SQLITE3
+#include <SDL3/SDL.h>
 #include <geo.h>
 #include <sqlite3.h>
-#include <emscripten/wasmfs.h>
 #include <unistd.h>
 #include <fcntl.h>
 #include <errno.h>
@@ -10,6 +10,7 @@
 struct geo_sqlite3 {
 	sqlite3 *connection;
 	sqlite3_stmt **statements;
+	const char *filepath;
 };
 
 enum geo_stmt_idx {
@@ -18,6 +19,7 @@ enum geo_stmt_idx {
 	GEO_STMT_SELECT_POINTS,
 	GEO_STMT_INSERT_POINTS,
 	GEO_STMT_UPDATE_POINTS,
+	GEO_STMT_UPDATE_POINTS_VALUE,
 	GEO_STMT_DELETE_POINTS,
 	GEO_STMT_DELETE_ALL_POINTS,
 	GEO_STMT_DATABASE_SIZE,
@@ -82,6 +84,9 @@ void geo_sqlite3_get_points(struct geoctx * restrict context,
 int geo_sqlite3_add_point(struct geoctx * restrict context,
 	struct geodata * restrict point
 );
+int geo_sqlite3_update_point(struct geoctx * restrict context,
+	struct geodata * restrict point
+);
 int geo_sqlite3_delete_point(struct geoctx * restrict, int64_t);
 int geo_sqlite3_strdelete_point(struct geoctx * restrict,
 	const char * restrict
@@ -100,4 +105,5 @@ int geo_sqlite3_begin(struct geoctx * restrict context);
 int geo_sqlite3_commit(struct geoctx * restrict context);
 int geo_sqlite3_rollback(struct geoctx * restrict context);
 const char *geo_sqlite3_errmsg(struct geoctx * restrict context);
+int geo_sqlite3_nuke(struct geoctx * restrict context);
 #endif
